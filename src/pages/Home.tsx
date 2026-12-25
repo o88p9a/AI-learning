@@ -13,6 +13,9 @@ export function Home() {
         belongs.
       </p>
       <SystemMap />
+      {LESSONS.map((lesson) => (
+        <LessonStatus key={lesson.id} lesson={lesson} />
+      ))}
       <section className="status">
         <div>
           <h2>Where AI is going</h2>
@@ -24,9 +27,6 @@ export function Home() {
           </a>
         </p>
       </section>
-      {LESSONS.map((lesson) => (
-        <LessonStatus key={lesson.id} lesson={lesson} />
-      ))}
       <SavedProgress />
     </div>
   )

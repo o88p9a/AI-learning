@@ -1,15 +1,17 @@
-import { Suspense, useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { DrillDownProvider } from './components/drill/DrillDown'
 import { findLesson } from './lessons/registry'
 import { useHashRoute } from './lib/useHashRoute'
 import { Home } from './pages/Home'
-import { TrendsPage } from './trends/TrendsPage'
+
+const TrendsPage = lazy(() =>
+  import('./trends/TrendsPage').then((module) => ({ default: module.TrendsPage })),
+)
 
 export function App() {
   const [page, section] = useHashRoute()
   const lesson = findLesson(page)
-  const isTrends = page === 'trends'
-  const title = isTrends ? 'Where AI is going' : lesson?.title
+  const title = lesson?.title ?? (page === 'trends' ? 'Where AI is going' : undefined)
 
   useEffect(() => {
     document.title = title ? `${title} | AI Learning` : 'AI Learning'
@@ -27,15 +29,15 @@ export function App() {
         </a>
       </header>
       <main>
-        {lesson ? (
-          <Suspense fallback={<p className="page">Loading lesson…</p>}>
+        <Suspense fallback={<p className="page">Loading…</p>}>
+          {lesson ? (
             <lesson.Component key={lesson.id} />
-          </Suspense>
-        ) : isTrends ? (
-          <TrendsPage section={section} />
-        ) : (
-          <Home />
-        )}
+          ) : page === 'trends' ? (
+            <TrendsPage section={section} />
+          ) : (
+            <Home />
+          )}
+        </Suspense>
       </main>
     </DrillDownProvider>
   )
