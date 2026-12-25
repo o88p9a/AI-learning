@@ -7,20 +7,23 @@ import {
   type Matrix,
   type Vector,
 } from '../../lib/attention'
+import { DrillButton, useDrillDown } from '../../components/drill/DrillDown'
+import { BLOCK_TOPICS } from './blockTopics'
+import {
+  Cells,
+  projectionTopic,
+  ScoreTable,
+  SpreadFigure,
+  sumText,
+  usePairDrill,
+} from './calculations'
+import { CacheBreakdown, LLAMA } from './cacheTopics'
 import { bytes, isStrong, number, percent } from './format'
 import { Choice, ENDINGS } from './Sentence'
 import { embed, FEATURES, HEAD_DIMS, HEADS, sentence, type HeadId } from './toyModel'
 import type { AttentionState } from './useAttention'
 
-type Kind = 'query' | 'key' | 'value' | 'plain'
-
-function Cells({ values, kind }: { values: Vector; kind: Kind }) {
-  return values.map((value, i) => (
-    <td key={i} className={`cell ${kind} ${value === 0 ? 'zero' : ''}`}>
-      {number(value)}
-    </td>
-  ))
-}
+type Kind = 'query' | 'key' | 'value'
 
 /* 1. Projections */
 
@@ -29,9 +32,27 @@ export function ProjectionFigure({ state }: { state: AttentionState }) {
   const x = embeddings[focus] ?? []
   const { weights } = HEADS[head]
   const parts: { kind: Kind; name: string; matrix: Matrix; out: Vector; says: string }[] = [
-    { kind: 'query', name: 'Query', matrix: weights.query, out: result.queries[focus] ?? [], says: 'what I look for' },
-    { kind: 'key', name: 'Key', matrix: weights.key, out: result.keys[focus] ?? [], says: 'how I can be found' },
-    { kind: 'value', name: 'Value', matrix: weights.value, out: result.values[focus] ?? [], says: 'what I hand over' },
+    {
+      kind: 'query',
+      name: 'Query',
+      matrix: weights.query,
+      out: result.queries[focus] ?? [],
+      says: 'what I look for',
+    },
+    {
+      kind: 'key',
+      name: 'Key',
+      matrix: weights.key,
+      out: result.keys[focus] ?? [],
+      says: 'how I can be found',
+    },
+    {
+      kind: 'value',
+      name: 'Value',
+      matrix: weights.value,
+      out: result.values[focus] ?? [],
+      says: 'what I hand over',
+    },
   ]
 
   return (
@@ -79,6 +100,9 @@ export function ProjectionFigure({ state }: { state: AttentionState }) {
                 </tr>
               </tfoot>
             </table>
+            <DrillButton topic={projectionTopic({ ending: state.ending, head }, kind, focus)}>
+              Show the arithmetic
+            </DrillButton>
           </div>
         ))}
       </div>
@@ -98,13 +122,12 @@ export function ScoreFigure({ state }: { state: AttentionState }) {
   const k = result.keys[source] ?? []
   const products = q.map((value, i) => value * (k[i] ?? 0))
   const total = result.dots[focus]?.[source] ?? 0
+  const openPair = usePairDrill(state)
 
   return (
     <figure className="figure">
       <div className="row" role="group" aria-label="Choose a token to compare with">
-        <span>
-          Compare “{tokens[focus]}” with
-        </span>
+        <span>Compare “{tokens[focus]}” with</span>
         {tokens.slice(0, focus + 1).map((token, i) => (
           <button
             key={i}
@@ -117,39 +140,15 @@ export function ScoreFigure({ state }: { state: AttentionState }) {
           </button>
         ))}
       </div>
-      <div className="scroll">
-        <table className="numbers sum">
-          <thead>
-            <tr>
-              <th scope="col">feature</th>
-              {HEAD_DIMS.map((name) => (
-                <th key={name} scope="col">
-                  {name}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Query of “{tokens[focus]}”</th>
-              <Cells values={q} kind="query" />
-            </tr>
-            <tr>
-              <th scope="row">Key of “{tokens[source]}”</th>
-              <Cells values={k} kind="key" />
-            </tr>
-            <tr>
-              <th scope="row">Multiplied</th>
-              <Cells values={products} kind="plain" />
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <ScoreTable from={tokens[focus] ?? ''} to={tokens[source] ?? ''} q={q} k={k} />
       <p className="equation">
-        {products.map((p, i) => (i === 0 ? number(p) : p < 0 ? ` − ${number(-p)}` : ` + ${number(p)}`))}
-        {' = '}
-        {number(total)}, then ÷ √4 = <strong>{number(total / 2)}</strong>
+        {sumText(products)} = {number(total)}, then ÷ √4 = <strong>{number(total / 2)}</strong>
       </p>
+      <div className="row">
+        <button type="button" className="chip drillable" onClick={() => openPair(focus, source)}>
+          Follow it to the attention weight
+        </button>
+      </div>
       <figcaption>
         The four numbers have names only because this model was built by hand. In a trained model
         the dimensions are learned and rarely mean one nameable thing.
@@ -162,6 +161,7 @@ export function ScoreFigure({ state }: { state: AttentionState }) {
 
 export function SoftmaxFigure({ state }: { state: AttentionState }) {
   const { tokens, focus, result } = state
+  const openPair = usePairDrill(state)
   return (
     <figure className="figure">
       <table className="bars">
@@ -178,7 +178,11 @@ export function SoftmaxFigure({ state }: { state: AttentionState }) {
             const weight = result.weights[focus]?.[i] ?? 0
             return (
               <tr key={i}>
-                <th scope="row">{token}</th>
+                <th scope="row">
+                  <button type="button" className="row-button" onClick={() => openPair(focus, i)}>
+                    {token}
+                  </button>
+                </th>
                 <td>{number(result.scores[focus]?.[i] ?? 0)}</td>
                 <td>
                   <span className="bar-track">
@@ -191,6 +195,7 @@ export function SoftmaxFigure({ state }: { state: AttentionState }) {
           })}
         </tbody>
       </table>
+      <figcaption>Select a token to see how its weight is calculated.</figcaption>
     </figure>
   )
 }
@@ -246,7 +251,11 @@ export function ScalingFigure() {
               aria-label={`Average softmax weights, largest first: ${shares.map(percent).join(', ')}`}
             >
               {shares.map((share, i) => (
-                <span key={i} className="column-slot" title={`Key ranked ${i + 1}: ${percent(share)}`}>
+                <span
+                  key={i}
+                  className="column-slot"
+                  title={`Key ranked ${i + 1}: ${percent(share)}`}
+                >
                   {i === 0 && <span>{percent(share)}</span>}
                   <span className="column" style={{ height: `${share * 120}px` }} />
                 </span>
@@ -259,6 +268,11 @@ export function ScalingFigure() {
         Simulated: {SAMPLE_QUERIES} random queries, each against {SAMPLE_KEYS} random keys. Columns
         are the average weights, largest first.
       </figcaption>
+      <div className="row">
+        <DrillButton topic={{ title: 'Why scores grow with √d', content: <SpreadFigure /> }}>
+          Why scores grow with √d
+        </DrillButton>
+      </div>
     </figure>
   )
 }
@@ -268,6 +282,7 @@ export function ScalingFigure() {
 export function MaskFigure({ state }: { state: AttentionState }) {
   const { tokens, focus, setFocus, ending, setEnding, embeddings, head } = state
   const [causal, setCausal] = useState(true)
+  const openPair = usePairDrill(state, { causal })
   const { weights } = HEADS[head]
   const { weights: grid, outputs } = attend(embeddings, weights, { causal })
 
@@ -292,7 +307,9 @@ export function MaskFigure({ state }: { state: AttentionState }) {
       </div>
       <div className="scroll">
         <table className="grid">
-          <caption>Each row is one token’s attention, in percent</caption>
+          <caption>
+            Each row is one token’s attention, in percent. Select a cell to see its calculation.
+          </caption>
           <thead>
             <tr>
               <th scope="col">token</th>
@@ -310,13 +327,21 @@ export function MaskFigure({ state }: { state: AttentionState }) {
                   <button type="button" aria-pressed={i === focus} onClick={() => setFocus(i)}>
                     {token}
                     {changed[i] && <span className="changed" title="Depends on the last word" />}
-                    {changed[i] && <span className="visually-hidden"> (depends on the last word)</span>}
+                    {changed[i] && (
+                      <span className="visually-hidden"> (depends on the last word)</span>
+                    )}
                   </button>
                 </th>
                 {grid[i]?.map((weight, j) =>
                   causal && j > i ? (
                     <td key={j} className="hidden-cell">
-                      <span className="visually-hidden">hidden</span>
+                      <button
+                        type="button"
+                        className="cell-button"
+                        tabIndex={i === focus ? 0 : -1}
+                        aria-label={`${token} to ${tokens[j]}: hidden`}
+                        onClick={() => openPair(i, j)}
+                      />
                     </td>
                   ) : (
                     <td
@@ -325,7 +350,15 @@ export function MaskFigure({ state }: { state: AttentionState }) {
                       style={{ '--w': weight }}
                       title={`${token} to ${tokens[j]}: ${percent(weight)}`}
                     >
-                      {Math.round(weight * 100)}
+                      <button
+                        type="button"
+                        className="cell-button"
+                        tabIndex={i === focus ? 0 : -1}
+                        aria-label={`${token} to ${tokens[j]}: ${percent(weight)}`}
+                        onClick={() => openPair(i, j)}
+                      >
+                        {Math.round(weight * 100)}
+                      </button>
                     </td>
                   ),
                 )}
@@ -352,11 +385,16 @@ export function MixFigure({ state }: { state: AttentionState }) {
   const row = result.weights[focus] ?? []
   const output = result.outputs[focus] ?? []
 
+  const openPair = usePairDrill(state)
+
   return (
     <figure className="figure">
       <div className="scroll">
         <table className="numbers sum">
-          <caption>Weight times value, for each token “{tokens[focus]}” can see</caption>
+          <caption>
+            Weight times value, for each token “{tokens[focus]}” can see. Select one for the full
+            calculation.
+          </caption>
           <thead>
             <tr>
               <th scope="col">token</th>
@@ -371,9 +409,16 @@ export function MixFigure({ state }: { state: AttentionState }) {
           <tbody>
             {tokens.slice(0, focus + 1).map((token, i) => (
               <tr key={i}>
-                <th scope="row">{token}</th>
+                <th scope="row">
+                  <button type="button" className="row-button" onClick={() => openPair(focus, i)}>
+                    {token}
+                  </button>
+                </th>
                 <td className="cell weight">{percent(row[i] ?? 0)}</td>
-                <Cells values={(result.values[i] ?? []).map((v) => v * (row[i] ?? 0))} kind="plain" />
+                <Cells
+                  values={(result.values[i] ?? []).map((v) => v * (row[i] ?? 0))}
+                  kind="plain"
+                />
               </tr>
             ))}
           </tbody>
@@ -412,31 +457,47 @@ export function HeadsFigure({ state }: { state: AttentionState }) {
             <h3>{HEADS[id].name}</h3>
             <p>{HEADS[id].summary}</p>
           </div>
-          <div className="strip">
-            {tokens.map((token, i) => {
-              const weight = weights[focus]?.[i] ?? 0
-              return (
-                <span
-                  key={i}
-                  className={`token ${isStrong(weight) ? 'strong' : ''} ${i > focus ? 'future' : ''}`}
-                  style={{ '--w': weight }}
-                  title={`${token}: ${percent(weight)}`}
-                >
-                  {token}
-                </span>
-              )
-            })}
-          </div>
-          <button type="button" className="chip" aria-pressed={id === head} onClick={() => setHead(id)}>
+          <HeadStrip state={state} id={id} row={weights[focus] ?? []} />
+          <button
+            type="button"
+            className="chip"
+            aria-pressed={id === head}
+            onClick={() => setHead(id)}
+          >
             {id === head ? 'Used in every figure' : 'Use in every figure'}
           </button>
         </div>
       ))}
       <figcaption>
-        Both rows start from “{tokens[focus]}” and use the same embeddings. Only the query matrix
-        differs here. In a real model every head has its own three matrices.
+        Both rows start from “{tokens[focus]}” and use the same embeddings. Select a word to see its
+        calculation in that head. Only the query matrix differs here. In a real model every head has
+        its own three matrices.
       </figcaption>
     </figure>
+  )
+}
+
+function HeadStrip({ state, id, row }: { state: AttentionState; id: HeadId; row: Vector }) {
+  const openPair = usePairDrill(state, { head: id })
+  const { tokens, focus } = state
+  return (
+    <div className="strip">
+      {tokens.map((token, i) => {
+        const weight = row[i] ?? 0
+        return (
+          <button
+            key={i}
+            type="button"
+            className={`token ${isStrong(weight) ? 'strong' : ''} ${i > focus ? 'future' : ''}`}
+            style={{ '--w': weight }}
+            title={`${token}: ${percent(weight)}`}
+            onClick={() => openPair(focus, i)}
+          >
+            {token}
+          </button>
+        )
+      })}
+    </div>
   )
 }
 
@@ -473,9 +534,18 @@ const PARTS = [
 
 export function BlockFigure() {
   const [selected, setSelected] = useState<(typeof PARTS)[number]['id']>('attention')
+  const openTopic = useDrillDown()
   const part = PARTS.find((p) => p.id === selected) ?? PARTS[1]
   const button = (p: (typeof PARTS)[number]) => (
-    <button type="button" aria-pressed={p.id === selected} onClick={() => setSelected(p.id)}>
+    <button
+      type="button"
+      className="drillable"
+      aria-pressed={p.id === selected}
+      onClick={() => {
+        setSelected(p.id)
+        openTopic({ title: p.name, content: BLOCK_TOPICS[p.id] })
+      }}
+    >
       {p.name}
     </button>
   )
@@ -513,7 +583,6 @@ export function BlockFigure() {
 /* 8. KV cache */
 
 const CONTEXTS = [1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072]
-const LLAMA = { layers: 32, headWidth: 128, bytesPerNumber: 2 }
 const VARIANTS = [
   { kvHeads: 32, name: 'One per query head (multi-head)' },
   { kvHeads: 8, name: 'One per 4 query heads (grouped-query)' },
@@ -563,7 +632,19 @@ export function CacheFigure() {
       <dl className="sizes">
         {sizes.map(({ kvHeads, name, size }) => (
           <div key={kvHeads}>
-            <dt>{name}</dt>
+            <dt>
+              <DrillButton
+                className="row-button"
+                topic={{
+                  title: name,
+                  content: (
+                    <CacheBreakdown kvHeads={kvHeads} context={context} sessions={sessions} />
+                  ),
+                }}
+              >
+                {name}
+              </DrillButton>
+            </dt>
             <dd>
               <span className="bar-track">
                 <span className="bar" style={{ width: `${(size / largest) * 72}%` }} />

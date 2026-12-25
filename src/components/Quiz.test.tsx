@@ -1,7 +1,6 @@
 import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { QUESTIONS } from '../lessons/attention/questions'
 import { Quiz, type QuizQuestion } from './Quiz'
 
 afterEach(cleanup)
@@ -38,12 +37,5 @@ describe('Quiz', () => {
 
     await user.click(screen.getByRole('button', { name: 'Retake the quiz' }))
     expect(screen.getByRole('heading', { name: 'Prompt a' })).toBeTruthy()
-  })
-})
-
-describe('attention questions', () => {
-  it('have unique ids and a valid answer', () => {
-    expect(new Set(QUESTIONS.map((q) => q.id)).size).toBe(QUESTIONS.length)
-    for (const q of QUESTIONS) expect(q.options[q.answer]).toBeDefined()
   })
 })

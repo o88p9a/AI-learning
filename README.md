@@ -32,9 +32,12 @@ If Pages was off during a push, the deploy job fails. Turn it on and re-run that
 
 ## Structure
 
+- `src/lessons/path.ts`: the learning path, with every lesson in order
+- `docs/writing-lessons.md`: how to add a lesson
 - `src/lib/attention.ts`: the attention maths, independent of React
 - `src/lib/progress.ts`: saved progress and its storage backend
 - `src/lessons/attention/`: the lesson, its toy model, figures and questions
+- `src/pages/`: the home page, its system map, and `pages.ts`, the list of pages beside the lessons
 - `src/trends/`: the industry trends page. After rereading its sources, update `CHECKED` in `data.ts`
 - `src/lessons/attention/examples/`: the code shown in the lesson (TypeScript is tested in CI, Python is not)
 - `src/exercises/`: the system design exercises. Each file in `content/` is one exercise with its simulator, and `samples/` holds the code it shows

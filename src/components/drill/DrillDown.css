@@ -1,0 +1,135 @@
+.drill {
+  flex-direction: column;
+  width: min(56rem, 100% - 3rem);
+  max-width: none;
+  height: min(52rem, 100dvh - 3rem);
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 14px;
+  background: var(--page);
+  color: var(--ink);
+}
+
+.drill[open] {
+  display: flex;
+}
+
+.drill::backdrop {
+  background: rgb(20 10 35 / 60%);
+}
+
+.drill-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem clamp(1rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.drill-bar nav {
+  min-width: 0;
+}
+
+.drill-bar ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  list-style: none;
+}
+
+.drill-bar li {
+  display: flex;
+  align-items: center;
+  min-height: 2rem;
+  font-size: 0.9375rem;
+}
+
+.drill-bar li + li::before {
+  content: '/';
+  margin-right: 0.5rem;
+  color: var(--ink-soft);
+}
+
+.drill-bar li button {
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.drill-bar .chip {
+  flex: none;
+  min-height: 2.75rem;
+}
+
+.drill-levels {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.drill-level {
+  grid-auto-rows: max-content;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  padding: 1.5rem clamp(1rem, 3vw, 2rem) 3rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--page);
+}
+
+/* Hidden this way, not with display, so the scroll position survives. */
+.drill-level[inert] {
+  visibility: hidden;
+}
+
+.drill-level > * {
+  min-width: 0;
+}
+
+.drill-level > p,
+.drill-level > ul,
+.drill-level > .tldr {
+  max-width: 44rem;
+}
+
+.drill-level > ul {
+  padding-left: 1.25rem;
+}
+
+.drill-level > .button {
+  justify-self: start;
+}
+
+/* The plus says that a part opens. */
+.drillable::after {
+  content: '+';
+  display: inline-grid;
+  place-items: center;
+  width: 1.15em;
+  height: 1.15em;
+  margin-left: 0.45em;
+  border: 1.5px solid currentcolor;
+  border-radius: 50%;
+  font-weight: 700;
+  line-height: 0.9;
+  vertical-align: -0.15em;
+}
+
+@media (max-width: 48rem) {
+  .drill {
+    width: 100%;
+    height: 100dvh;
+    margin: 0;
+    border-radius: 0;
+  }
+}

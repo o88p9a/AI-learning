@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { DrillButton } from '../../components/drill/DrillDown'
+import { SoftmaxArithmetic } from './calculations'
 import { softmax } from './examples/softmax'
 import { number, percent } from './format'
 
@@ -50,12 +52,32 @@ export function SoftmaxPlayground() {
         />
       </label>
       <div className="row">
-        <button type="button" className="chip" onClick={() => setScores(scores.map((s) => Math.min(5, s + 1)))} disabled={Math.max(...scores) > 4}>
+        <button
+          type="button"
+          className="chip"
+          onClick={() => setScores(scores.map((s) => Math.min(5, s + 1)))}
+          disabled={Math.max(...scores) > 4}
+        >
           Add 1 to every score
         </button>
-        <button type="button" className="chip" onClick={() => { setScores([4, 2, 1]); setTemperature(1) }}>
+        <button
+          type="button"
+          className="chip"
+          onClick={() => {
+            setScores([4, 2, 1])
+            setTemperature(1)
+          }}
+        >
           Reset
         </button>
+        <DrillButton
+          topic={{
+            title: 'The arithmetic of softmax',
+            content: <SoftmaxArithmetic names={NAMES} scores={scores} temperature={temperature} />,
+          }}
+        >
+          Show the arithmetic
+        </DrillButton>
       </div>
       <figcaption>
         Temperature divides the scores first. It is the same setting that LLM APIs offer, where it
