@@ -3,9 +3,10 @@
 Interactive lessons on how LLMs, RAG and agent harnesses work internally, for software engineers.
 Built with TypeScript and React, and hosted on GitHub Pages.
 
-The first lesson, **How attention works**, covers queries, keys and values, scoring, softmax, the
+The first lesson, **How attention works**, covers queries, keys and values, scoring, softmax, scaling, the
 causal mask, multiple heads, the transformer layer and the KV cache, and ends with a quiz. Its
-figures run real attention on a tiny hand-built model.
+figures run real attention on a tiny hand-built model. Every concept opens with a TL;DR and a basic
+example.
 
 ![The attention lesson: arcs run from the word “overloaded” back to the words it attends to, most strongly “server”](docs/screenshots/lesson-opening.png)
 

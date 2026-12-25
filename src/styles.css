@@ -350,8 +350,6 @@ input {
 /* Lesson */
 
 .note {
-  max-width: 44rem;
-  margin-top: 2.5rem;
   color: var(--ink-soft);
 }
 
@@ -366,6 +364,26 @@ input {
   display: grid;
   align-content: start;
   gap: 1rem;
+}
+
+.tldr {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1rem 1.15rem;
+  border-radius: 8px;
+  background: var(--sunken);
+  line-height: 1.5;
+}
+
+.tldr strong {
+  margin-right: 0.35em;
+}
+
+.intro {
+  display: grid;
+  gap: 1rem;
+  max-width: 44rem;
+  margin-top: 2.5rem;
 }
 
 .prose .query,

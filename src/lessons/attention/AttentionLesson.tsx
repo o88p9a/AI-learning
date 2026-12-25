@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from 'react'
 import { useProgressStore } from '../../components/ProgressContext'
 import { Quiz, type QuizResult } from '../../components/Quiz'
+import { Tldr } from '../../components/Tldr'
 import {
   BlockFigure,
   CacheFigure,
@@ -76,8 +77,10 @@ export function AttentionLesson({ section }: { section: string | undefined }) {
         <div className="page">
           <h1>How attention works</h1>
           <p>
-            A language model reads “overloaded” and has to work out what was overloaded. Attention is
-            the step where it looks back. Swap the last word, or pick any other word, and watch where
+            A language model reads “overloaded” and has to work out what was overloaded. Attention
+            is
+            the step where it looks back. Swap the last word, or pick any other word, and watch
+            where
             it looks.
           </p>
           <ArcSentence state={state} />
@@ -92,30 +95,52 @@ export function AttentionLesson({ section }: { section: string | undefined }) {
       <SentenceBar state={state} />
 
       <div className="page">
-        <p className="note">
-          The figures compute real attention on a model small enough to read: nine words, six numbers
-          per word, matrices set by hand. The bar above stays with you. Darker words get more
-          attention from the selected one, and every figure follows your selection.
-        </p>
+        <div className="intro">
+          <Tldr
+            example={
+              <>
+                In the sentence above, “overloaded” takes most of its information from “server”, and
+                “malformed” takes it from “request”.
+              </>
+            }
+          >
+            Attention lets each token (roughly, a word) collect information from the tokens before
+            it, and take more from the relevant ones.
+          </Tldr>
+          <p className="note">
+            The figures compute real attention on a tiny model with hand-set numbers. The bar above
+            stays with you: darker words get more attention from the selected one, and the figures
+            follow your selection.
+          </p>
+        </div>
 
         <Section
           id="projections"
           text={
             <>
+              <Tldr
+                example={
+                  <>
+                    On a job board, your search is the query, the title of a posting is its key, and
+                    the posting you open is the value.
+                  </>
+                }
+              >
+                Every token gets three lists of numbers. Its <b className="query">query</b> says
+                what it is looking for, its <b className="key">key</b> says how it can be found, and
+                its <b className="value">value</b> is what it passes on.
+              </Tldr>
               <p>
-                Each token enters as a list of numbers, its embedding. Three learned matrices turn
-                that one list into three shorter ones, each with a different job.
+                A token starts as one list of numbers, its embedding. Three learned matrices turn it
+                into the query, key and value.
               </p>
               <p>
-                Think of a lookup in a map, but a soft one. The <b className="query">query</b> is
-                what you search for, the <b className="key">key</b> is what each entry is indexed
-                under, and the <b className="value">value</b> is what you get back. A map returns
-                the one entry whose key matches. Attention returns a blend of all entries, in
-                proportion to how well they match.
+                Unlike a map lookup, which returns the one matching entry, attention returns a blend
+                of all entries in proportion to how well they match.
               </p>
               <p>
-                Keeping the three apart matters. “overloaded” looks for a machine, but it is not one
-                itself, so its query and its key have to be able to differ.
+                The three are separate because they do different jobs. “overloaded” looks for a
+                machine but is not one, so its query and key must be able to differ.
               </p>
             </>
           }
@@ -127,20 +152,25 @@ export function AttentionLesson({ section }: { section: string | undefined }) {
           id="scores"
           text={
             <>
+              <Tldr
+                example={
+                  <>
+                    The query [2, 1] and the key [3, 0] score 2×3 + 1×0 = 6, a good match. With the
+                    key [0, 1], the score is only 1.
+                  </>
+                }
+              >
+                A score says how well one token’s query fits another token’s key. Multiply the two
+                lists number by number, then add up the results.
+              </Tldr>
               <p>
-                To see how relevant one token is to another, multiply the first token’s query by the
-                second token’s key, number by number, and add up the results. Large positive numbers
-                in the same places give a high score.
+                Compare “overloaded” with “server”, then with “request”. Both are things, so both
+                score. Only the server is also a machine, so it scores higher.
               </p>
               <p>
-                Compare “overloaded” with “server” and then with “request”. Both are things, so both
-                score. Only the server is also a machine.
-              </p>
-              <p>
-                Now pick “The” and “the” as the token to compare with. Their scores are identical,
-                because nothing here says where a word sits. Real models add position information.
-                Many rotate each query and key by an angle that depends on its position (rotary
-                embeddings, or RoPE), so distance affects the score too.
+                Then compare it with “The” and “the”. The scores are identical, because nothing here
+                says where a word sits. Real models add position, often by rotating each query and
+                key by an angle that depends on it (rotary embeddings, or RoPE).
               </p>
             </>
           }
@@ -152,25 +182,58 @@ export function AttentionLesson({ section }: { section: string | undefined }) {
           id="softmax"
           text={
             <>
+              <Tldr
+                example={
+                  <>
+                    The scores 2, 1 and 0 become 67%, 24% and 9%.
+                  </>
+                }
+              >
+                Softmax turns any list of scores into percentages that add up to 100%, and gives the
+                highest score a bigger lead.
+              </Tldr>
               <p>
-                Scores can be any size. Softmax raises <i>e</i> to each score and divides by the
-                total, which gives positive shares that add up to 100%. A lead of 2 points becomes a
-                share about 7.4 times as large, since e² ≈ 7.4.
+                It raises <i>e</i> to each score, then divides by the total. Only the differences
+                matter: a lead of 2 points always means a share about 7.4 times as large, since e² ≈
+                7.4.
               </p>
               <p>
-                That exponential is also a hazard. A wider head sums more products, so its dot
-                products spread further from zero: the standard deviation grows with √d. Move the
-                slider and watch the raw version give nearly everything to one key.
-              </p>
-              <p>
-                Once softmax saturates like that, its gradient is close to zero and the head stops
-                learning. Dividing every score by √d keeps the spread constant at any width. That is
-                the “scaled” in scaled dot-product attention.
+                The resulting shares are the attention weights, the numbers behind the arcs at the
+                top of this page.
               </p>
             </>
           }
         >
           <SoftmaxFigure state={state} />
+        </Section>
+
+        <Section
+          id="scaling"
+          text={
+            <>
+              <Tldr
+                example={
+                  <>
+                    Scores of 8 and 4 become 98% and 2%. With d = 4 you divide by 2 first, and
+                    scores of 4 and 2 become 88% and 12%.
+                  </>
+                }
+              >
+                Longer queries and keys give bigger scores, and softmax then gives almost everything
+                to one token. Dividing by √d, where d is their length, prevents that.
+              </Tldr>
+              <p>
+                Each extra number adds one more product to the sum, so the typical score grows with
+                √d. Move the slider and watch the raw version collapse onto one key.
+              </p>
+              <p>
+                This matters in training. When softmax is that one-sided, its gradient is close to
+                zero and the head stops learning. This division is the “scaled” in scaled
+                dot-product attention.
+              </p>
+            </>
+          }
+        >
           <ScalingFigure />
         </Section>
 
@@ -178,19 +241,28 @@ export function AttentionLesson({ section }: { section: string | undefined }) {
           id="mask"
           text={
             <>
+              <Tldr
+                example={
+                  <>
+                    In “I drink tea”, the word “drink” can see “I” but not “tea”, because “tea” is
+                    what the model has to predict at that point.
+                  </>
+                }
+              >
+                Each token can see itself and the tokens before it, never the ones after it.
+              </Tldr>
               <p>
-                A model that generates text is trained to predict each next token. If a position
-                could see the tokens after it, the answer would be in plain view. So scores for
-                later tokens are set to −∞ before softmax, which makes their weight exactly zero.
+                Scores for later tokens are set to −∞ before softmax, which makes their weight
+                exactly zero.
               </p>
               <p>
-                Look at the row for “it”. The word that settles its meaning has not arrived yet, so
-                the first head splits it evenly between “server” and “request”.
+                Look at the row for “it” with the first head. The word that settles its meaning has
+                not arrived yet, so its attention is split evenly between “server” and “request”.
               </p>
               <p>
-                The mask has a consequence you will meet in production. Turn it off and count the
-                rows that depend on the last word. With the mask on, only the last row does. Earlier
-                results never change when text is appended, so they can be cached and reused.
+                Now turn the mask off and count the rows that depend on the last word. With the mask
+                on, only the last row does. Adding text never changes earlier results, so they can
+                be cached and reused.
               </p>
             </>
           }
@@ -202,19 +274,25 @@ export function AttentionLesson({ section }: { section: string | undefined }) {
           id="mix"
           text={
             <>
+              <Tldr
+                example={
+                  <>
+                    With weights of 75% and 25% and values of 8 and 4, the output is 0.75×8 + 0.25×4
+                    = 7.
+                  </>
+                }
+              >
+                The output for a token is the sum of all the values it can see, each multiplied by
+                its weight.
+              </Tldr>
               <p>
-                Each visible token’s value is multiplied by its weight, and the results are added
-                up. The sum is what this head reports back for the selected token.
+                With the first head, the output for “overloaded” is mostly “thing” and “machine”.
+                The server’s content has moved to the position of another word.
               </p>
               <p>
-                For “overloaded”, the output is mostly “thing” and “machine”: the server’s content
-                has moved to the position of a different word. That is all attention does. It moves
-                information between positions.
-              </p>
-              <p>
-                Weight alone does not tell you what mattered. A token with a large weight and a
-                near-zero value contributes almost nothing, so be careful when someone explains a
-                prediction with an attention map.
+                A large weight does not prove influence. If the value is close to zero, the token
+                still contributes almost nothing, so be careful with explanations based on attention
+                maps.
               </p>
             </>
           }
@@ -226,19 +304,24 @@ export function AttentionLesson({ section }: { section: string | undefined }) {
           id="heads"
           text={
             <>
+              <Tldr
+                example={
+                  <>
+                    Three people review the same pull request: one checks security, one checks
+                    naming, one checks tests. Their notes are then combined.
+                  </>
+                }
+              >
+                A head is one complete round of attention with its own matrices. A layer runs
+                several at once, so each can look for something different.
+              </Tldr>
               <p>
-                One set of matrices can ask one kind of question. A layer therefore runs several
-                heads side by side, each with its own query, key and value matrices, and joins their
-                outputs.
-              </p>
-              <p>
-                Heads are cheap because each works on a narrow slice. 32 heads of width 128 cost
-                about as much as one head of width 4,096, but produce 32 separate patterns.
+                Each head works on a narrow slice, so 32 heads of width 128 cost about as much as
+                one of width 4,096, but give 32 separate patterns.
               </p>
               <p>
                 The two heads here were given their questions. Trained heads find their own. Some
-                turn out to be readable, such as heads that attend to the previous token, and many
-                do not.
+                are readable, such as heads that attend to the previous token, and many are not.
               </p>
             </>
           }
@@ -250,16 +333,26 @@ export function AttentionLesson({ section }: { section: string | undefined }) {
           id="block"
           text={
             <>
-              <p>
-                Attention is one of two parts in a transformer layer. The other, a feed-forward
-                network, processes each position on its own.
-              </p>
+              <Tldr
+                example={
+                  <>
+                    A team shares what it knows in a meeting, then everyone works alone on what they
+                    heard. Repeat 32 times.
+                  </>
+                }
+              >
+                A transformer layer has two parts. Attention moves information between tokens, then
+                a feed-forward network processes each token on its own. The model stacks many such
+                layers.
+              </Tldr>
               <p>
                 Neither part replaces its input. Each adds its result to a running stream, so later
-                layers can still read what earlier ones wrote. By the end, the vector at the last
-                position has collected enough to predict the next token.
+                layers can still read what earlier ones wrote.
               </p>
-              <p>Select a part to see what goes in and what comes out.</p>
+              <p>
+                At the last position, the stream ends up holding what is needed to predict the next
+                token. Select a part to see what goes in and what comes out.
+              </p>
             </>
           }
         >
@@ -270,25 +363,29 @@ export function AttentionLesson({ section }: { section: string | undefined }) {
           id="cache"
           text={
             <>
+              <Tldr
+                example={
+                  <>
+                    After a prompt of 1,000 tokens, each head computes one new key and value for the
+                    next token instead of 1,001. It is memoisation, paid for in GPU memory.
+                  </>
+                }
+              >
+                Keys and values of earlier tokens never change, so the model stores them instead of
+                computing them again for every new token. That store is the KV cache.
+              </Tldr>
               <p>
-                Text is generated one token at a time. Because of the mask, keys and values of
-                earlier tokens never change, so the server keeps them. Each step then computes one
-                new query and compares it with every cached key.
+                A long prompt therefore costs twice: a delay while it is first processed (prefill),
+                then memory for as long as the model is generating.
               </p>
               <p>
-                This is why a long prompt has two costs: a delay while the whole prompt is processed
-                (prefill), then a cache that stays in GPU memory for as long as the model is
-                generating.
+                The cache grows with context length and with the number of conversations, which
+                often limits how many users one GPU can serve. Sharing keys and values between query
+                heads shrinks it and keeps every attention pattern.
               </p>
               <p>
-                The cache grows with context length and with the number of conversations, which often
-                limits how many users one GPU can serve. Sharing keys and values between query heads
-                cuts it without removing any attention patterns.
-              </p>
-              <p>
-                It will matter again for agents. A harness that keeps the start of its prompt
-                unchanged lets the provider reuse the cache. One that edits early text forces
-                everything after the edit to be recomputed.
+                Agents depend on this too. If the start of the prompt stays unchanged, its cache can
+                be reused. An edit near the start forces everything after it to be recomputed.
               </p>
             </>
           }
