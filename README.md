@@ -7,6 +7,8 @@ The first lesson, **How attention works**, covers queries, keys and values, scor
 causal mask, multiple heads, the transformer layer and the KV cache, and ends with a quiz. Its
 figures run real attention on a tiny hand-built model.
 
+![The attention lesson: arcs run from the word “overloaded” back to the words it attends to, most strongly “server”](docs/screenshots/lesson-opening.png)
+
 ## Develop
 
 Needs Node 22.12 or newer.
@@ -23,6 +25,9 @@ Every pull request runs the checks. Every push to `main` runs them again and pub
 
 Set this up once: in **Settings > Pages**, set **Source** to **GitHub Actions**. On GitHub Free,
 Pages works only for public repositories; a private one needs GitHub Pro.
+
+If Pages was off during a push, the deploy job fails. Turn it on and re-run that job from the
+**Actions** tab.
 
 ## Structure
 
