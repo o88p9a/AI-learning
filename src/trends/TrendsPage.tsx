@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { CodeExample } from '../components/CodeExample'
 import { Tldr } from '../components/Tldr'
 import { CHECKED } from './data'
 import { HorizonChart } from './HorizonChart'
@@ -22,12 +23,10 @@ function TrendSection({ trend }: { trend: Trend }) {
       <div className="figures">
         <Figure />
         {trend.code && (
-          <figure className="figure">
-            <pre>
-              <code>{trend.code.text}</code>
-            </pre>
-            <figcaption>{trend.code.caption}</figcaption>
-          </figure>
+          <CodeExample
+            title={trend.code.title}
+            samples={[{ language: 'TypeScript', code: trend.code.text }]}
+          />
         )}
         <div className="sources">
           <h3>Sources</h3>

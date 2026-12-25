@@ -124,11 +124,6 @@
   top: 0.3rem;
 }
 
-.chip:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-
 .hero-source {
   margin-top: 1.5rem;
   color: var(--ink-soft);
@@ -167,12 +162,6 @@
 }
 
 /* Figures */
-
-.trends pre {
-  margin: 0;
-  overflow-x: auto;
-  font: 0.875rem/1.6 ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-}
 
 .price-columns {
   height: 160px;
@@ -236,10 +225,6 @@
 
 .lags td {
   white-space: nowrap;
-}
-
-.legend {
-  gap: 1.5rem;
 }
 
 .dots {

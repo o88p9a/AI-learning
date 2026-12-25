@@ -31,7 +31,7 @@ export interface Trend {
   advice: ReactNode
   /** How far the evidence goes. */
   certainty: ReactNode
-  code?: { caption: string; text: string }
+  code?: { title: string; text: string }
   Figure: () => ReactNode
   sources: readonly Source[]
 }
@@ -135,7 +135,7 @@ export const TRENDS: readonly Trend[] = [
     certainty:
       'That it is unsolved is well supported. The rates are not a forecast for your system: attackers in the competition could see the full conversation, which real ones usually cannot.',
     code: {
-      caption: 'The limit sits in the harness, where injected text cannot change it.',
+      title: 'Enforce the limit in the harness',
       text: `async function runTool(call: ToolCall, run: Run) {
   const tool = tools[call.name]
   if (!tool) throw new Error(\`Unknown tool: \${call.name}\`)
@@ -213,7 +213,7 @@ export const TRENDS: readonly Trend[] = [
     certainty:
       'The fall is measured on benchmarks, which models may be trained to pass. Epoch’s other ways of averaging give 43% to 58% per quarter. Whether it continues is a guess.',
     code: {
-      caption: 'Effort in the Claude API, set per route.',
+      title: 'Set effort per route in the Claude API',
       text: `const routes = {
   classifyTicket: { model: 'claude-haiku-5-5', effort: 'low' },
   planMigration: { model: 'claude-opus-5-6', effort: 'high' },
