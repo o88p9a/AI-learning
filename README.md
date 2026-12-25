@@ -37,6 +37,7 @@ If Pages was off during a push, the deploy job fails. Turn it on and re-run that
 - `src/lib/attention.ts`: the attention maths, independent of React
 - `src/lib/progress.ts`: saved progress and its storage backend
 - `src/lessons/attention/`: the lesson, its toy model, figures and questions
+- `src/lessons/rag/`: the six RAG lessons. `examples/` holds the code they show, `engine/` the small search engine behind the figures
 - `src/pages/`: the home page, its system map, and `pages.ts`, the list of pages beside the lessons
 - `src/trends/`: the industry trends page. After rereading its sources, update `CHECKED` in `data.ts`
 - `src/lessons/attention/examples/`: the code shown in the lesson (TypeScript is tested in CI, Python is not)
