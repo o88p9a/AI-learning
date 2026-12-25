@@ -340,7 +340,7 @@ export default function WhatIsAnLlm() {
           Even for tasks it can do, a fluent answer is not proof of a correct one.{' '}
           <LessonLink id="llm-limits">Read about its limits.</LessonLink>
         </p>
-        <p className="sources">
+        <p className="llm-sources">
           Model sizes:{' '}
           <Source href="https://ar5iv.labs.arxiv.org/html/2407.21783">The Llama 3 Herd of Models</Source>
           .

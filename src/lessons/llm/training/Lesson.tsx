@@ -207,7 +207,7 @@ export default function Training() {
           author="Andrej Karpathy, 3.5 hours"
           why="The most complete walk through all these stages for a general audience. No maths needed."
         />
-        <p className="sources">
+        <p className="llm-sources">
           Sources: <Source href="https://ar5iv.labs.arxiv.org/html/2407.21783">Llama 3</Source>,{' '}
           <Source href="https://arxiv.org/abs/2203.02155">InstructGPT</Source>,{' '}
           <Source href="https://arxiv.org/abs/2305.18290">DPO</Source>,{' '}

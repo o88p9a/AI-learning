@@ -1,6 +1,6 @@
 /* Shared by the LLM foundation lessons. Everything stacks on phones and controls stay 44px tall. */
 
-.pick,
+.llm-pick,
 .drills {
   display: flex;
   flex-wrap: wrap;
@@ -14,20 +14,19 @@
   font-size: 0.9375rem;
 }
 
-.pick .chip,
-.figure .chip,
-.hero .chip {
+.llm-pick .chip,
+.llm-figure .chip {
   min-height: 2.75rem;
   padding: 0.4rem 0.85rem;
 }
 
-.toggle {
+.llm-toggle {
   min-height: 2.75rem;
   padding-block: 0.4rem;
   margin: 0;
 }
 
-.toggle input {
+.llm-toggle input {
   flex: none;
 }
 
@@ -36,13 +35,13 @@
   gap: 1.25rem;
 }
 
-.split {
+.llm-split {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   gap: 1.25rem 2rem;
 }
 
-.split > * {
+.llm-split > * {
   display: grid;
   align-content: start;
   gap: 0.6rem;
@@ -98,13 +97,13 @@ button.hbar:hover {
   text-align: right;
 }
 
-.off {
+.llm-off {
   opacity: 0.45;
 }
 
 /* Text the model reads or writes */
 
-.paper {
+.llm-paper {
   padding: 0.85rem 1rem;
   border-radius: 8px;
   background: var(--sunken);
@@ -113,30 +112,30 @@ button.hbar:hover {
   white-space: pre-wrap;
 }
 
-.paper .new {
+.llm-paper .new {
   background: var(--weight);
   color: var(--on-weight);
   border-radius: 4px;
   padding: 0.1rem 0.25rem;
 }
 
-.paper .marker {
+.llm-paper .marker {
   color: var(--literal);
   font-weight: 650;
 }
 
-.paper .cut {
+.llm-paper .cut {
   color: var(--ink-soft);
   text-decoration: line-through;
 }
 
-.pieces {
+.llm-pieces {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
 }
 
-.piece {
+.llm-piece {
   display: inline-grid;
   justify-items: center;
   min-height: 2.75rem;
@@ -150,47 +149,47 @@ button.hbar:hover {
   overflow-wrap: anywhere;
 }
 
-.piece small {
+.llm-piece small {
   color: var(--ink-soft);
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
 }
 
-button.piece {
+button.llm-piece {
   border-color: var(--control-line);
 }
 
-.piece[aria-pressed='true'],
-.piece.lit {
+.llm-piece[aria-pressed='true'],
+.llm-piece.lit {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--on-accent);
 }
 
-.piece[aria-pressed='true'] small,
-.piece.lit small {
+.llm-piece[aria-pressed='true'] small,
+.llm-piece.lit small {
   color: inherit;
 }
 
-.piece.shade {
+.llm-piece.shade {
   background: color-mix(in oklab, var(--weight) calc(var(--w) * 100%), var(--sunken));
 }
 
-.piece.shade.strong,
-.piece.shade.strong small {
+.llm-piece.shade.strong,
+.llm-piece.shade.strong small {
   color: var(--on-weight);
 }
 
-button.piece.shade[aria-pressed='true'] {
+button.llm-piece.shade[aria-pressed='true'] {
   outline: 3px solid var(--accent);
   outline-offset: 1px;
 }
 
-button.piece.shade[aria-pressed='true']:not(.strong) {
+button.llm-piece.shade[aria-pressed='true']:not(.strong) {
   color: var(--ink);
 }
 
-.piece.dashed {
+.llm-piece.dashed {
   border-style: dashed;
   background: transparent;
 }
@@ -243,15 +242,15 @@ button.piece.shade[aria-pressed='true']:not(.strong) {
 .part-e { --part: var(--right); }
 .part-f { --part: var(--control-line); }
 
-.result {
+.llm-result {
   padding: 0.85rem 1rem;
   border-left: 4px solid var(--accent);
   background: var(--sunken);
   border-radius: 0 8px 8px 0;
 }
 
-.result.good { border-color: var(--right); }
-.result.bad { border-color: var(--wrong); }
+.llm-result.good { border-color: var(--right); }
+.llm-result.bad { border-color: var(--wrong); }
 
 .big {
   font-size: 1.5rem;
@@ -286,14 +285,14 @@ button.card-row {
   box-shadow: inset 5px 0 var(--accent);
 }
 
-.soft {
+.llm-soft {
   color: var(--ink-soft);
 }
 
 .good-text { color: var(--right); }
 .bad-text { color: var(--wrong); }
 
-.plot {
+.llm-plot {
   display: block;
   width: 100%;
   max-width: 44rem;
@@ -301,7 +300,7 @@ button.card-row {
   overflow: visible;
 }
 
-.plot text {
+.llm-plot text {
   fill: var(--ink);
   font-size: 18px;
 }
@@ -314,52 +313,52 @@ button.card-row {
   color: var(--ink-soft);
   font-size: 0.9375rem;
 }
-.plot .axis { stroke: var(--control-line); fill: none; stroke-width: 1.5; }
-.plot .curve { stroke: var(--accent); fill: none; stroke-width: 3; }
-.plot .curve-b { stroke: var(--key); fill: none; stroke-width: 3; }
-.plot .dot { fill: var(--query); }
+.llm-plot .axis { stroke: var(--control-line); fill: none; stroke-width: 1.5; }
+.llm-plot .curve { stroke: var(--accent); fill: none; stroke-width: 3; }
+.llm-plot .curve-b { stroke: var(--key); fill: none; stroke-width: 3; }
+.llm-plot .llm-dot { fill: var(--query); }
 
-.table {
+.llm-table {
   width: 100%;
   font-size: 0.9375rem;
 }
 
-.table th,
-.table td {
+.llm-table th,
+.llm-table td {
   padding: 0.4rem 0.6rem;
   border-bottom: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
 }
 
-.table .mid {
+.llm-table .mid {
   text-align: center;
 }
 
-.plain-list {
+.llm-plain-list {
   display: grid;
   gap: 0.4rem;
   padding-left: 1.2rem;
 }
 
-.sources {
+.llm-sources {
   color: var(--ink-soft);
   font-size: 0.9375rem;
 }
 
 /* The lesson-opening figure sits on the dark hero. */
-.hero .figure {
+.hero .llm-figure {
   margin-top: 1.75rem;
   background: rgb(255 255 255 / 7%);
 }
 
-.hero .piece,
-.hero .paper {
+.hero .llm-piece,
+.hero .llm-paper {
   background: #3d2660;
 }
 
-.hero .piece[aria-pressed='true'],
-.hero .piece.lit {
+.hero .llm-piece[aria-pressed='true'],
+.hero .llm-piece.lit {
   background: var(--accent);
 }
 
@@ -446,7 +445,7 @@ button.card-row {
   text-align: center;
 }
 
-textarea.paper {
+textarea.llm-paper {
   font-size: 1rem;
 }
 
@@ -462,15 +461,15 @@ textarea.paper {
   }
 
   /* Charts shrink with the screen, so their labels are drawn larger to stay readable. */
-  .plot text {
+  .llm-plot text {
     font-size: 28.5px;
   }
 
-  .plot.word-map text {
+  .llm-plot.word-map text {
     font-size: 18.6px;
   }
 
-  .plot.angle text {
+  .llm-plot.angle text {
     font-size: 17px;
   }
 

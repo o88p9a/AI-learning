@@ -136,7 +136,7 @@ export default function Sampling() {
         figures={<RoundingFigure />}
       >
         <p>Design for variation: validate outputs, and test how often something works, not whether it worked once.</p>
-        <p className="sources">
+        <p className="llm-sources">
           Source:{' '}
           <Source href="https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/">
             Defeating Nondeterminism in LLM Inference

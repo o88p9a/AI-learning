@@ -92,7 +92,7 @@ export function TrainFigure() {
         {
           title: 'How this differs from an LLM',
           content: (
-            <ul className="plain-list">
+            <ul className="llm-plain-list">
               <li>It sees two letters. An LLM sees thousands of tokens.</li>
               <li>It has a row of numbers per situation. An LLM shares its parameters over all situations, which lets it handle text it never saw.</li>
               <li>It uses all examples in every step. An LLM uses a small batch at a time.</li>
@@ -115,7 +115,7 @@ export function TrainFigure() {
           setRate(value)
         }}
       />
-      <svg className="plot" viewBox="0 0 600 168" role="img" aria-label={`Loss after ${steps} steps: ${losses.at(-1)?.toFixed(2)}`}>
+      <svg className="llm-plot" viewBox="0 0 600 168" role="img" aria-label={`Loss after ${steps} steps: ${losses.at(-1)?.toFixed(2)}`}>
         <path className="axis" d="M44 8V162H592" />
         {[0, 2, 4].map((v) => (
           <text key={v} x="36" y={y(v) + 5} textAnchor="end">{v}</text>
@@ -145,8 +145,8 @@ export function TrainFigure() {
         </span>
       </div>
       <div>
-        <p className="soft">Words it writes now:</p>
-        <p className="paper">{samples.join('  ')}</p>
+        <p className="llm-soft">Words it writes now:</p>
+        <p className="llm-paper">{samples.join('  ')}</p>
       </div>
     </Figure>
   )
@@ -171,7 +171,7 @@ export function SurpriseFigure() {
           content: (
             <>
               <p>The loss for one token is −ln(p), where p is the probability given to the right token.</p>
-              <table className="table">
+              <table className="llm-table">
                 <thead>
                   <tr><th scope="col">Probability</th><th scope="col">Loss</th></tr>
                 </thead>
@@ -201,15 +201,15 @@ export function SurpriseFigure() {
       ]}
     >
       <Pick label="Text" options={LABELS.map((label, value) => ({ value, label }))} value={index} onChange={setIndex} />
-      <div className="pieces">
-        <span className="piece dashed">{item.first}</span>
+      <div className="llm-pieces">
+        <span className="llm-piece dashed">{item.first}</span>
         {tokens.map(([text, probability], i) => {
           const w = Math.min(1, nats(probability) / 12)
           return (
             <button
               key={i}
               type="button"
-              className={`piece shade ${w > 0.5 ? 'strong' : ''}`}
+              className={`llm-piece shade ${w > 0.5 ? 'strong' : ''}`}
               style={{ '--w': w }}
               aria-pressed={i === picked}
               onClick={() => setPicked(i)}
@@ -219,7 +219,7 @@ export function SurpriseFigure() {
           )
         })}
       </div>
-      <p className="result" role="status">
+      <p className="llm-result" role="status">
         “{visible(token)}” had a probability of <strong>{percent(p)}</strong>, so its loss is {nats(p).toFixed(1)}.
         {best === token ? ' It was the model’s first choice.' : ` The model’s first choice was “${visible(best)}” with ${percent(bestP)}.`}
       </p>
@@ -267,12 +267,12 @@ export function DescentFigure() {
       ]}
     >
       <Slider label="Learning rate" shown={rate.toFixed(1)} value={rate} min={0.2} max={5.8} step={0.2} onChange={(v) => { setRate(v); setPath([0.8]) }} />
-      <svg className="plot" viewBox="0 0 600 215" role="img" aria-label={`After ${path.length - 1} steps the loss is ${height(at).toFixed(2)}`}>
+      <svg className="llm-plot" viewBox="0 0 600 215" role="img" aria-label={`After ${path.length - 1} steps the loss is ${height(at).toFixed(2)}`}>
         <path className="axis" d="M30 6V205H595" />
         <path className="curve" d={curve.map((w, i) => `${i ? 'L' : 'M'}${x(w)} ${y(height(w))}`).join('')} />
         <path className="axis" strokeDasharray="4 4" d={path.map((w, i) => `${i ? 'L' : 'M'}${x(w)} ${y(height(w))}`).join('')} />
         {path.map((w, i) => (
-          <circle key={i} className="dot" cx={x(w)} cy={y(height(w))} r={i === path.length - 1 ? 9 : 4} />
+          <circle key={i} className="llm-dot" cx={x(w)} cy={y(height(w))} r={i === path.length - 1 ? 9 : 4} />
         ))}
       </svg>
       <p role="status">
@@ -337,14 +337,14 @@ export function MaskFigure() {
         },
       ]}
     >
-      <div className="pieces">
+      <div className="llm-pieces">
         {MASKED.map(([token, on], i) => (
-          <button key={i} type="button" className={`piece ${on ? 'shade strong' : 'dashed'}`} style={{ '--w': 1 }} aria-pressed={i === picked} onClick={() => setPicked(i)}>
+          <button key={i} type="button" className={`llm-piece ${on ? 'shade strong' : 'dashed'}`} style={{ '--w': 1 }} aria-pressed={i === picked} onClick={() => setPicked(i)}>
             {token}
           </button>
         ))}
       </div>
-      <p className="result" role="status">
+      <p className="llm-result" role="status">
         {text === '<end>'
           ? 'Learning to produce this token is how the model learns to stop.'
           : counts
@@ -421,18 +421,18 @@ export function PreferenceFigure() {
       ]}
     >
       <p>
-        <span className="soft">Prompt {round + 1}:</span> <strong>{duel.prompt}</strong>
+        <span className="llm-soft">Prompt {round + 1}:</span> <strong>{duel.prompt}</strong>
       </p>
-      <div className="split">
+      <div className="llm-split">
         {([[duel.a, duel.b], [duel.b, duel.a]] as const).map(([mine, other]) => (
           <button key={mine[0]} type="button" className="card-row" onClick={() => choose(mine[0], other[0])}>
             <span>{mine[1]}</span>
-            <span className="soft">Prefer this one</span>
+            <span className="llm-soft">Prefer this one</span>
           </button>
         ))}
       </div>
       <div role="status">
-        <p className="soft">What the model has learned to do</p>
+        <p className="llm-soft">What the model has learned to do</p>
         <Bars
           label="Learned behaviour"
           rows={([['Honest', 'Flattering'], ['Short', 'Long']] as const).map(([a, b]) => ({
