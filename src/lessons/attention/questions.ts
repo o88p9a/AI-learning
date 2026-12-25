@@ -88,7 +88,7 @@ export const QUESTIONS: readonly QuizQuestion[] = [
       },
     ],
     answer: 2,
-    review: review('scores'),
+    review: review('position'),
   },
   {
     id: 'zero-value',

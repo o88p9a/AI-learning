@@ -13,3 +13,6 @@ export function bytes(value: number): string {
   const scaled = value / 2 ** (10 * power)
   return `${scaled >= 100 ? Math.round(scaled) : Number(scaled.toFixed(1))} ${units[power]}`
 }
+
+/** Past this fill strength, light-on-dark text is more legible than the default ink. */
+export const isStrong = (weight: number): boolean => weight > 0.57

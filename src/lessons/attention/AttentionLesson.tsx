@@ -2,6 +2,10 @@ import { useEffect, type ReactNode } from 'react'
 import { useProgressStore } from '../../components/ProgressContext'
 import { Quiz, type QuizResult } from '../../components/Quiz'
 import { Tldr } from '../../components/Tldr'
+import { CodeExample } from '../../components/CodeExample'
+import { Video } from '../../components/Video'
+import { DecodeFigure } from './DecodeFigure'
+import { EXAMPLES } from './examples'
 import {
   BlockFigure,
   CacheFigure,
@@ -13,9 +17,12 @@ import {
   ScoreFigure,
   SoftmaxFigure,
 } from './figures'
+import { PathFigure } from './PathFigure'
+import { PositionFigure } from './PositionFigure'
 import { QUESTIONS } from './questions'
 import { LESSON_ID, SECTIONS, type SectionId } from './sections'
 import { ArcSentence, Choice, ENDINGS, HEAD_OPTIONS, Readout, SentenceBar } from './Sentence'
+import { SoftmaxPlayground } from './SoftmaxPlayground'
 import { useAttention } from './useAttention'
 
 function Section({ id, text, children }: { id: SectionId; text: ReactNode; children: ReactNode }) {
@@ -114,6 +121,15 @@ export function AttentionLesson({ section }: { section: string | undefined }) {
           </p>
         </div>
 
+        <PathFigure state={state} />
+
+        <Video
+          id="eMlx5fFNoYc"
+          title="Attention in transformers, step-by-step"
+          author="3Blue1Brown"
+          why="The best visual introduction. Watch it first if queries, keys and values are new to you."
+        />
+
         <Section
           id="projections"
           text={
@@ -146,6 +162,7 @@ export function AttentionLesson({ section }: { section: string | undefined }) {
           }
         >
           <ProjectionFigure state={state} />
+          <CodeExample title="Projections" samples={EXAMPLES.projections} />
         </Section>
 
         <Section
@@ -168,14 +185,44 @@ export function AttentionLesson({ section }: { section: string | undefined }) {
                 score. Only the server is also a machine, so it scores higher.
               </p>
               <p>
-                Then compare it with “The” and “the”. The scores are identical, because nothing here
-                says where a word sits. Real models add position, often by rotating each query and
-                key by an angle that depends on it (rotary embeddings, or RoPE).
+                Then compare it with “The” and “the”. The scores are identical, because so far
+                nothing says where a word sits. The next section fixes that.
               </p>
             </>
           }
         >
           <ScoreFigure state={state} />
+        </Section>
+
+        <Section
+          id="position"
+          text={
+            <>
+              <Tldr
+                example={
+                  <>
+                    “Dog bites man” and “man bites dog” contain the same words. Without positions,
+                    attention could not tell them apart.
+                  </>
+                }
+              >
+                Scores depend only on content, so word order has to be added. Rotary embeddings
+                (RoPE) turn each query and key by an angle set by its position.
+              </Tldr>
+              <p>
+                Move both tokens together: the score stays the same. Move one: it changes. The score
+                now depends on content and on the distance between the tokens, wherever they are in
+                the text.
+              </p>
+              <p>
+                Values are not rotated, so what a token passes on does not depend on where it sits.
+                Llama and many other open models use RoPE. The toy model on this page leaves it out.
+              </p>
+            </>
+          }
+        >
+          <PositionFigure />
+          <CodeExample title="Rotary embeddings" samples={EXAMPLES.rope} />
         </Section>
 
         <Section
@@ -205,6 +252,8 @@ export function AttentionLesson({ section }: { section: string | undefined }) {
           }
         >
           <SoftmaxFigure state={state} />
+          <SoftmaxPlayground />
+          <CodeExample title="Softmax" samples={EXAMPLES.softmax} />
         </Section>
 
         <Section
@@ -298,6 +347,7 @@ export function AttentionLesson({ section }: { section: string | undefined }) {
           }
         >
           <MixFigure state={state} />
+          <CodeExample title="Attention, all steps together" samples={EXAMPLES.attention} />
         </Section>
 
         <Section
@@ -327,6 +377,7 @@ export function AttentionLesson({ section }: { section: string | undefined }) {
           }
         >
           <HeadsFigure state={state} />
+          <CodeExample title="Several heads" samples={EXAMPLES.multiHead} />
         </Section>
 
         <Section
@@ -357,6 +408,12 @@ export function AttentionLesson({ section }: { section: string | undefined }) {
           }
         >
           <BlockFigure />
+          <Video
+            id="kCc8FmEb1nY"
+            title="Let’s build GPT: from scratch, in code, spelled out"
+            author="Andrej Karpathy, 1 h 56 min"
+            why="Builds this whole diagram in PyTorch, line by line, and trains it. The best next step if you learn by coding."
+          />
         </Section>
 
         <Section
@@ -390,7 +447,16 @@ export function AttentionLesson({ section }: { section: string | undefined }) {
             </>
           }
         >
+          <DecodeFigure />
           <CacheFigure />
+          <CodeExample title="A head with a KV cache" samples={EXAMPLES.kvCache} />
+          <Video
+            id="Mn_9W1nCFLo"
+            title="LLaMA explained: KV-Cache, Rotary Positional Embedding, RMS Norm, Grouped Query Attention, SwiGLU"
+            author="Umar Jamil"
+            start={2422}
+            why="Starts at the KV cache, then covers grouped-query attention. Rotary embeddings are at 24:31."
+          />
         </Section>
 
         <Section
