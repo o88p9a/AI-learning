@@ -22,7 +22,8 @@ export function checkPage(page: Page, today: string): Problem[] {
   else if (page.reviewBy < today) report('review', `The review was due on ${page.reviewBy}.`)
 
   const pointer = page.body.match(/\b(as mentioned above|see above|see below|click here)\b/i)
-  if (pointer) report('pointer', `“${pointer[0]}” means nothing once the page is cut into passages.`)
+  if (pointer)
+    report('pointer', `“${pointer[0]}” means nothing once the page is cut into passages.`)
 
   const vague = page.body.match(/\b(soon|shortly|recently|currently|a few days)\b/i)
   if (vague) report('vague', `“${vague[0]}” needs a date or a number.`)

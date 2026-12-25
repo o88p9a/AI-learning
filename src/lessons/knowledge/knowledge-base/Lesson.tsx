@@ -5,7 +5,14 @@ import { Builder } from '../Builder'
 import { EXAMPLES } from '../examples'
 import { Diagram, LessonLink, Sources } from '../ui'
 import { SYSTEM, SYSTEM_STEPS } from './diagrams'
-import { BuyFigure, CoverageFigure, FirstVersion, FormsFigure, FormSort, SizeFigure } from './figures'
+import {
+  BuyFigure,
+  CoverageFigure,
+  FirstVersion,
+  FormsFigure,
+  FormSort,
+  SizeFigure,
+} from './figures'
 import { QUESTIONS } from './questions'
 
 export default function KnowledgeBase() {
@@ -15,8 +22,8 @@ export default function KnowledgeBase() {
       hero={
         <>
           <p>
-            An assistant can only be as good as the pages it reads. Here is a messy pile of them. Do one
-            step at a time and watch the answers change.
+            An assistant can only be as good as the pages it reads. Here is a messy pile of them. Do
+            one step at a time and watch the answers change.
           </p>
           <Builder />
         </>
@@ -33,13 +40,13 @@ export default function KnowledgeBase() {
         figures={<Diagram title="The whole system" spec={SYSTEM} steps={SYSTEM_STEPS} />}
       >
         <p>
-          <LessonLink id="rag">RAG</LessonLink> is the part that answers a question from documents. The
-          knowledge base is what it answers from. A perfect search over wrong pages gives wrong answers,
-          quickly and with a source.
+          <LessonLink id="rag">RAG</LessonLink> is the part that answers a question from documents.
+          The knowledge base is what it answers from. A perfect search over wrong pages gives wrong
+          answers, quickly and with a source.
         </p>
         <p>
-          The same knowledge base can serve a chat assistant, an agent, a search page and new colleagues.
-          That is why it deserves to be built as a product of its own.
+          The same knowledge base can serve a chat assistant, an agent, a search page and new
+          colleagues. That is why it deserves to be built as a product of its own.
         </p>
       </Section>
 
@@ -55,8 +62,8 @@ export default function KnowledgeBase() {
         }
       >
         <p>
-          The usual start is to connect everything and see what happens. Then every search has to find the
-          right page among thousands of useless ones.
+          The usual start is to connect everything and see what happens. Then every search has to
+          find the right page among thousands of useless ones.
         </p>
         <p>
           Turn it around. For each question, note where a person finds the answer today. Connect the
@@ -83,8 +90,8 @@ export default function KnowledgeBase() {
         }
       >
         <p>
-          Many weak assistants have one index for everything. Then the rule “never promise a date” is only
-          followed when a question happens to find it.
+          Many weak assistants have one index for everything. Then the rule “never promise a date”
+          is only followed when a question happens to find it.
         </p>
         <p>Ask how the knowledge will be used, then choose the form.</p>
       </Section>
@@ -96,12 +103,12 @@ export default function KnowledgeBase() {
         figures={<SizeFigure />}
       >
         <p>
-          Choose the simplest option that fits. Each step up adds a part that can fail, and work to keep it
-          running.
+          Choose the simplest option that fits. Each step up adds a part that can fail, and work to
+          keep it running.
         </p>
         <p>
-          Permissions change the picture. As soon as readers may see different pages, you need a search
-          that filters, even for a small collection.
+          Permissions change the picture. As soon as readers may see different pages, you need a
+          search that filters, even for a small collection.
         </p>
       </Section>
 
@@ -113,8 +120,8 @@ export default function KnowledgeBase() {
         figures={<FirstVersion />}
       >
         <p>
-          A narrow version that works from end to end shows you where the real problems are. It is usually
-          the content, and rarely the technology.
+          A narrow version that works from end to end shows you where the real problems are. It is
+          usually the content, and rarely the technology.
         </p>
       </Section>
 
@@ -125,17 +132,27 @@ export default function KnowledgeBase() {
         figures={<BuyFigure />}
       >
         <p>
-          Buy when you need several common systems with permissions. Build when your sources are unusual,
-          your data may not leave your systems, or one source and Postgres are enough.
+          Buy when you need several common systems with permissions. Build when your sources are
+          unusual, your data may not leave your systems, or one source and Postgres are enough.
         </p>
         <p>
-          Either way, keep the curated pages and the test questions in your own hands. They took the most
-          work, and they outlive every tool.
+          Either way, keep the curated pages and the test questions in your own hands. They took the
+          most work, and they outlive every tool.
         </p>
         <Sources
           sources={[
-            { title: 'Contextual retrieval, with advice for small collections', publisher: 'Anthropic', date: 'Sep 2024', href: 'https://www.anthropic.com/engineering/contextual-retrieval' },
-            { title: 'LLM wiki', publisher: 'Andrej Karpathy', date: 'Apr 2026', href: 'https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f' },
+            {
+              title: 'Contextual retrieval, with advice for small collections',
+              publisher: 'Anthropic',
+              date: 'Sep 2024',
+              href: 'https://www.anthropic.com/engineering/contextual-retrieval',
+            },
+            {
+              title: 'LLM wiki',
+              publisher: 'Andrej Karpathy',
+              date: 'Apr 2026',
+              href: 'https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f',
+            },
           ]}
         />
       </Section>

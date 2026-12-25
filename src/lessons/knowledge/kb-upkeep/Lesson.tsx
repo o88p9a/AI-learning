@@ -4,7 +4,17 @@ import { Video } from '../../../components/Video'
 import { EXAMPLES } from '../examples'
 import { Diagram, LessonLink, Source, Sources } from '../ui'
 import { GATE, GATE_STEPS, WIKI, WIKI_STEPS } from './diagrams'
-import { AgingFigure, CoverageBoard, DecayFigure, GapLoop, GapSort, GateFigure, LaunchFigure, RemovalFigure, WriteRiskFigure } from './figures'
+import {
+  AgingFigure,
+  CoverageBoard,
+  DecayFigure,
+  GapLoop,
+  GapSort,
+  GateFigure,
+  LaunchFigure,
+  RemovalFigure,
+  WriteRiskFigure,
+} from './figures'
 import { QUESTIONS } from './questions'
 
 export default function KbUpkeep() {
@@ -35,9 +45,11 @@ export default function KbUpkeep() {
           answers.
         </p>
         <p>
-          <LessonLink id="rag-production" section="measure">Search metrics</LessonLink> tell you how well
-          existing pages are found. They say nothing about pages that are missing, or about pages that are
-          found and wrong.
+          <LessonLink id="rag-production" section="measure">
+            Search metrics
+          </LessonLink>{' '}
+          tell you how well existing pages are found. They say nothing about pages that are missing,
+          or about pages that are found and wrong.
         </p>
       </Section>
 
@@ -54,12 +66,12 @@ export default function KbUpkeep() {
         }
       >
         <p>
-          Small edits should be live within minutes, so they only pass the quick checks. New sources, new
-          parsers and new models take the full route.
+          Small edits should be live within minutes, so they only pass the quick checks. New
+          sources, new parsers and new models take the full route.
         </p>
         <p>
-          Write tests for different readers. The same question has one right answer for a customer and
-          another for support.
+          Write tests for different readers. The same question has one right answer for a customer
+          and another for support.
         </p>
       </Section>
 
@@ -82,12 +94,10 @@ export default function KbUpkeep() {
         }
       >
         <p>
-          This works before the launch as well. Give an agent last month’s tickets and let it list the facts
-          it would have needed. That is your first list of pages to write.
+          This works before the launch as well. Give an agent last month’s tickets and let it list
+          the facts it would have needed. That is your first list of pages to write.
         </p>
-        <p>
-          Not every gap needs a page. Sort them first, because each kind has its own fix.
-        </p>
+        <p>Not every gap needs a page. Sort them first, because each kind has its own fix.</p>
       </Section>
 
       <Section
@@ -97,12 +107,12 @@ export default function KbUpkeep() {
         figures={<AgingFigure />}
       >
         <p>
-          Outdated pages do more harm than missing ones. A missing page leads to “I don’t know”, and an
-          outdated one to a wrong answer with a source.
+          Outdated pages do more harm than missing ones. A missing page leads to “I don’t know”, and
+          an outdated one to a wrong answer with a source.
         </p>
         <p>
-          Show the date in every answer. “According to a page from March 2024” lets the reader judge for
-          themselves.
+          Show the date in every answer. “According to a page from March 2024” lets the reader judge
+          for themselves.
         </p>
       </Section>
 
@@ -113,8 +123,8 @@ export default function KbUpkeep() {
         figures={<RemovalFigure />}
       >
         <p>
-          Try it before you need it. Delete a test page in the source and look for its text everywhere the
-          next day.
+          Try it before you need it. Delete a test page in the source and look for its text
+          everywhere the next day.
         </p>
       </Section>
 
@@ -131,13 +141,15 @@ export default function KbUpkeep() {
       >
         <p>
           Andrej Karpathy described this pattern as an{' '}
-          <Source href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f">LLM wiki</Source>{' '}
+          <Source href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f">
+            LLM wiki
+          </Source>{' '}
           in April 2026. Ordinary RAG finds the same facts anew for each question. Here, the work of
           combining them is done once and kept.
         </p>
         <p>
-          It suits research, personal notes and small teams with trusted sources. For company rules and
-          customer answers, people stay responsible for what the pages say.
+          It suits research, personal notes and small teams with trusted sources. For company rules
+          and customer answers, people stay responsible for what the pages say.
         </p>
         <p>
           An agent’s own memory is a small knowledge base too, with the same risks.{' '}
@@ -153,13 +165,24 @@ export default function KbUpkeep() {
         figures={<LaunchFigure />}
       >
         <p>
-          Want to apply all of this? <a href="#/design/company-search">Design a company search with permissions</a> is an
+          Want to apply all of this?{' '}
+          <a href="#/design/company-search">Design a company search with permissions</a> is an
           exercise with real numbers and failures.
         </p>
         <Sources
           sources={[
-            { title: 'PoisonedRAG', publisher: 'USENIX Security', date: '2025', href: 'https://www.usenix.org/conference/usenixsecurity25/presentation/zou-poisonedrag' },
-            { title: 'Knowledge-Centered Service, content health', publisher: 'Consortium for Service Innovation', date: 'read Dec 2026', href: 'https://library.serviceinnovation.org/KCS/KCS_v6/KCS_v6_Practices_Guide/030/040/010' },
+            {
+              title: 'PoisonedRAG',
+              publisher: 'USENIX Security',
+              date: '2025',
+              href: 'https://www.usenix.org/conference/usenixsecurity25/presentation/zou-poisonedrag',
+            },
+            {
+              title: 'Knowledge-Centered Service, content health',
+              publisher: 'Consortium for Service Innovation',
+              date: 'read Dec 2026',
+              href: 'https://library.serviceinnovation.org/KCS/KCS_v6/KCS_v6_Practices_Guide/030/040/010',
+            },
           ]}
         />
       </Section>

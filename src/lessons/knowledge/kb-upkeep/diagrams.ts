@@ -5,7 +5,14 @@ export const GATE: SysSpec = {
   nodes: [
     { id: 'change', label: 'A page changed', x: 124, y: 30, w: 160, actor: 'world' },
     { id: 'checks', label: 'Page checks', x: 124, y: 116, w: 160, actor: 'code' },
-    { id: 'candidate', label: 'New version\nbeside the old one', x: 124, y: 212, w: 176, actor: 'data' },
+    {
+      id: 'candidate',
+      label: 'New version\nbeside the old one',
+      x: 124,
+      y: 212,
+      w: 176,
+      actor: 'data',
+    },
     { id: 'tests', label: 'Test questions', x: 124, y: 310, w: 160, actor: 'code' },
     { id: 'live', label: 'Live version', x: 124, y: 408, w: 160, actor: 'data' },
     { id: 'owner', label: 'Page\nowner', x: 306, y: 212, w: 84, actor: 'person' },
@@ -58,12 +65,45 @@ export const WIKI: SysSpec = {
     { id: 'wiki', label: 'The wiki', x: 180, y: 340, w: 140, actor: 'data' },
   ],
   edges: [
-    { id: 'a', from: 'raw', to: 'librarian', via: [[84, 100], [150, 100]] },
-    { id: 'b', from: 'schema', to: 'librarian', via: [[276, 100], [210, 100]] },
+    {
+      id: 'a',
+      from: 'raw',
+      to: 'librarian',
+      via: [
+        [84, 100],
+        [150, 100],
+      ],
+    },
+    {
+      id: 'b',
+      from: 'schema',
+      to: 'librarian',
+      via: [
+        [276, 100],
+        [210, 100],
+      ],
+    },
     { id: 'c', from: 'librarian', to: 'wiki', label: 'small edits', at: [128, 252] },
-    { id: 'd', from: 'librarian', to: 'review', via: [[292, 150]], label: 'proposes', at: [326, 188] },
+    {
+      id: 'd',
+      from: 'librarian',
+      to: 'review',
+      via: [[292, 150]],
+      label: 'proposes',
+      at: [326, 188],
+    },
     { id: 'e', from: 'review', to: 'wiki', via: [[292, 340]], label: 'accepted', at: [326, 318] },
-    { id: 'f', from: 'wiki', to: 'librarian', via: [[40, 340], [40, 150]], label: 'reads and tidies', at: [72, 378] },
+    {
+      id: 'f',
+      from: 'wiki',
+      to: 'librarian',
+      via: [
+        [40, 340],
+        [40, 150],
+      ],
+      label: 'reads and tidies',
+      at: [72, 378],
+    },
   ],
 }
 

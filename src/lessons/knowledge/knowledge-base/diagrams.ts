@@ -4,9 +4,16 @@ export const SYSTEM: SysSpec = {
   height: 592,
   frames: [{ label: 'Knowledge base', x: 4, y: 164, w: 352, h: 238 }],
   nodes: [
-    { id: 'sources', label: 'Sources\nwiki, tickets, files', x: 110, y: 34, w: 190, actor: 'world' },
+    {
+      id: 'sources',
+      label: 'Sources\nwiki, tickets, files',
+      x: 110,
+      y: 34,
+      w: 190,
+      actor: 'world',
+    },
     { id: 'connector', label: 'Connectors', x: 110, y: 122, w: 130, actor: 'code' },
-    { id: 'raw', label: 'Raw copy', x: 186, y: 216, w: 104, actor: 'data' },
+    { id: 'raw', label: 'Raw copy', x: 170, y: 216, w: 112, actor: 'data' },
     { id: 'curate', label: 'Extract and\ncurate', x: 94, y: 294, w: 116, actor: 'code' },
     { id: 'pages', label: 'Curated\npages', x: 246, y: 294, w: 96, actor: 'data' },
     { id: 'index', label: 'Search index', x: 246, y: 372, w: 124, actor: 'data' },
@@ -24,7 +31,16 @@ export const SYSTEM: SysSpec = {
     { id: 'f', from: 'index', to: 'searchtool' },
     { id: 'g', from: 'searchtool', to: 'assistant' },
     { id: 'h', from: 'assistant', to: 'gaps' },
-    { id: 'i', from: 'gaps', to: 'owner', via: [[66, 578], [338, 578], [338, 200]] },
+    {
+      id: 'i',
+      from: 'gaps',
+      to: 'owner',
+      via: [
+        [66, 578],
+        [338, 578],
+        [338, 200],
+      ],
+    },
     { id: 'j', from: 'owner', to: 'sources', via: [[306, 34]], label: 'fix', at: [282, 26] },
   ],
 }

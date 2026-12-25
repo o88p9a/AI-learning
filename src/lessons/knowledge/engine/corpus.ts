@@ -174,7 +174,11 @@ export const QUESTIONS: readonly Question[] = [
   { id: 'code', text: 'What does E4017 mean?', answer: 'e4017' },
   { id: 'cancel', text: 'How do I cancel my plan?', answer: 'cancel' },
   { id: 'sso', text: 'Is single sign-on in the Team plan?', answer: 'sso' },
-  { id: 'days', text: 'How many days do I have to get a refund for a yearly plan?', answer: 'refunds' },
+  {
+    id: 'days',
+    text: 'How many days do I have to get a refund for a yearly plan?',
+    answer: 'refunds',
+  },
   { id: 'size', text: 'What is the maximum upload size?', answer: 'limits' },
   { id: 'money', text: 'How do I get my money back?', answer: 'refunds' },
   { id: 'monthly', text: 'Can I get a refund for a monthly plan?', answer: 'refunds' },

@@ -13,7 +13,10 @@ export interface Entry {
 }
 
 export const stripMenus = (text: string): string =>
-  text.replace(/\[Menu\].*?\[\/Menu\]/g, ' ').replace(/\s+/g, ' ').trim()
+  text
+    .replace(/\[Menu\].*?\[\/Menu\]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
 
 /** Turns the raw pages into a knowledge base for customers, with only the chosen steps. */
 export function build(steps: ReadonlySet<StepId>): Entry[] {
@@ -30,7 +33,9 @@ export function build(steps: ReadonlySet<StepId>): Entry[] {
 }
 
 const COMMON = new Set(
-  'a an and are at be by can do does for from get have how i if in is it many my of on or our that the this to under was we what when where with you your'.split(' '),
+  'a an and are at be by can do does for from get have how i if in is it many my of on or our that the this to under was we what when where with you your'.split(
+    ' ',
+  ),
 )
 
 /** Lower case, without the most common words and plural endings. */

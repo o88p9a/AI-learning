@@ -67,11 +67,11 @@
 }
 
 .kb-answers button:hover,
-button.card-row:hover {
+:is(.kb-cards, .kb-forms, .kb-parts, .kb-record) button.card-row:not([aria-pressed='true']):hover {
   background: var(--sunken);
 }
 
-.kb-answers button > .soft {
+.kb-answers button > .llm-soft {
   grid-column: 1;
 }
 
@@ -93,12 +93,12 @@ button.card-row:hover {
 }
 
 /* The hero is dark in both colour schemes, so the state colours have to be the light ones. */
-.hero :is(.kb-badge, .good-text, .bad-text, .result) {
+.hero :is(.kb-badge, .kb-light) {
   --right: #6fcf8f;
   --wrong: #ff9a90;
 }
 
-.paper mark {
+.kb-text mark {
   padding: 0.05rem 0.2rem;
   border-radius: 4px;
   background: var(--weight);
@@ -128,7 +128,7 @@ button.card-row:hover {
   gap: 0.25rem 1rem;
 }
 
-.cards button.card-row,
+.kb-cards button.card-row,
 .kb-forms .card-row,
 .kb-parts .card-row {
   gap: 0.2rem;
@@ -136,12 +136,12 @@ button.card-row:hover {
 }
 
 /* On a card the plus sits in the corner instead of after the last line. */
-.card-row.drillable {
+:is(.kb-forms, .kb-parts, .kb-record) .card-row.drillable {
   position: relative;
   padding-right: 2.75rem;
 }
 
-.card-row.drillable::after {
+:is(.kb-forms, .kb-parts, .kb-record) .card-row.drillable::after {
   position: absolute;
   top: 0.85rem;
   right: 0.85rem;
@@ -226,11 +226,11 @@ button.card-row:hover {
   overflow-wrap: anywhere;
 }
 
-.kb-record .card-row::after {
+.kb-record .card-row.drillable::after {
   top: 0.65rem;
 }
 
-.hero .payload {
+.hero .kb-payload {
   background: #3d2660;
 }
 
@@ -254,7 +254,7 @@ button.card-row:hover {
   --state: var(--wrong);
 }
 
-.kb-events .soft {
+.kb-events .llm-soft {
   flex-basis: 100%;
 }
 

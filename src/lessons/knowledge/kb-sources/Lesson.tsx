@@ -4,7 +4,14 @@ import { Video } from '../../../components/Video'
 import { EXAMPLES } from '../examples'
 import { Diagram, LessonLink, Sequence, Source, Sources } from '../ui'
 import { LANES, MESSAGES, STAGES, STAGES_STEPS } from './diagrams'
-import { AuditFigure, AuditSort, ChangesFigure, RecordFigure, StoreGroups, WhoCanRead } from './figures'
+import {
+  AuditFigure,
+  AuditSort,
+  ChangesFigure,
+  RecordFigure,
+  StoreGroups,
+  WhoCanRead,
+} from './figures'
 import { QUESTIONS } from './questions'
 
 export default function KbSources() {
@@ -14,8 +21,8 @@ export default function KbSources() {
       hero={
         <>
           <p>
-            A wiki page, a ticket and a contract have little in common. The rest of your system should
-            not have to know that. Pick a source and see what it becomes.
+            A wiki page, a ticket and a contract have little in common. The rest of your system
+            should not have to know that. Pick a source and see what it becomes.
           </p>
           <RecordFigure />
         </>
@@ -36,12 +43,13 @@ export default function KbSources() {
         }
       >
         <p>
-          Adding a source is easy, and taking it away is hard, because by then someone relies on it. Say no
-          more often than feels polite.
+          Adding a source is easy, and taking it away is hard, because by then someone relies on it.
+          Say no more often than feels polite.
         </p>
         <p>
-          Watch out for sources that outsiders can write to. Their text ends up in the prompt of your
-          assistant. <LessonLink id="agent-safety">What planted instructions can do</LessonLink>
+          Watch out for sources that outsiders can write to. Their text ends up in the prompt of
+          your assistant.{' '}
+          <LessonLink id="agent-safety">What planted instructions can do</LessonLink>
         </p>
       </Section>
 
@@ -65,12 +73,12 @@ export default function KbSources() {
       >
         <p>
           Many systems offer such a list. Google Drive calls the bookmark a{' '}
-          <Source href="https://developers.google.com/drive/manage-changes">page token</Source>, and its
-          notifications only say that something has changed. You still have to read the list.
+          <Source href="https://developers.google.com/drive/manage-changes">page token</Source>, and
+          its notifications only say that something has changed. You still have to read the list.
         </p>
         <p>
-          Every run must be safe to repeat, because runs crash. Writing the same document twice has to give
-          the same result as writing it once.
+          Every run must be safe to repeat, because runs crash. Writing the same document twice has
+          to give the same result as writing it once.
         </p>
       </Section>
 
@@ -81,12 +89,12 @@ export default function KbSources() {
         figures={<ChangesFigure />}
       >
         <p>
-          Events are quick but get lost: your server restarts, or the source gives up after a few tries. A
-          full comparison is slow but misses nothing. Together, one covers for the other.
+          Events are quick but get lost: your server restarts, or the source gives up after a few
+          tries. A full comparison is slow but misses nothing. Together, one covers for the other.
         </p>
         <p>
-          Measure the age of the oldest change that is still waiting, and set an alert on it. A connector
-          that stopped three weeks ago looks the same as a quiet source.
+          Measure the age of the oldest change that is still waiting, and set an alert on it. A
+          connector that stopped three weeks ago looks the same as a quiet source.
         </p>
       </Section>
 
@@ -98,8 +106,8 @@ export default function KbSources() {
         figures={<Diagram title="What has to run again?" spec={STAGES} steps={STAGES_STEPS} />}
       >
         <p>
-          You will change the parser, the passage size and the embedding model more often than you expect.
-          Step through five kinds of change and see how far each one reaches.
+          You will change the parser, the passage size and the embedding model more often than you
+          expect. Step through five kinds of change and see how far each one reaches.
         </p>
       </Section>
 
@@ -115,8 +123,8 @@ export default function KbSources() {
         }
       >
         <p>
-          The copy may be stricter than the source, but never more generous. If you cannot work out who may
-          read a page, leave it out and count it, so that you notice when there are many.
+          The copy may be stricter than the source, but never more generous. If you cannot work out
+          who may read a page, leave it out and count it, so that you notice when there are many.
         </p>
         <p>
           Before the launch, look at what is shared with everyone. Search finds the salary list that
@@ -124,9 +132,24 @@ export default function KbSources() {
         </p>
         <Sources
           sources={[
-            { title: 'How often connectors refresh', publisher: 'Glean docs', date: 'read Dec 2026', href: 'https://docs.glean.com/connectors/crawling-refresh-rates' },
-            { title: 'Connector settings', publisher: 'Onyx docs', date: 'read Dec 2026', href: 'https://docs.onyx.app/admins/connectors/overview.md' },
-            { title: 'Track changes', publisher: 'Google Drive docs', date: 'read Dec 2026', href: 'https://developers.google.com/drive/manage-changes' },
+            {
+              title: 'How often connectors refresh',
+              publisher: 'Glean docs',
+              date: 'read Dec 2026',
+              href: 'https://docs.glean.com/connectors/crawling-refresh-rates',
+            },
+            {
+              title: 'Connector settings',
+              publisher: 'Onyx docs',
+              date: 'read Dec 2026',
+              href: 'https://docs.onyx.app/admins/connectors/overview.md',
+            },
+            {
+              title: 'Track changes',
+              publisher: 'Google Drive docs',
+              date: 'read Dec 2026',
+              href: 'https://developers.google.com/drive/manage-changes',
+            },
           ]}
         />
       </Section>

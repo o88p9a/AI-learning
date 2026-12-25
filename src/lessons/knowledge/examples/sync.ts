@@ -38,7 +38,9 @@ export async function syncSource(source: Source, store: Store) {
 export function findDrift(inSource: Map<string, string>, inStore: Map<string, string>) {
   return {
     missing: [...inSource.keys()].filter((id) => !inStore.has(id)),
-    outdated: [...inSource].filter(([id, v]) => inStore.has(id) && inStore.get(id) !== v).map(([id]) => id),
+    outdated: [...inSource]
+      .filter(([id, v]) => inStore.has(id) && inStore.get(id) !== v)
+      .map(([id]) => id),
     orphaned: [...inStore.keys()].filter((id) => !inSource.has(id)),
   }
 }

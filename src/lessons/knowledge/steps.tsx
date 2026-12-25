@@ -81,9 +81,25 @@ export const STEPS: readonly BuildStep[] = [
 
 export const OUTCOMES: Record<Outcome, { name: string; good: boolean; text: ReactNode }> = {
   right: { name: 'Right', good: true, text: 'The page with the answer comes first.' },
-  outdated: { name: 'Out of date', good: false, text: 'The page used to be right. Nothing in the answer would show that it is old.' },
-  unofficial: { name: 'Not official', good: false, text: 'The text is a draft or a chat message. The assistant would repeat it as a fact.' },
-  leaked: { name: 'Leaked', good: false, text: 'The page is meant for support staff, and this reader is a customer.' },
-  wrong: { name: 'Wrong page', good: false, text: 'The page shares words with the question but does not answer it.' },
+  outdated: {
+    name: 'Out of date',
+    good: false,
+    text: 'The page used to be right. Nothing in the answer would show that it is old.',
+  },
+  unofficial: {
+    name: 'Not official',
+    good: false,
+    text: 'The text is a draft or a chat message. The assistant would repeat it as a fact.',
+  },
+  leaked: {
+    name: 'Leaked',
+    good: false,
+    text: 'The page is meant for support staff, and this reader is a customer.',
+  },
+  wrong: {
+    name: 'Wrong page',
+    good: false,
+    text: 'The page shares words with the question but does not answer it.',
+  },
   nothing: { name: 'Nothing found', good: false, text: 'No page shares a word with the question.' },
 }

@@ -10,24 +10,40 @@ export const LANES: readonly Lane[] = [
 
 export const MESSAGES: readonly Message[] = [
   {
-    from: 'connector', to: 'store', label: 'where did I stop?', title: 'Read the bookmark',
+    from: 'connector',
+    to: 'store',
+    label: 'where did I stop?',
+    title: 'Read the bookmark',
     text: 'The bookmark is a position in the source’s list of changes, often called a cursor or page token. On the first run there is none, so the connector reads everything.',
     code: `cursor("wiki")  →  "chg_88120"`,
   },
   {
-    from: 'connector', to: 'source', label: 'changes since 88120', title: 'Ask for changes',
+    from: 'connector',
+    to: 'source',
+    label: 'changes since 88120',
+    title: 'Ask for changes',
     text: 'A read-only account asks for everything that happened after the bookmark, one page of results at a time.',
     code: `GET /changes?since=chg_88120&limit=100`,
     more: (
-      <Flow title="When the source says “too many requests”" steps={[
-        ['Stop', 'The reply has status 429 and often a header that says how long to wait.'],
-        ['Wait', 'As long as the header says. Without one, double the pause each time and add a random bit, so that your workers do not all return at once.'],
-        ['Go on', 'From the same bookmark. Nothing was lost, because it was not moved.'],
-      ]} />
+      <Flow
+        title="When the source says “too many requests”"
+        steps={[
+          ['Stop', 'The reply has status 429 and often a header that says how long to wait.'],
+          [
+            'Wait',
+            'As long as the header says. Without one, double the pause each time and add a random bit, so that your workers do not all return at once.',
+          ],
+          ['Go on', 'From the same bookmark. Nothing was lost, because it was not moved.'],
+        ]}
+      />
     ),
   },
   {
-    from: 'source', to: 'connector', label: '2 edits, 1 deletion', title: 'The source answers', reply: true,
+    from: 'source',
+    to: 'connector',
+    label: '2 edits, 1 deletion',
+    title: 'The source answers',
+    reply: true,
     text: 'Each entry says what happened to which document. A deletion has no text, only an id. The reply also contains the next bookmark.',
     code: `{ "changes": [
     { "id": "p-12", "type": "edited" },
@@ -36,27 +52,48 @@ export const MESSAGES: readonly Message[] = [
   "next": "chg_88123" }`,
   },
   {
-    from: 'connector', to: 'source', label: 'pages 12 and 40', title: 'Fetch the documents',
+    from: 'connector',
+    to: 'source',
+    label: 'pages 12 and 40',
+    title: 'Fetch the documents',
     text: 'Now the text, together with the list of who may read it. If the page has vanished in the meantime, treat it as deleted.',
     code: `GET /pages/p-12?include=body,permissions`,
   },
   {
-    from: 'connector', to: 'connector', label: 'common format', title: 'Translate',
+    from: 'connector',
+    to: 'connector',
+    label: 'common format',
+    title: 'Translate',
     text: 'The connector turns the page into the record that all sources share. This is the only place that knows how this source looks.',
   },
   {
-    from: 'connector', to: 'store', label: 'documents + 88123', title: 'Save everything together',
+    from: 'connector',
+    to: 'store',
+    label: 'documents + 88123',
+    title: 'Save everything together',
     text: 'Documents and bookmark go into one transaction. If the bookmark were saved first and the program then crashed, these changes would be lost for good, and nothing would show it.',
     code: `BEGIN;
 UPSERT p-12, p-40;  DELETE p-31;
 UPDATE cursors SET value = 'chg_88123';
 COMMIT;`,
     more: (
-      <Flow title="Crash in the wrong moment" steps={[
-        ['Saved first: the bookmark', 'The program crashes before the documents are written. The next run starts after them. They are gone until someone edits them again.'],
-        ['Saved first: the documents', 'The program crashes before the bookmark moves. The next run reads them again and writes the same thing twice. That is harmless.'],
-        ['Saved together', 'Neither case can happen. If your stores cannot share a transaction, save the documents first.'],
-      ]} />
+      <Flow
+        title="Crash in the wrong moment"
+        steps={[
+          [
+            'Saved first: the bookmark',
+            'The program crashes before the documents are written. The next run starts after them. They are gone until someone edits them again.',
+          ],
+          [
+            'Saved first: the documents',
+            'The program crashes before the bookmark moves. The next run reads them again and writes the same thing twice. That is harmless.',
+          ],
+          [
+            'Saved together',
+            'Neither case can happen. If your stores cannot share a transaction, save the documents first.',
+          ],
+        ]}
+      />
     ),
   },
 ]

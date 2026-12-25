@@ -3,7 +3,16 @@ import { LessonPage, Section } from '../../../components/lesson/LessonPage'
 import { Video } from '../../../components/Video'
 import { EXAMPLES } from '../examples'
 import { LessonLink, Source, Sources } from '../ui'
-import { CleanFigure, ConflictFigure, DuplicateFigure, LeaveOutFigure, MapFigure, MetadataFigure, TrustFigure, WriteFigure } from './figures'
+import {
+  CleanFigure,
+  ConflictFigure,
+  DuplicateFigure,
+  LeaveOutFigure,
+  MapFigure,
+  MetadataFigure,
+  TrustFigure,
+  WriteFigure,
+} from './figures'
 import { QUESTIONS } from './questions'
 
 export default function KbContent() {
@@ -13,8 +22,8 @@ export default function KbContent() {
       hero={
         <>
           <p>
-            Collecting documents is the easy half. Now they contradict each other, repeat each other, and
-            half of them should not be there.
+            Collecting documents is the easy half. Now they contradict each other, repeat each
+            other, and half of them should not be there.
           </p>
           <TrustFigure />
         </>
@@ -35,12 +44,12 @@ export default function KbContent() {
         }
       >
         <p>
-          People skip a menu without noticing it. Search counts its words like any others, on every single
-          page.
+          People skip a menu without noticing it. Search counts its words like any others, on every
+          single page.
         </p>
         <p>
-          Let rules do the bulk of the work and log what they remove, with the reason. Sooner or later
-          someone will ask why their page is missing.
+          Let rules do the bulk of the work and log what they remove, with the reason. Sooner or
+          later someone will ask why their page is missing.
         </p>
       </Section>
 
@@ -56,13 +65,14 @@ export default function KbContent() {
         }
       >
         <p>
-          Copies add nothing. In a <Source href="https://arxiv.org/abs/2608.13956">2026 experiment</Source>{' '}
-          with made-up facts, giving a model the same document two to five times did not make its answers
+          Copies add nothing. In a{' '}
+          <Source href="https://arxiv.org/abs/2608.13956">2026 experiment</Source> with made-up
+          facts, giving a model the same document two to five times did not make its answers
           significantly better. Different documents about the same fact did.
         </p>
         <p>
-          Similar pages are not always copies. Versions for two plans or two countries differ in a single
-          number, and that number is the answer.
+          Similar pages are not always copies. Versions for two plans or two countries differ in a
+          single number, and that number is the answer.
         </p>
       </Section>
 
@@ -78,13 +88,13 @@ export default function KbContent() {
         }
       >
         <p>
-          Settle contradictions before they are indexed. At question time, a model would have to do it
-          again for each reader, and it is{' '}
+          Settle contradictions before they are indexed. At question time, a model would have to do
+          it again for each reader, and it is{' '}
           <Source href="https://arxiv.org/abs/2506.08500">not reliable at it</Source>.
         </p>
         <p>
-          A program can choose by date and by source. It cannot know that two rules apply to different
-          customers, so show such pairs to the owner.
+          A program can choose by date and by source. It cannot know that two rules apply to
+          different customers, so show such pairs to the owner.
         </p>
       </Section>
 
@@ -101,13 +111,16 @@ export default function KbContent() {
       >
         <p>
           Companies that run support assistants give the same advice.{' '}
-          <Source href="https://fin.ai/help/en/articles/10625127-optimizing-content-for-fin">Intercom</Source>{' '}
+          <Source href="https://fin.ai/help/en/articles/10625127-optimizing-content-for-fin">
+            Intercom
+          </Source>{' '}
           asks for one topic per heading, exact limits and written steps beside every image.{' '}
-          <Source href="https://docs.kapa.ai/improving/writing-best-practices">Kapa</Source> adds exact error
-          messages and simple tables.
+          <Source href="https://docs.kapa.ai/improving/writing-best-practices">Kapa</Source> adds
+          exact error messages and simple tables.
         </p>
         <p>
-          All of this helps human readers too. They also arrive from a search in the middle of a page.
+          All of this helps human readers too. They also arrive from a search in the middle of a
+          page.
         </p>
       </Section>
 
@@ -123,12 +136,12 @@ export default function KbContent() {
         }
       >
         <p>
-          Five details that are always filled in beat twenty that are not. Take most of them from the
-          source and check them automatically.
+          Five details that are always filled in beat twenty that are not. Take most of them from
+          the source and check them automatically.
         </p>
         <p>
-          The line <code>also_called</code> is worth the most for its size. Fill it with the words from
-          real questions.
+          The line <code>also_called</code> is worth the most for its size. Fill it with the words
+          from real questions.
         </p>
       </Section>
 
@@ -150,8 +163,8 @@ export default function KbContent() {
         }
       >
         <p>
-          Organise by what readers ask about, not by which team wrote it. Teams get renamed, and nobody
-          outside knows what “Platform Enablement” does.
+          Organise by what readers ask about, not by which team wrote it. Teams get renamed, and
+          nobody outside knows what “Platform Enablement” does.
         </p>
         <p>
           The same pattern works for a folder of notes that a coding agent reads.{' '}
@@ -159,9 +172,24 @@ export default function KbContent() {
         </p>
         <Sources
           sources={[
-            { title: 'Stale-Document Poisoning', publisher: 'arXiv', date: 'Sep 2026', href: 'https://arxiv.org/abs/2609.31342' },
-            { title: 'EnterpriseRAG-Bench', publisher: 'arXiv', date: 'May 2026', href: 'https://arxiv.org/abs/2605.05253' },
-            { title: 'Optimizing content for Fin', publisher: 'Intercom', date: 'Nov 2026', href: 'https://fin.ai/help/en/articles/10625127-optimizing-content-for-fin' },
+            {
+              title: 'Stale-Document Poisoning',
+              publisher: 'arXiv',
+              date: 'Sep 2026',
+              href: 'https://arxiv.org/abs/2609.31342',
+            },
+            {
+              title: 'EnterpriseRAG-Bench',
+              publisher: 'arXiv',
+              date: 'May 2026',
+              href: 'https://arxiv.org/abs/2605.05253',
+            },
+            {
+              title: 'Optimizing content for Fin',
+              publisher: 'Intercom',
+              date: 'Nov 2026',
+              href: 'https://fin.ai/help/en/articles/10625127-optimizing-content-for-fin',
+            },
           ]}
         />
       </Section>
