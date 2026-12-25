@@ -154,7 +154,7 @@ export default function FineTuning() {
           <LessonLink id="training" section="descent">the training lesson</LessonLink>, only with less data and a model that
           already works.
         </p>
-        <p className="sources">
+        <p className="llm-sources">
           Sources: <Source href="https://arxiv.org/abs/2106.09685">LoRA</Source>,{' '}
           <Source href="https://arxiv.org/abs/2305.14314">QLoRA</Source>,{' '}
           <Source href="https://arxiv.org/abs/2405.05904">Does Fine-Tuning LLMs on New Knowledge Encourage Hallucinations?</Source>

@@ -177,7 +177,7 @@ export default function Limits() {
         figures={<DefenceFigure />}
       >
         <p>Design for the wrong answer first: who notices it, how fast, and what does it cost?</p>
-        <p className="sources">
+        <p className="llm-sources">
           Sources: <Source href="https://openai.com/index/why-language-models-hallucinate/">Why language models hallucinate</Source>,{' '}
           <Source href="https://www.anthropic.com/research/tracing-thoughts-language-model">Tracing the thoughts of a large language model</Source>.
         </p>

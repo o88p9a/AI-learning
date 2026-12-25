@@ -52,7 +52,7 @@ export function SamplerFigure() {
                 Divide every score by the temperature T, then apply softmax. If one token has 10 times the
                 probability of another at T = 1, then:
               </p>
-              <ul className="plain-list">
+              <ul className="llm-plain-list">
                 <li>at T = 0.5, it has 10² = 100 times</li>
                 <li>at T = 2, it has √10 ≈ 3.2 times</li>
                 <li>at T = 0, the best token always wins</li>
@@ -229,7 +229,7 @@ export function StopFigure() {
         {
           title: 'Handling each stop reason',
           content: (
-            <table className="table">
+            <table className="llm-table">
               <thead><tr><th scope="col">Stopped because</th><th scope="col">What your code does</th></tr></thead>
               <tbody>
                 <tr><td>The model finished</td><td>Use the reply.</td></tr>
@@ -260,7 +260,7 @@ export function StopFigure() {
       ]}
     >
       <Slider label="Maximum output tokens" shown={String(limit)} value={limit} min={3} max={16} onChange={(v) => { setLimit(v); setShown(0); setPlaying(false) }} />
-      <p className="paper">
+      <p className="llm-paper">
         {REPLY.slice(0, shown).filter((t) => t !== '<end>').join('') || ' '}
       </p>
       <div className="row">
@@ -270,7 +270,7 @@ export function StopFigure() {
       </div>
       <div role="status">
         {finished && shown > 0 && (
-          <p className={`result ${complete ? 'good' : 'bad'}`}>
+          <p className={`llm-result ${complete ? 'good' : 'bad'}`}>
             <strong>Stop reason: {complete ? 'finished' : 'token limit'}.</strong>{' '}
             {complete
               ? 'The model produced its end token, so the JSON is complete.'
@@ -326,7 +326,7 @@ export function ThinkingFigure() {
         {
           title: 'When to use it',
           content: (
-            <ul className="plain-list">
+            <ul className="llm-plain-list">
               <li>Worth it: maths, debugging, planning, code across several files, weighing conflicting sources.</li>
               <li>Rarely worth it: classification, extraction, rewriting, autocomplete.</li>
               <li>Most APIs let you set an effort level. Start low, measure, and raise it where it improves results.</li>
@@ -392,7 +392,7 @@ export function RoundingFigure() {
         {
           title: 'What to do about it',
           content: (
-            <ul className="plain-list">
+            <ul className="llm-plain-list">
               <li>Do not write tests that expect the exact same text. Check properties: valid JSON, right number, required words.</li>
               <li>Run important test cases several times and look at the pass rate.</li>
               <li>If you need the same answer twice, store the first one.</li>
@@ -413,7 +413,7 @@ export function RoundingFigure() {
       />
       <div role="status" className="stackable">
         <p className="big">{sum.toFixed(10)}</p>
-        <p className="result">
+        <p className="llm-result">
           Rival token’s score: 1.0000000000.{' '}
           {sum < 1 ? <>Lower, so the <strong>rival</strong> is picked.</> : <>Not lower, so <strong>our token</strong> keeps its place.</>}
         </p>

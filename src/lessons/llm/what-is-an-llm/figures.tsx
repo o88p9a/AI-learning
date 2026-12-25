@@ -65,7 +65,7 @@ export function NextTokenFigure() {
           setPath([])
         }}
       />
-      <p className="paper" role="status">
+      <p className="llm-paper" role="status">
         {prompt}
         {chosen.map((token, i) => (
           <span key={i} className={i === chosen.length - 1 ? 'new' : undefined}>
@@ -191,14 +191,14 @@ export function RingsFigure() {
         },
       ]}
     >
-      <div className="split">
+      <div className="llm-split">
         <div className="rings">{nest(0)}</div>
         <div role="status">
           <p>
             <strong>{ring.name}</strong>
           </p>
           <p>{ring.what}</p>
-          <p className="soft">{ring.also}</p>
+          <p className="llm-soft">{ring.also}</p>
         </div>
       </div>
     </Figure>
@@ -242,7 +242,7 @@ export function LearnedFigure() {
         {
           title: 'Rules and learning compared',
           content: (
-            <table className="table">
+            <table className="llm-table">
               <thead><tr><th scope="col">Written rules</th><th scope="col">Learned behaviour</th></tr></thead>
               <tbody>
                 <tr><td>You can read why it decided</td><td>You can only test what it does</td></tr>
@@ -256,9 +256,9 @@ export function LearnedFigure() {
       ]}
       caption="Nobody writes a rule about “free” or “prize”. Each word’s number is computed from the labels. An LLM has billions of numbers and learns from predicting text, but the principle is the same."
     >
-      <div className="split">
+      <div className="llm-split">
         <div>
-          <p className="soft">Training examples (select one to flip its label)</p>
+          <p className="llm-soft">Training examples (select one to flip its label)</p>
           <ul className="cards">
             {examples.map((example, i) => (
               <li key={example.text}>
@@ -282,7 +282,7 @@ export function LearnedFigure() {
         </div>
         <div>
           <Pick label="New message" options={TESTS} value={test} onChange={setTest} />
-          <table className="table">
+          <table className="llm-table">
             <thead>
               <tr>
                 <th scope="col">Word</th>
@@ -301,7 +301,7 @@ export function LearnedFigure() {
               })}
             </tbody>
           </table>
-          <p className="result" role="status">
+          <p className="llm-result" role="status">
             Total {signed(total)}: <strong>{verdict}</strong>
           </p>
           <button type="button" className="button quiet" onClick={() => setExamples(EXAMPLES)}>
@@ -364,7 +364,7 @@ export function FileFigure() {
         {
           title: 'What is in the download',
           content: (
-            <ul className="plain-list">
+            <ul className="llm-plain-list">
               <li><strong>Weights:</strong> the numbers, usually as .safetensors files. Nearly all of the size.</li>
               <li><strong>Configuration:</strong> how many layers, how wide, which variant.</li>
               <li><strong>Tokenizer:</strong> the list of text pieces and their numbers.</li>
@@ -452,14 +452,14 @@ export function AssistantFigure() {
       />
       <div role="status">
         {kind === 'base' ? (
-          <p className="paper">
+          <p className="llm-paper">
             {question}
             <span className="new">
               {'\n\nThe capital of France is Paris.\n\nThe capital of France is Paris.\n\nThe capital of France is Paris. …'}
             </span>
           </p>
         ) : (
-          <p className="paper">
+          <p className="llm-paper">
             <span className="marker">{'<|im_start|>user\n'}</span>
             {question}
             <span className="marker">{'<|im_end|>\n<|im_start|>assistant\n'}</span>
@@ -522,7 +522,7 @@ export function AloneFigure() {
         },
       ]}
     >
-      <p className="soft">
+      <p className="llm-soft">
         {index + 1} of {TASKS.length}
       </p>
       <p className="big">{item.task}</p>
@@ -536,7 +536,7 @@ export function AloneFigure() {
       </div>
       <div role="status">
         {guess !== null && (
-          <p className={`result ${guess === item.alone ? 'good' : 'bad'}`}>
+          <p className={`llm-result ${guess === item.alone ? 'good' : 'bad'}`}>
             <strong>{guess === item.alone ? 'Right.' : 'Not quite.'}</strong> {item.why}
           </p>
         )}

@@ -10,15 +10,15 @@ const mark = (text: string) => text.replaceAll('\n', '⏎').replaceAll(' ', '␣
 
 function Pieces({ pieces, picked, onPick }: { pieces: readonly Piece[]; picked?: number; onPick?(i: number): void }) {
   return (
-    <div className="pieces">
+    <div className="llm-pieces">
       {pieces.map(([text, ...ids], i) =>
         onPick ? (
-          <button key={i} type="button" className="piece" aria-pressed={i === picked} onClick={() => onPick(i)}>
+          <button key={i} type="button" className="llm-piece" aria-pressed={i === picked} onClick={() => onPick(i)}>
             {mark(String(text))}
             <small>{ids.join(' ')}</small>
           </button>
         ) : (
-          <span key={i} className="piece">
+          <span key={i} className="llm-piece">
             {mark(String(text))}
             <small>{ids.join(' ')}</small>
           </span>
@@ -149,7 +149,7 @@ export function MergeFigure() {
       <label className="stackable">
         <span>Training text (edit it)</span>
         <textarea
-          className="paper"
+          className="llm-paper"
           rows={2}
           maxLength={300}
           value={corpus}
@@ -159,21 +159,21 @@ export function MergeFigure() {
           }}
         />
       </label>
-      <div className="split">
+      <div className="llm-split">
         <div>
-          <p className="soft">
+          <p className="llm-soft">
             The text now: {pieces.length} pieces, {new Set(pieces).size} different
           </p>
-          <div className="pieces">
+          <div className="llm-pieces">
             {pieces.map((piece, i) => (
-              <span key={i} className={`piece ${piece.length > 1 ? 'lit' : ''}`}>
+              <span key={i} className={`llm-piece ${piece.length > 1 ? 'lit' : ''}`}>
                 {mark(piece)}
               </span>
             ))}
           </div>
         </div>
         <div>
-          <p className="soft">Most frequent neighbours</p>
+          <p className="llm-soft">Most frequent neighbours</p>
           {pairs.length > 0 && (
             <Bars
               label="Most frequent pairs"
@@ -255,13 +255,13 @@ export function LettersFigure() {
         value={word}
         onChange={setWord}
       />
-      <div className="split">
+      <div className="llm-split">
         <div>
-          <p className="soft">You see</p>
+          <p className="llm-soft">You see</p>
           <p className="big">{word.trim()}</p>
         </div>
         <div>
-          <p className="soft">The model sees</p>
+          <p className="llm-soft">The model sees</p>
           <p className="big">{pieces.flatMap(([, ...ids]) => ids).join('  ')}</p>
         </div>
       </div>
@@ -269,9 +269,9 @@ export function LettersFigure() {
         {spell ? 'Hide the letters' : 'Show the letters behind the numbers'}
       </button>
       {spell && (
-        <div className="pieces">
+        <div className="llm-pieces">
           {pieces.map(([text, ...ids], i) => (
-            <span key={i} className="piece">
+            <span key={i} className="llm-piece">
               {mark(String(text))}
               <small>
                 {ids.join(' ')}, r × {String(text).toLowerCase().split('r').length - 1}
@@ -305,10 +305,10 @@ export function DigitsFigure() {
       ]}
       caption="GPT-4o tokenizer. In 1234567 the pieces do not line up with thousands and millions, which makes column-by-column arithmetic harder. For exact sums, let the model call a calculator."
     >
-      <div className="split">
+      <div className="llm-split">
         {['1234567', '9.11', '9.9'].map((n) => (
           <div key={n}>
-            <p className="soft">{n}</p>
+            <p className="llm-soft">{n}</p>
             <Pieces pieces={words[n]?.[1] ?? []} />
           </div>
         ))}
@@ -344,7 +344,7 @@ export function LanguageFigure() {
         {
           title: 'What to do as a developer',
           content: (
-            <ul className="plain-list">
+            <ul className="llm-plain-list">
               <li>Measure with real text in each language you support.</li>
               <li>Set limits in tokens, not in characters.</li>
               <li>Leave more room for the reply in languages with more tokens.</li>
@@ -370,7 +370,7 @@ export function LanguageFigure() {
           onClick: () => setPicked(name),
         }))}
       />
-      <p className="paper" role="status">
+      <p className="llm-paper" role="status">
         <strong>{picked}:</strong> {chosen?.text}
       </p>
     </Figure>
@@ -428,12 +428,12 @@ export function SpecialFigure() {
       ]}
       caption="This is the ChatML format used by Qwen. Other models use different markers for the same idea."
     >
-      <div className="pieces">
+      <div className="llm-pieces">
         {CHAT.map((part, i) => (
           <button
             key={i}
             type="button"
-            className={`piece ${part.id ? '' : 'dashed'}`}
+            className={`llm-piece ${part.id ? '' : 'dashed'}`}
             aria-pressed={i === index}
             onClick={() => setIndex(i)}
           >
@@ -441,7 +441,7 @@ export function SpecialFigure() {
           </button>
         ))}
       </div>
-      <p className="result" role="status">
+      <p className="llm-result" role="status">
         {CHAT[index]?.what}
       </p>
     </Figure>
@@ -479,7 +479,7 @@ export function CostFigure() {
         {
           title: 'Ways to pay less',
           content: (
-            <ul className="plain-list">
+            <ul className="llm-plain-list">
               <li>Ask for shorter answers, or only the fields you need.</li>
               <li>Use a smaller model for easy requests.</li>
               <li><LessonLink id="context-window" section="caching">Cache the stable start of the prompt.</LessonLink></li>
@@ -491,7 +491,7 @@ export function CostFigure() {
       ]}
       caption="The prices are placeholders, so enter your provider’s. Discounts for cached input are left out here."
     >
-      <div className="split">
+      <div className="llm-split">
         <div>
           <Slider label="Requests per day" shown={grouped(requests)} value={requests} min={1000} max={100_000} step={1000} onChange={setRequests} />
           <Slider label="Input tokens per request" shown={grouped(input)} value={input} min={100} max={50_000} step={100} onChange={setInput} />

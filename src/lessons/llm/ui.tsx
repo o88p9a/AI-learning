@@ -17,7 +17,7 @@ export function Figure({
   children: ReactNode
 }) {
   return (
-    <figure className="figure">
+    <figure className="figure llm-figure">
       <h3>{title}</h3>
       {children}
       {caption && <figcaption>{caption}</figcaption>}
@@ -74,7 +74,7 @@ export function Pick<T extends string | number>({
   onChange(value: NoInfer<T>): void
 }) {
   return (
-    <div className="pick" role="group" aria-label={label}>
+    <div className="llm-pick" role="group" aria-label={label}>
       <span className="pick-label">{label}</span>
       {options.map((option) => {
         const item = typeof option === 'object' ? option : { value: option, label: String(option) }
@@ -134,7 +134,7 @@ export function Toggle({
   onChange(checked: boolean): void
 }) {
   return (
-    <label className="check toggle">
+    <label className="check llm-toggle">
       <input
         type="checkbox"
         checked={checked}
@@ -170,7 +170,7 @@ export function Bars({ label, rows }: { label: string; rows: readonly BarRow[] }
           </>
         )
         return (
-          <li key={`${i}-${row.label}`} className={row.off ? 'off' : undefined}>
+          <li key={`${i}-${row.label}`} className={row.off ? 'llm-off' : undefined}>
             {row.onClick ? (
               <button type="button" className="hbar" onClick={row.onClick}>
                 {content}
