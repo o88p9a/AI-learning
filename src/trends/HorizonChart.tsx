@@ -1,7 +1,9 @@
 import { useState } from 'react'
+import { DrillButton, useDrillDown } from '../components/drill/DrillDown'
 import { Choice } from '../lessons/attention/Sentence'
 import { HORIZONS, RELIABLE_MINUTES } from './data'
 import { duration, longDate } from './model'
+import { modelTopic } from './topics/harness'
 
 type Scale = 'log' | 'linear'
 
@@ -25,6 +27,7 @@ const up = (minutes: number, scale: Scale) => {
 export function HorizonChart() {
   const [scale, setScale] = useState<Scale>('log')
   const [index, setIndex] = useState(HORIZONS.length - 1)
+  const openTopic = useDrillDown()
   const selected = HORIZONS[index]
   if (!selected) return null
   const line = HORIZONS.map((x) => `${across(x.released)},${100 - up(x.minutes, scale)}`).join(' ')
@@ -60,7 +63,10 @@ export function HorizonChart() {
             aria-pressed={i === index}
             aria-label={`${x.name}: ${duration(x.minutes)}`}
             title={`${x.name}: ${duration(x.minutes)}`}
-            onClick={() => setIndex(i)}
+            onClick={() => {
+              setIndex(i)
+              openTopic(modelTopic(x))
+            }}
           />
         ))}
       </div>
@@ -102,6 +108,7 @@ export function HorizonChart() {
         >
           Next model
         </button>
+        <DrillButton topic={modelTopic(selected)}>What this number means</DrillButton>
       </div>
     </div>
   )

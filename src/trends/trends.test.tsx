@@ -1,12 +1,34 @@
-import { cleanup, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render as renderPlain, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, describe, expect, it } from 'vitest'
+import type { ReactNode } from 'react'
+import { afterEach, beforeAll, describe, expect, it } from 'vitest'
+import { DrillDownProvider } from '../components/drill/DrillDown'
 import { InjectionFigure, ProtocolFigure, SearchFigure } from './figures'
-import { cacheShare, monthsBefore, quartersToBreakEven, relativeBill, runSucceeds } from './model'
+import {
+  cacheShare,
+  finishChance,
+  halfwayStep,
+  monthsBefore,
+  quartersToBreakEven,
+  relativeBill,
+  runSucceeds,
+} from './model'
 import { AREAS, TRENDS } from './sections'
 import { TrendsPage } from './TrendsPage'
 
 afterEach(cleanup)
+
+beforeAll(() => {
+  // jsdom does not implement modal dialogs.
+  HTMLDialogElement.prototype.showModal = function () {
+    this.open = true
+  }
+  HTMLDialogElement.prototype.close = function () {
+    this.open = false
+  }
+})
+
+const render = (ui: ReactNode) => renderPlain(<DrillDownProvider>{ui}</DrillDownProvider>)
 
 describe('trend arithmetic', () => {
   it('matches the examples given in the text', () => {
@@ -27,6 +49,19 @@ describe('trend arithmetic', () => {
     expect(cacheShare(['full', 'full'], 1000, 100)).toBe(1)
     expect(cacheShare(['window', 'full'], 1000, 100)).toBeCloseTo(0.55)
     expect(cacheShare(['window'], 50, 100)).toBe(1)
+  })
+})
+
+describe('drill-down arithmetic', () => {
+  it('puts the horizon at one half and 80% at about a fifth of it', () => {
+    expect(finishChance(240, 240)).toBe(0.5)
+    expect(finishChance(48, 240)).toBeCloseTo(0.8, 1)
+  })
+
+  it('finds the step where a run becomes more likely wrong than right', () => {
+    const halfway = halfwayStep(0.98, 0)
+    expect(runSucceeds(0.98, halfway, 0)).toBeLessThanOrEqual(0.5)
+    expect(runSucceeds(0.98, halfway - 1, 0)).toBeGreaterThan(0.5)
   })
 })
 
@@ -74,4 +109,23 @@ describe('TrendsPage', () => {
       expect(AREAS).toContain(trend.area)
     }
   })
+
+  it('opens every part of every figure on a level with a diagram', () => {
+    render(<TrendsPage section={undefined} />)
+    const figures = [...document.querySelectorAll('.trends .horizon, .trends .figure')]
+    expect(figures).toHaveLength(TRENDS.length + 1)
+    for (const figure of figures) {
+      const parts = figure.querySelectorAll('.drillable, .horizon-dot, .price-columns button')
+      expect(parts.length).toBeGreaterThan(0)
+      for (const part of parts) {
+        const levels = document.querySelectorAll('.drill-level').length
+        fireEvent.click(part)
+        const opened = document.querySelectorAll('.drill-level')
+        expect(opened).toHaveLength(levels + 1)
+        const level = opened[levels]
+        expect(level?.querySelector('h2')?.textContent).toBeTruthy()
+        expect(level?.querySelector('.figure, .code')).toBeTruthy()
+      }
+    }
+  }, 30_000)
 })
