@@ -26,7 +26,9 @@ export default function AgentTools() {
         id="contract"
         tldr="A tool call is a message, not an action. The model fills in a form, and your code decides whether to act on it."
         example="It is like a waiter with an order slip. The guest writes what they want, and the kitchen does the cooking."
-        figures={<Sequence title="One tool call from start to finish" lanes={CALL_LANES} messages={CALL} />}
+        figures={
+          <Sequence title="One tool call from start to finish" lanes={CALL_LANES} messages={CALL} />
+        }
       >
         <p>
           Models are trained to produce these requests in a fixed format, and the API returns them
@@ -64,7 +66,11 @@ export default function AgentTools() {
         example="“reason must be one of: damaged, late, wrong item” is fixed on the next try. “Error 400” starts a guessing game."
         figures={
           <>
-            <Diagram title="What your code does with a request" spec={PIPELINE} steps={PIPELINE_STEPS} />
+            <Diagram
+              title="What your code does with a request"
+              spec={PIPELINE}
+              steps={PIPELINE_STEPS}
+            />
             <ErrorPlayground />
             <CodeExample title="Run a tool safely" samples={EXAMPLES.tools} />
           </>
@@ -124,9 +130,24 @@ export default function AgentTools() {
         </p>
         <Sources
           sources={[
-            { title: 'How tool use works', publisher: 'Claude docs', date: 'read Dec 2026', href: 'https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works' },
-            { title: 'Writing effective tools for agents', publisher: 'Anthropic', date: 'Sep 2025', href: 'https://anthropic.com/engineering/writing-tools-for-agents' },
-            { title: 'Advanced tool use', publisher: 'Anthropic', date: 'Nov 2025', href: 'https://anthropic.com/engineering/advanced-tool-use' },
+            {
+              title: 'How tool use works',
+              publisher: 'Claude docs',
+              date: 'read Dec 2026',
+              href: 'https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works',
+            },
+            {
+              title: 'Writing effective tools for agents',
+              publisher: 'Anthropic',
+              date: 'Sep 2025',
+              href: 'https://anthropic.com/engineering/writing-tools-for-agents',
+            },
+            {
+              title: 'Advanced tool use',
+              publisher: 'Anthropic',
+              date: 'Nov 2025',
+              href: 'https://anthropic.com/engineering/advanced-tool-use',
+            },
           ]}
         />
       </Section>

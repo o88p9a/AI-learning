@@ -4,7 +4,7 @@ import { Video } from '../../../components/Video'
 import { Compare, Diagram } from '../diagram'
 import { EXAMPLES } from '../examples'
 import { SortExercise, Sources } from '../ui'
-import { KINDS, LOOP, LOOP_STEPS, PATTERNS, STOPS, STOP_STEPS } from './diagrams'
+import { KINDS, LOOP, LOOP_STEPS, PATTERNS, STOPS, STOPS_STEPS } from './diagrams'
 import { DecisionWalk, RunSimulator } from './figures'
 import { QUESTIONS } from './questions'
 
@@ -40,11 +40,31 @@ export default function Agents() {
                 { id: 'agent', name: 'Agent' },
               ]}
               items={[
-                { text: 'Explain a contract clause that the user pastes in.', answer: 'chatbot', why: 'All the information is in the prompt and nothing has to be done.' },
-                { text: 'Every night, summarise new support tickets and email the summary.', answer: 'workflow', why: 'The steps are the same every night, so code can run them.' },
-                { text: 'Find out why checkout got slower last week.', answer: 'agent', why: 'Each finding decides what to look at next. You cannot draw that path in advance.' },
-                { text: 'Read a CV and fill in twelve fields in the HR system.', answer: 'workflow', why: 'Read, extract, validate, save. Only one step needs a model.' },
-                { text: 'Update a library across a repository and fix whatever breaks.', answer: 'agent', why: 'Nobody knows what will break, and the tests show when it is done.' },
+                {
+                  text: 'Explain a contract clause that the user pastes in.',
+                  answer: 'chatbot',
+                  why: 'All the information is in the prompt and nothing has to be done.',
+                },
+                {
+                  text: 'Every night, summarise new support tickets and email the summary.',
+                  answer: 'workflow',
+                  why: 'The steps are the same every night, so code can run them.',
+                },
+                {
+                  text: 'Find out why checkout got slower last week.',
+                  answer: 'agent',
+                  why: 'Each finding decides what to look at next. You cannot draw that path in advance.',
+                },
+                {
+                  text: 'Read a CV and fill in twelve fields in the HR system.',
+                  answer: 'workflow',
+                  why: 'Read, extract, validate, save. Only one step needs a model.',
+                },
+                {
+                  text: 'Update a library across a repository and fix whatever breaks.',
+                  answer: 'agent',
+                  why: 'Nobody knows what will break, and the tests show when it is done.',
+                },
               ]}
             />
           </>
@@ -89,17 +109,13 @@ export default function Agents() {
         id="stop"
         tldr="A model can loop forever or stop too early. Your code decides when a run is over."
         example="A tool keeps answering “try again”. Without a limit, the agent obeys until the budget is gone."
-        figures={
-          <Diagram title="Five ways a run ends" spec={STOPS} steps={STOP_STEPS} />
-        }
+        figures={<Diagram title="Five ways a run ends" spec={STOPS} steps={STOPS_STEPS} />}
       >
         <p>
           Only the first exit belongs to the model. The other four are plain code, and they work on
           the days when the model does not.
         </p>
-        <p>
-          Production agents usually need all five.
-        </p>
+        <p>Production agents usually need all five.</p>
       </Section>
 
       <Section
@@ -146,9 +162,24 @@ export default function Agents() {
         </p>
         <Sources
           sources={[
-            { title: 'Building effective agents', publisher: 'Anthropic', date: 'Dec 2024', href: 'https://www.anthropic.com/engineering/building-effective-agents' },
-            { title: 'How we built our multi-agent research system', publisher: 'Anthropic', date: 'Jun 2025', href: 'https://www.anthropic.com/engineering/multi-agent-research-system' },
-            { title: 'ReAct: Synergizing Reasoning and Acting in Language Models', publisher: 'Yao et al.', date: 'Oct 2022', href: 'https://arxiv.org/abs/2210.03629' },
+            {
+              title: 'Building effective agents',
+              publisher: 'Anthropic',
+              date: 'Dec 2024',
+              href: 'https://www.anthropic.com/engineering/building-effective-agents',
+            },
+            {
+              title: 'How we built our multi-agent research system',
+              publisher: 'Anthropic',
+              date: 'Jun 2025',
+              href: 'https://www.anthropic.com/engineering/multi-agent-research-system',
+            },
+            {
+              title: 'ReAct: Synergizing Reasoning and Acting in Language Models',
+              publisher: 'Yao et al.',
+              date: 'Oct 2022',
+              href: 'https://arxiv.org/abs/2210.03629',
+            },
           ]}
         />
       </Section>

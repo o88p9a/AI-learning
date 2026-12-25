@@ -8,13 +8,23 @@ export function SubagentFigure() {
   return (
     <div className="figure">
       <h3>“Where do we validate addresses?”</h3>
-      <Slider label={`${files} files to read, 3,000 tokens each`} min={1} max={50} value={files} onChange={setFiles} />
+      <Slider
+        label={`${files} files to read, 3,000 tokens each`}
+        min={1}
+        max={50}
+        value={files}
+        onChange={setFiles}
+      />
       <Bars
         max={150}
         bars={[
           { label: 'Main window, reading itself', value: alone, text: `${alone}K tokens` },
           { label: 'Main window, sending a subagent', value: 1.5, text: '1.5K tokens' },
-          { label: 'The subagent’s own window, thrown away', value: alone + 4, text: `${alone + 4}K tokens` },
+          {
+            label: 'The subagent’s own window, thrown away',
+            value: alone + 4,
+            text: `${alone + 4}K tokens`,
+          },
         ]}
       />
       <p>
@@ -31,11 +41,36 @@ export function SubagentFigure() {
 }
 
 const PARTS = [
-  { id: 'objective', label: 'One clear objective', text: 'Find the three most common causes of chip shortages in cars, 2021 to 2023.', miss: 'It researches chips in general and stops when it feels finished.' },
-  { id: 'scope', label: 'What is not its job', text: 'Leave out phones and policy. Two other agents cover those.', miss: 'Two agents do the same search, and one topic is covered by nobody.' },
-  { id: 'sources', label: 'Where to look', text: 'Prefer company reports and official statistics. Use the web_search tool.', miss: 'It takes the first results, which are often content farms.' },
-  { id: 'effort', label: 'How much effort', text: 'Use 10 to 15 searches, then stop.', miss: 'It does 3 searches or 60. You find out which from the bill.' },
-  { id: 'format', label: 'What to return', text: 'Return at most 10 bullet points, each with a link.', miss: 'You get an essay, and the lead has to dig out the facts.' },
+  {
+    id: 'objective',
+    label: 'One clear objective',
+    text: 'Find the three most common causes of chip shortages in cars, 2021 to 2023.',
+    miss: 'It researches chips in general and stops when it feels finished.',
+  },
+  {
+    id: 'scope',
+    label: 'What is not its job',
+    text: 'Leave out phones and policy. Two other agents cover those.',
+    miss: 'Two agents do the same search, and one topic is covered by nobody.',
+  },
+  {
+    id: 'sources',
+    label: 'Where to look',
+    text: 'Prefer company reports and official statistics. Use the web_search tool.',
+    miss: 'It takes the first results, which are often content farms.',
+  },
+  {
+    id: 'effort',
+    label: 'How much effort',
+    text: 'Use 10 to 15 searches, then stop.',
+    miss: 'It does 3 searches or 60. You find out which from the bill.',
+  },
+  {
+    id: 'format',
+    label: 'What to return',
+    text: 'Return at most 10 bullet points, each with a link.',
+    miss: 'You get an essay, and the lead has to dig out the facts.',
+  },
 ]
 
 export function BriefFigure() {
@@ -93,7 +128,13 @@ export function TeamTimeline() {
   return (
     <div className="figure">
       <h3>Six topics to research</h3>
-      <Slider label={workers === 1 ? 'One agent, no team' : `A lead with ${workers} workers`} min={1} max={6} value={workers} onChange={setWorkers} />
+      <Slider
+        label={workers === 1 ? 'One agent, no team' : `A lead with ${workers} workers`}
+        min={1}
+        max={6}
+        value={workers}
+        onChange={setWorkers}
+      />
       <ul className="lanes">
         {workers > 1 && (
           <li className="actor-code">
@@ -111,7 +152,10 @@ export function TeamTimeline() {
               {Array.from({ length: topics }, (_, t) => t)
                 .filter((t) => t % workers === w)
                 .map((t) => (
-                  <span key={t} style={place(offset + Math.floor(t / workers) * TOPIC_MINUTES, TOPIC_MINUTES)} />
+                  <span
+                    key={t}
+                    style={place(offset + Math.floor(t / workers) * TOPIC_MINUTES, TOPIC_MINUTES)}
+                  />
                 ))}
               {workers === 1 && <span style={place(minutes - 2, 2)} />}
             </div>
@@ -120,7 +164,9 @@ export function TeamTimeline() {
       </ul>
       <p role="status">
         <strong>{minutes} minutes</strong> instead of {full} for one agent.
-        {workers > 3 && workers < 6 && ' The last round is not full, so the extra worker saves nothing.'}
+        {workers > 3 &&
+          workers < 6 &&
+          ' The last round is not full, so the extra worker saves nothing.'}
       </p>
       <Bars
         bars={[

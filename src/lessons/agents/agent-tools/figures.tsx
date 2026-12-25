@@ -3,11 +3,31 @@ import { runTool, type Tool } from '../examples/tools'
 import { Bars, Check, Choice, Slider } from '../ui'
 
 const FIXES = [
-  { id: 'name', label: 'Use a specific name', risk: 'The model confuses “process” with your other tools.' },
-  { id: 'when', label: 'Say when to use it, and when not to', risk: 'The model refunds orders it has not looked up yet.' },
-  { id: 'unit', label: 'Put the unit in the field name', risk: 'The model sends 4900, thinking of cents, and you refund €4,900.' },
-  { id: 'enum', label: 'List the allowed reasons', risk: 'You get “broken”, “Broken!” and “it was damaged” as three different reasons.' },
-  { id: 'example', label: 'Show what an order id looks like', risk: 'The model sends “order 1042” or “#1042” and the lookup fails.' },
+  {
+    id: 'name',
+    label: 'Use a specific name',
+    risk: 'The model confuses “process” with your other tools.',
+  },
+  {
+    id: 'when',
+    label: 'Say when to use it, and when not to',
+    risk: 'The model refunds orders it has not looked up yet.',
+  },
+  {
+    id: 'unit',
+    label: 'Put the unit in the field name',
+    risk: 'The model sends 4900, thinking of cents, and you refund €4,900.',
+  },
+  {
+    id: 'enum',
+    label: 'List the allowed reasons',
+    risk: 'You get “broken”, “Broken!” and “it was damaged” as three different reasons.',
+  },
+  {
+    id: 'example',
+    label: 'Show what an order id looks like',
+    risk: 'The model sends “order 1042” or “#1042” and the lookup fails.',
+  },
 ] as const
 
 type Fix = (typeof FIXES)[number]['id']
@@ -44,7 +64,9 @@ export function ToolDesigner() {
       </div>
       <pre className="payload">{JSON.stringify(definition, null, 2)}</pre>
       <div role="status" className={`verdict ${risks.length ? 'bad' : 'good'}`}>
-        <strong>{risks.length ? 'What can still go wrong' : 'Clear enough for a new colleague'}</strong>
+        <strong>
+          {risks.length ? 'What can still go wrong' : 'Clear enough for a new colleague'}
+        </strong>
         {risks.length ? (
           <ul className="plain-list">
             {risks.map(({ id, risk }) => (
@@ -52,7 +74,9 @@ export function ToolDesigner() {
             ))}
           </ul>
         ) : (
-          <p>That is the test to use. If a person would have to ask, the model will have to guess.</p>
+          <p>
+            That is the test to use. If a person would have to ask, the model will have to guess.
+          </p>
         )}
       </div>
     </div>
@@ -78,11 +102,31 @@ const REFUND: Tool = {
 const GOOD = { order_id: '1042', amount_eur: 49, reason: 'damaged' }
 const CALLS = [
   { id: 'good', name: 'Correct', call: { name: 'refund_order', input: GOOD } },
-  { id: 'missing', name: 'Field missing', call: { name: 'refund_order', input: { order_id: '1042', reason: 'damaged' } } },
-  { id: 'type', name: 'Wrong type', call: { name: 'refund_order', input: { ...GOOD, amount_eur: '49 euros' } } },
-  { id: 'enum', name: 'Unknown reason', call: { name: 'refund_order', input: { ...GOOD, reason: 'broken' } } },
-  { id: 'rule', name: 'Too much money', call: { name: 'refund_order', input: { ...GOOD, amount_eur: 99 } } },
-  { id: 'tool', name: 'Invented tool', call: { name: 'cancel_order', input: { order_id: '1042' } } },
+  {
+    id: 'missing',
+    name: 'Field missing',
+    call: { name: 'refund_order', input: { order_id: '1042', reason: 'damaged' } },
+  },
+  {
+    id: 'type',
+    name: 'Wrong type',
+    call: { name: 'refund_order', input: { ...GOOD, amount_eur: '49 euros' } },
+  },
+  {
+    id: 'enum',
+    name: 'Unknown reason',
+    call: { name: 'refund_order', input: { ...GOOD, reason: 'broken' } },
+  },
+  {
+    id: 'rule',
+    name: 'Too much money',
+    call: { name: 'refund_order', input: { ...GOOD, amount_eur: 99 } },
+  },
+  {
+    id: 'tool',
+    name: 'Invented tool',
+    call: { name: 'cancel_order', input: { order_id: '1042' } },
+  },
 ]
 
 /** Sends good and bad requests through the lesson's own runTool. */
@@ -93,7 +137,8 @@ export function ErrorPlayground() {
 
   useEffect(() => {
     let current = true
-    if (call) void runTool([REFUND], { id: 'toolu_01', ...call }).then((r) => current && setResult(r))
+    if (call)
+      void runTool([REFUND], { id: 'toolu_01', ...call }).then((r) => current && setResult(r))
     return () => {
       current = false
     }
@@ -108,7 +153,9 @@ export function ErrorPlayground() {
       </pre>
       {result && (
         <div role="status" className={`verdict ${result.isError ? 'bad' : 'good'}`}>
-          <strong>{result.isError ? 'The model reads this error' : 'The model reads this result'}</strong>
+          <strong>
+            {result.isError ? 'The model reads this error' : 'The model reads this result'}
+          </strong>
           <p>{result.text}</p>
         </div>
       )}
@@ -184,8 +231,8 @@ export function ParallelFigure() {
         ))}
       </ul>
       <p role="status">
-        <strong>{clock} seconds</strong>, with {thinking.length} model calls. The times are examples:
-        2 seconds per model call, and 1, 3 and 2 seconds for the lookups.
+        <strong>{clock} seconds</strong>, with {thinking.length} model calls. The times are
+        examples: 2 seconds per model call, and 1, 3 and 2 seconds for the lookups.
       </p>
     </div>
   )
@@ -203,7 +250,13 @@ export function ToolBudget() {
   return (
     <div className="figure">
       <h3>What the tool list costs before the first question</h3>
-      <Slider label={`${count} tools connected`} min={5} max={200} value={count} onChange={setCount} />
+      <Slider
+        label={`${count} tools connected`}
+        min={5}
+        max={200}
+        value={count}
+        onChange={setCount}
+      />
       <Bars
         max={200 * PER_TOOL}
         bars={[

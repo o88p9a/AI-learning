@@ -34,12 +34,18 @@ const SCENARIOS: readonly Scenario[] = [
     name: 'A tool fails',
     turns: [
       { text: 'I need the order first.', calls: [order] },
-      { text: 'I will refund the full amount.', calls: [{ ...refund, input: { order_id: '1042', amount: 59 } }] },
+      {
+        text: 'I will refund the full amount.',
+        calls: [{ ...refund, input: { order_id: '1042', amount: 59 } }],
+      },
       { text: 'The limit is what was paid, €49. I will correct it.', calls: [refund] },
       { text: 'I refunded €49 for order 1042.', calls: [] },
     ],
     results: {
-      get_order: { text: 'Delivered yesterday, €49 plus €10 shipping, shipping already refunded', isError: false },
+      get_order: {
+        text: 'Delivered yesterday, €49 plus €10 shipping, shipping already refunded',
+        isError: false,
+      },
       'refund:59': { text: 'Amount 59 is more than the 49 euros still refundable.', isError: true },
       refund: { text: 'Refund r_88 created', isError: false },
     },
@@ -57,7 +63,10 @@ async function play(scenario: Scenario, limit: number) {
   return runAgent(
     'Order 1042 arrived broken. Sort it out.',
     async () => {
-      const { text, calls } = scenario.turns[Math.min(turn, scenario.turns.length - 1)] ?? { text: '', calls: [] }
+      const { text, calls } = scenario.turns[Math.min(turn, scenario.turns.length - 1)] ?? {
+        text: '',
+        calls: [],
+      }
       turn += 1
       return { text, calls: calls.map((call, i) => ({ ...call, id: `${turn}-${i}` })) }
     },

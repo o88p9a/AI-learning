@@ -83,6 +83,8 @@ export const QUESTIONS: readonly LessonQuestion[] = [
 | Component | Use |
 | --- | --- |
 | `FlowDiagram` | Any process, with an optional loop. Runs downwards on phones. |
+| `SystemDiagram`, `DiagramVariants` | Diagrams with branches, frames and return paths, explained in steps. Drawn from data, 360 units wide. |
+| `SequenceDiagram` | Who sends what to whom. Each message opens. |
 | `CodeExample` | Code with language tabs and a copy button |
 | `Video` | YouTube, loaded only when played |
 | `.figure`, `.panels`, `.bars`, `.slider`, `.chip`, `.row` | Classes for your own figures |
@@ -103,6 +105,10 @@ In a `FlowDiagram`, give a node `more`. It opens under the node's label, after i
   more: <FlowDiagram title="Inside the search" steps={SEARCH_STEPS} />,
 }
 ```
+
+In a `SystemDiagram` or `SequenceDiagram`, pass `topicFor`, a function from a box's `topic` (or its id)
+to a topic. `src/lessons/agents/topics` shows a set of topics that open each other, with small
+diagrams laid out by `Picture`.
 
 In your own diagram, use `DrillButton`, or `useDrillDown` for SVG shapes and other elements
 (`src/components/drill/DrillDown.tsx`):

@@ -10,7 +10,12 @@ interface Props {
 export function Stepper({ index, count, onChange }: Props) {
   return (
     <div className="stepper">
-      <button type="button" className="button quiet" disabled={index === 0} onClick={() => onChange(index - 1)}>
+      <button
+        type="button"
+        className="button quiet"
+        disabled={index === 0}
+        onClick={() => onChange(index - 1)}
+      >
         Back
       </button>
       <span>
@@ -29,7 +34,15 @@ export function Stepper({ index, count, onChange }: Props) {
   )
 }
 
-export function StepDetail({ title, text, code }: { title: string; text: ReactNode; code?: string | undefined }) {
+export function StepDetail({
+  title,
+  text,
+  code,
+}: {
+  title: string
+  text: ReactNode
+  code?: string | undefined
+}) {
   return (
     <div className="step-detail" role="status">
       <h4>{title}</h4>

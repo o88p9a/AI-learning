@@ -75,14 +75,24 @@ export function SequenceDiagram({
             {lanes.map((lane) => {
               const topic = topicFor?.(lane.topic ?? lane.id)
               return (
-              <g key={lane.id} className={`lane actor-${lane.actor}${topic ? ' opens' : ''}`} {...drillProps(topic, open)}>
-                <line x1={center(lane.id)} x2={center(lane.id)} y1={32} y2={height} />
-                <rect x={center(lane.id) - gap / 2 + 4} y={2} width={gap - 8} height={30} rx={6} />
-                <text x={center(lane.id)} y={22} textAnchor="middle">
-                  {lane.label}
-                </text>
-                {topic && <DrillMark x={center(lane.id) + gap / 2 - 8} y={5} />}
-              </g>
+                <g
+                  key={lane.id}
+                  className={`lane actor-${lane.actor}${topic ? ' opens' : ''}`}
+                  {...drillProps(topic, open)}
+                >
+                  <line x1={center(lane.id)} x2={center(lane.id)} y1={32} y2={height} />
+                  <rect
+                    x={center(lane.id) - gap / 2 + 4}
+                    y={2}
+                    width={gap - 8}
+                    height={30}
+                    rx={6}
+                  />
+                  <text x={center(lane.id)} y={22} textAnchor="middle">
+                    {lane.label}
+                  </text>
+                  {topic && <DrillMark x={center(lane.id) + gap / 2 - 8} y={5} />}
+                </g>
               )
             })}
             {messages.map((m, i) => {

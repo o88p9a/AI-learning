@@ -83,7 +83,14 @@ export const KINDS: readonly Variant[] = [
       nodes: [
         { id: 'person', label: 'Customer', x: 180, y: 24, actor: 'person' },
         { id: 'lookup', label: 'Look up the order', x: 180, y: 122, w: 170, actor: 'code' },
-        { id: 'model', label: 'Model decides:\nis it damage?', x: 180, y: 206, w: 170, actor: 'model' },
+        {
+          id: 'model',
+          label: 'Model decides:\nis it damage?',
+          x: 180,
+          y: 206,
+          w: 170,
+          actor: 'model',
+        },
         { id: 'refund', label: 'Refund if under €100', x: 180, y: 304, w: 190, actor: 'code' },
         { id: 'reply', label: 'Send the reply', x: 180, y: 398, w: 140, actor: 'world' },
       ],
@@ -98,7 +105,7 @@ export const KINDS: readonly Variant[] = [
       {
         title: 'Code decides what comes next',
         text: 'The steps are the same for every ticket. You can test each one, and you know what a run will cost.',
-        on: ['lookup', 'model', 'refund', 'b', 'c'],
+        on: ['person', 'a', 'lookup', 'model', 'refund', 'b', 'c'],
       },
       {
         title: 'The model fills in one step',
@@ -120,12 +127,12 @@ export const KINDS: readonly Variant[] = [
       {
         title: 'The model decides what comes next',
         text: 'After each result it picks another tool or finishes. For a lost parcel it might check the carrier first, although nobody wrote that branch.',
-        on: ['model', 'request', 'code', 'context'],
+        on: ['person', 'task', 'model', 'request', 'code', 'context'],
       },
       {
         title: 'Your code still holds the controls',
         text: 'It decides which tools exist, which calls are allowed and when to stop. That surrounding code is called the harness.',
-        on: ['code'],
+        on: ['code', 'answer'],
       },
       {
         title: 'You pay for the freedom',
@@ -139,46 +146,67 @@ export const KINDS: readonly Variant[] = [
 export const STOPS: SysSpec = {
   height: 372,
   nodes: [
-    { id: 'code', label: 'The loop\n\nchecks\nafter\nevery\nturn', x: 58, y: 186, w: 96, h: 348, actor: 'code' },
+    {
+      id: 'code',
+      topic: 'stop-check',
+      label: 'The loop\n\nchecks\nafter\nevery\nturn',
+      x: 58,
+      y: 186,
+      w: 96,
+      h: 348,
+      actor: 'code',
+    },
     { id: 'done', label: 'No tool requested', x: 250, y: 34, w: 190, actor: 'model' },
     { id: 'turns', label: 'Turn limit reached', x: 250, y: 110, w: 190, actor: 'code' },
     { id: 'budget', label: 'Time or money spent', x: 250, y: 186, w: 190, actor: 'code' },
     { id: 'stuck', label: 'Same call repeated', x: 250, y: 262, w: 190, actor: 'code' },
     { id: 'person', label: 'A person steps in', x: 250, y: 338, w: 190, actor: 'person' },
   ],
-  edges: ['done', 'turns', 'budget', 'stuck', 'person'].map((to) => ({ id: `to-${to}`, from: 'code', to })),
+  edges: ['done', 'turns', 'budget', 'stuck', 'person'].map((to) => ({
+    id: `to-${to}`,
+    from: 'code',
+    to,
+  })),
 }
 
-export const STOP_STEPS: readonly SysStep[] = [
+export const STOPS_STEPS: readonly SysStep[] = [
   {
     title: 'The model is finished',
     text: 'It replied without asking for a tool. That is the normal end, but it is only a claim. A check, such as running the tests, tells you whether it is true.',
-    on: ['done', 'to-done'],
+    on: ['code', 'done', 'to-done'],
   },
   {
     title: 'Turn limit',
     text: 'The simplest guard, and the one never to skip. Report that the limit was reached, so an unfinished run does not look finished.',
-    on: ['turns', 'to-turns'],
+    on: ['code', 'turns', 'to-turns'],
   },
   {
     title: 'Budget',
     text: 'Later turns cost more, because the whole conversation is sent again. Limit tokens or euros as well as turns, and add a time limit for anyone waiting.',
-    on: ['budget', 'to-budget'],
+    on: ['code', 'budget', 'to-budget'],
   },
   {
     title: 'No progress',
     text: 'If the same call returns the same error three times, a fourth will not help. Stop, or tell the model to try another way.',
-    on: ['stuck', 'to-stuck'],
+    on: ['code', 'stuck', 'to-stuck'],
   },
   {
     title: 'A person',
     text: 'Someone presses stop, or the agent needs an approval or an answer. Save the conversation, and it can continue later from the same point.',
-    on: ['person', 'to-person'],
+    on: ['code', 'person', 'to-person'],
   },
 ]
 
-const across = (ids: readonly (readonly [string, string])[], y: number, actor: 'model' | 'code' = 'model') =>
-  ids.map(([id, label], i) => ({ id, label, x: 62 + i * 118, y, w: 108, actor }))
+const across = (ids: readonly (readonly [string, string])[], y: number, topic: string) =>
+  ids.map(([id, label], i) => ({
+    id,
+    topic,
+    label,
+    x: 62 + i * 118,
+    y,
+    w: 108,
+    actor: 'model' as const,
+  }))
 
 export const PATTERNS: readonly Variant[] = [
   {
@@ -187,11 +215,43 @@ export const PATTERNS: readonly Variant[] = [
     spec: {
       height: 330,
       nodes: [
-        { id: 'first', label: 'Write an outline', x: 150, y: 30, w: 170, actor: 'model' },
-        { id: 'gate', label: 'Is it complete?', x: 150, y: 120, w: 150, actor: 'code' },
-        { id: 'second', label: 'Write the text', x: 150, y: 210, w: 170, actor: 'model' },
-        { id: 'third', label: 'Translate it', x: 150, y: 300, w: 170, actor: 'model' },
-        { id: 'fail', label: 'Stop', x: 312, y: 120, w: 76, actor: 'code' },
+        {
+          id: 'first',
+          topic: 'prompt-chain',
+          label: 'Write an outline',
+          x: 150,
+          y: 30,
+          w: 170,
+          actor: 'model',
+        },
+        {
+          id: 'gate',
+          topic: 'chain-gate',
+          label: 'Is it complete?',
+          x: 150,
+          y: 120,
+          w: 150,
+          actor: 'code',
+        },
+        {
+          id: 'second',
+          topic: 'prompt-chain',
+          label: 'Write the text',
+          x: 150,
+          y: 210,
+          w: 170,
+          actor: 'model',
+        },
+        {
+          id: 'third',
+          topic: 'prompt-chain',
+          label: 'Translate it',
+          x: 150,
+          y: 300,
+          w: 170,
+          actor: 'model',
+        },
+        { id: 'fail', topic: 'chain-gate', label: 'Stop', x: 312, y: 120, w: 76, actor: 'code' },
       ],
       edges: [
         { id: 'a', from: 'first', to: 'gate' },
@@ -219,14 +279,54 @@ export const PATTERNS: readonly Variant[] = [
     spec: {
       height: 250,
       nodes: [
-        { id: 'router', label: 'What kind of request?', x: 180, y: 30, w: 200, actor: 'model' },
-        ...across([['a', 'Refund\nprompt'], ['b', 'Technical\nprompt'], ['c', 'Simple\nquestion']], 144),
-        { id: 'small', label: 'Smaller,\ncheaper model', x: 298, y: 220, w: 124, actor: 'model' },
+        {
+          id: 'router',
+          topic: 'routing',
+          label: 'What kind of request?',
+          x: 180,
+          y: 30,
+          w: 200,
+          actor: 'model',
+        },
+        ...across(
+          [
+            ['a', 'Refund\nprompt'],
+            ['b', 'Technical\nprompt'],
+            ['c', 'Simple\nquestion'],
+          ],
+          144,
+          'routing',
+        ),
+        {
+          id: 'small',
+          topic: 'small-model',
+          label: 'Smaller,\ncheaper model',
+          x: 298,
+          y: 220,
+          w: 124,
+          actor: 'model',
+        },
       ],
       edges: [
-        { id: 'to-a', from: 'router', to: 'a', via: [[180, 82], [62, 82]] },
+        {
+          id: 'to-a',
+          from: 'router',
+          to: 'a',
+          via: [
+            [180, 82],
+            [62, 82],
+          ],
+        },
         { id: 'to-b', from: 'router', to: 'b' },
-        { id: 'to-c', from: 'router', to: 'c', via: [[180, 82], [298, 82]] },
+        {
+          id: 'to-c',
+          from: 'router',
+          to: 'c',
+          via: [
+            [180, 82],
+            [298, 82],
+          ],
+        },
         { id: 'down', from: 'c', to: 'small' },
       ],
     },
@@ -249,17 +349,73 @@ export const PATTERNS: readonly Variant[] = [
     spec: {
       height: 256,
       nodes: [
-        { id: 'split', label: 'Split a code review', x: 180, y: 28, w: 180, actor: 'code' },
-        ...across([['a', 'Security'], ['b', 'Speed'], ['c', 'Style']], 128),
-        { id: 'merge', label: 'Merge the findings', x: 180, y: 228, w: 180, actor: 'code' },
+        {
+          id: 'split',
+          topic: 'parallel',
+          label: 'Split a code review',
+          x: 180,
+          y: 28,
+          w: 180,
+          actor: 'code',
+        },
+        ...across(
+          [
+            ['a', 'Security'],
+            ['b', 'Speed'],
+            ['c', 'Style'],
+          ],
+          128,
+          'parallel',
+        ),
+        {
+          id: 'merge',
+          topic: 'parallel',
+          label: 'Merge the findings',
+          x: 180,
+          y: 228,
+          w: 180,
+          actor: 'code',
+        },
       ],
       edges: [
-        { id: '1', from: 'split', to: 'a', via: [[180, 78], [62, 78]] },
+        {
+          id: '1',
+          from: 'split',
+          to: 'a',
+          via: [
+            [180, 78],
+            [62, 78],
+          ],
+        },
         { id: '2', from: 'split', to: 'b' },
-        { id: '3', from: 'split', to: 'c', via: [[180, 78], [298, 78]] },
-        { id: '4', from: 'a', to: 'merge', via: [[62, 180], [180, 180]] },
+        {
+          id: '3',
+          from: 'split',
+          to: 'c',
+          via: [
+            [180, 78],
+            [298, 78],
+          ],
+        },
+        {
+          id: '4',
+          from: 'a',
+          to: 'merge',
+          via: [
+            [62, 180],
+            [180, 180],
+          ],
+        },
         { id: '5', from: 'b', to: 'merge' },
-        { id: '6', from: 'c', to: 'merge', via: [[298, 180], [180, 180]] },
+        {
+          id: '6',
+          from: 'c',
+          to: 'merge',
+          via: [
+            [298, 180],
+            [180, 180],
+          ],
+        },
       ],
     },
     steps: [
@@ -281,19 +437,75 @@ export const PATTERNS: readonly Variant[] = [
     spec: {
       height: 266,
       nodes: [
-        { id: 'lead', label: 'Lead decides what\nneeds doing', x: 180, y: 36, w: 180, actor: 'model' },
-        { id: 'w1', label: 'Worker', x: 62, y: 144, w: 100, actor: 'model' },
-        { id: 'w2', label: 'Worker', x: 180, y: 144, w: 100, actor: 'model' },
-        { id: 'w3', label: 'As many as\nneeded', x: 298, y: 144, w: 112, actor: 'model' },
-        { id: 'merge', label: 'Lead combines', x: 180, y: 240, w: 150, actor: 'model' },
+        {
+          id: 'lead',
+          topic: 'orchestrator',
+          label: 'Lead decides what\nneeds doing',
+          x: 180,
+          y: 36,
+          w: 180,
+          actor: 'model',
+        },
+        { id: 'w1', topic: 'subagent', label: 'Worker', x: 62, y: 144, w: 100, actor: 'model' },
+        { id: 'w2', topic: 'subagent', label: 'Worker', x: 180, y: 144, w: 100, actor: 'model' },
+        {
+          id: 'w3',
+          topic: 'subagent',
+          label: 'As many as\nneeded',
+          x: 298,
+          y: 144,
+          w: 112,
+          actor: 'model',
+        },
+        {
+          id: 'merge',
+          topic: 'orchestrator',
+          label: 'Lead combines',
+          x: 180,
+          y: 240,
+          w: 150,
+          actor: 'model',
+        },
       ],
       edges: [
-        { id: '1', from: 'lead', to: 'w1', via: [[180, 94], [62, 94]] },
+        {
+          id: '1',
+          from: 'lead',
+          to: 'w1',
+          via: [
+            [180, 94],
+            [62, 94],
+          ],
+        },
         { id: '2', from: 'lead', to: 'w2' },
-        { id: '3', from: 'lead', to: 'w3', via: [[180, 94], [298, 94]] },
-        { id: '4', from: 'w1', to: 'merge', via: [[62, 194], [180, 194]] },
+        {
+          id: '3',
+          from: 'lead',
+          to: 'w3',
+          via: [
+            [180, 94],
+            [298, 94],
+          ],
+        },
+        {
+          id: '4',
+          from: 'w1',
+          to: 'merge',
+          via: [
+            [62, 194],
+            [180, 194],
+          ],
+        },
         { id: '5', from: 'w2', to: 'merge' },
-        { id: '6', from: 'w3', to: 'merge', via: [[298, 194], [180, 194]] },
+        {
+          id: '6',
+          from: 'w3',
+          to: 'merge',
+          via: [
+            [298, 194],
+            [180, 194],
+          ],
+        },
       ],
     },
     steps: [
@@ -315,9 +527,25 @@ export const PATTERNS: readonly Variant[] = [
     spec: {
       height: 282,
       nodes: [
-        { id: 'writer', label: 'Write a draft', x: 180, y: 30, w: 160, actor: 'model' },
-        { id: 'judge', label: 'Judge it against\nclear criteria', x: 180, y: 150, w: 160, actor: 'model' },
-        { id: 'done', label: 'Accept', x: 180, y: 256, w: 110, actor: 'code' },
+        {
+          id: 'writer',
+          topic: 'evaluator',
+          label: 'Write a draft',
+          x: 180,
+          y: 30,
+          w: 160,
+          actor: 'model',
+        },
+        {
+          id: 'judge',
+          topic: 'evaluator',
+          label: 'Judge it against\nclear criteria',
+          x: 180,
+          y: 150,
+          w: 160,
+          actor: 'model',
+        },
+        { id: 'done', topic: 'evaluator', label: 'Accept', x: 180, y: 256, w: 110, actor: 'code' },
       ],
       edges: [
         { id: 'a', from: 'writer', to: 'judge', label: 'draft', shift: 30 },

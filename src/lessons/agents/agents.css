@@ -103,8 +103,14 @@
 
 .transcript code,
 .verdict code,
+.sort code,
 .prose code {
-  font: 0.875em ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font:
+    0.875em ui-monospace,
+    'SF Mono',
+    Menlo,
+    Consolas,
+    monospace;
   overflow-wrap: anywhere;
 }
 
@@ -254,4 +260,64 @@
   display: grid;
   gap: 0.3rem;
   padding-left: 1.2rem;
+}
+
+/* What several graders say about one run */
+
+.grades {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.grades :is(th, td) {
+  padding: 0.55rem 0.5rem 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-weight: 400;
+}
+
+.grades td {
+  font-weight: 650;
+}
+
+.grades .good td:last-child {
+  color: var(--right);
+}
+
+.grades .bad td:last-child {
+  color: var(--wrong);
+}
+
+/* Defences that can be switched on */
+
+.layers {
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.layers li {
+  display: grid;
+  justify-items: start;
+  gap: 0.4rem;
+  padding: 0.4rem 0.8rem;
+  border-left: 5px solid var(--line);
+  border-radius: 6px;
+  background: var(--sunken);
+}
+
+.layers li:has(p) {
+  padding-bottom: 0.8rem;
+}
+
+.layers .stops {
+  border-color: var(--right);
+}
+
+.layers .sometimes {
+  border-color: var(--value);
+}
+
+.layers .no {
+  border-color: var(--wrong);
 }

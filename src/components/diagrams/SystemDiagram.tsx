@@ -145,7 +145,13 @@ export function SysCanvas({ spec, on, label, topicFor }: CanvasProps) {
           ? { x: edge.at[0], y: edge.at[1], anchor: 'middle' as const }
           : labelSpot(route(from, to, edge), edge.shift)
         return (
-          <text key={edge.id} className={`sys-label${state(edge.id)}`} x={spot.x} y={spot.y} textAnchor={spot.anchor}>
+          <text
+            key={edge.id}
+            className={`sys-label${state(edge.id)}`}
+            x={spot.x}
+            y={spot.y}
+            textAnchor={spot.anchor}
+          >
             {edge.label}
           </text>
         )
@@ -167,7 +173,9 @@ export function ActorKey({ actors }: { actors: readonly Actor[] }) {
 }
 
 const actorsIn = (spec: SysSpec): Actor[] =>
-  (Object.keys(ACTOR_NAMES) as Actor[]).filter((actor) => spec.nodes.some((node) => node.actor === actor))
+  (Object.keys(ACTOR_NAMES) as Actor[]).filter((actor) =>
+    spec.nodes.some((node) => node.actor === actor),
+  )
 
 interface Props {
   title: string
@@ -230,7 +238,14 @@ export function DiagramVariants({
   const variant = variants.find((v) => v.id === id)
   if (!variant) return null
   return (
-    <SystemDiagram key={id} title={title} spec={variant.spec} steps={variant.steps} caption={caption} {...(topicFor && { topicFor })}>
+    <SystemDiagram
+      key={id}
+      title={title}
+      spec={variant.spec}
+      steps={variant.steps}
+      caption={caption}
+      {...(topicFor && { topicFor })}
+    >
       <div className="choice" role="group" aria-label={title}>
         {variants.map((v) => (
           <button key={v.id} type="button" aria-pressed={v.id === id} onClick={() => setId(v.id)}>

@@ -115,10 +115,30 @@ export default function AgentTeams() {
         </p>
         <Sources
           sources={[
-            { title: 'How we built our multi-agent research system', publisher: 'Anthropic', date: 'Jun 2025', href: 'https://www.anthropic.com/engineering/multi-agent-research-system' },
-            { title: 'Don’t build multi-agents', publisher: 'Cognition', date: 'Jun 2025', href: 'https://cognition.com/blog/dont-build-multi-agents' },
-            { title: 'Multi-agents: what’s actually working', publisher: 'Cognition', date: '2026', href: 'https://cognition.com/blog/multi-agents-working' },
-            { title: 'A2A v1.0: a builder’s guide', publisher: 'Agentic AI Foundation', date: '2026', href: 'https://aaif.io/blog/a2a-v1-0-a-builder-s-guide-part-1-discovery-tasks-and-clients' },
+            {
+              title: 'How we built our multi-agent research system',
+              publisher: 'Anthropic',
+              date: 'Jun 2025',
+              href: 'https://www.anthropic.com/engineering/multi-agent-research-system',
+            },
+            {
+              title: 'Don’t build multi-agents',
+              publisher: 'Cognition',
+              date: 'Jun 2025',
+              href: 'https://cognition.com/blog/dont-build-multi-agents',
+            },
+            {
+              title: 'Multi-agents: what’s actually working',
+              publisher: 'Cognition',
+              date: '2026',
+              href: 'https://cognition.com/blog/multi-agents-working',
+            },
+            {
+              title: 'A2A v1.0: a builder’s guide',
+              publisher: 'Agentic AI Foundation',
+              date: '2026',
+              href: 'https://aaif.io/blog/a2a-v1-0-a-builder-s-guide-part-1-discovery-tasks-and-clients',
+            },
           ]}
         />
       </Section>

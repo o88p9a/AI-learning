@@ -16,7 +16,13 @@ export function StepsFigure() {
   return (
     <div className="figure">
       <h3>Will the whole run be right?</h3>
-      <Slider label={`Each step is right ${rate}% of the time`} min={80} max={99} value={rate} onChange={setRate} />
+      <Slider
+        label={`Each step is right ${rate}% of the time`}
+        min={80}
+        max={99}
+        value={rate}
+        onChange={setRate}
+      />
       <Slider label={`${steps} steps`} min={1} max={100} value={steps} onChange={setSteps} />
       <Check label="Check after every step and retry once" checked={check} onChange={setCheck} />
       <Bars
@@ -27,8 +33,8 @@ export function StepsFigure() {
         ]}
       />
       <p className="note">
-        Assumes that every step must be right, that steps are independent, and that the check catches
-        9 of 10 mistakes. Real agents also notice some errors on their own.
+        Assumes that every step must be right, that steps are independent, and that the check
+        catches 9 of 10 mistakes. Real agents also notice some errors on their own.
       </p>
     </div>
   )
@@ -50,9 +56,7 @@ export function PriceFigure() {
           The game could be played.
         </div>
       </div>
-      <p className="note">
-        One experiment by Anthropic with Opus 4.5: “build a retro game maker”.
-      </p>
+      <p className="note">One experiment by Anthropic with Opus 4.5: “build a retro game maker”.</p>
     </div>
   )
 }

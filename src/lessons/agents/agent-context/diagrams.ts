@@ -3,11 +3,43 @@ import type { SysSpec, SysStep, Variant } from '../../../components/diagrams/Sys
 export const FIT: SysSpec = {
   height: 414,
   nodes: [
-    { id: 'turn', topic: 'agent-loop', label: 'Before each model call', x: 180, y: 28, w: 210, actor: 'code' },
+    {
+      id: 'turn',
+      topic: 'agent-loop',
+      label: 'Before each model call',
+      x: 180,
+      y: 28,
+      w: 210,
+      actor: 'code',
+    },
     { id: 'full', topic: 'window', label: 'Over 80% full?', x: 180, y: 114, w: 160, actor: 'code' },
-    { id: 'clear', topic: 'clearing', label: 'Clear old\ntool results', x: 180, y: 206, w: 160, actor: 'code' },
-    { id: 'enough', topic: 'window', label: 'Enough space now?', x: 180, y: 298, w: 180, actor: 'code' },
-    { id: 'compact', topic: 'compaction', label: 'Summarise and\nstart fresh', x: 180, y: 384, w: 160, actor: 'model' },
+    {
+      id: 'clear',
+      topic: 'clearing',
+      label: 'Clear old\ntool results',
+      x: 180,
+      y: 206,
+      w: 160,
+      actor: 'code',
+    },
+    {
+      id: 'enough',
+      topic: 'window',
+      label: 'Enough space now?',
+      x: 180,
+      y: 298,
+      w: 180,
+      actor: 'code',
+    },
+    {
+      id: 'compact',
+      topic: 'compaction',
+      label: 'Summarise and\nstart fresh',
+      x: 180,
+      y: 384,
+      w: 160,
+      actor: 'model',
+    },
     { id: 'model', label: 'Call the\nmodel', x: 48, y: 206, w: 88, h: 70, actor: 'model' },
   ],
   edges: [
@@ -46,7 +78,15 @@ export const LOOKUP: readonly Variant[] = [
     spec: {
       height: 250,
       nodes: [
-        { id: 'docs', topic: 'documents', label: '400 pages of docs', x: 180, y: 28, w: 180, actor: 'data' },
+        {
+          id: 'docs',
+          topic: 'documents',
+          label: '400 pages of docs',
+          x: 180,
+          y: 28,
+          w: 180,
+          actor: 'data',
+        },
         { id: 'window', label: 'Window\n90% docs', x: 180, y: 128, w: 160, actor: 'code' },
         { id: 'model', label: 'Model', x: 180, y: 222, w: 110, actor: 'model' },
       ],
@@ -69,9 +109,25 @@ export const LOOKUP: readonly Variant[] = [
     spec: {
       height: 290,
       nodes: [
-        { id: 'index', topic: 'documents', label: 'List of files\nin the prompt', x: 180, y: 36, w: 160, actor: 'code' },
+        {
+          id: 'index',
+          topic: 'documents',
+          label: 'List of files\nin the prompt',
+          x: 180,
+          y: 36,
+          w: 160,
+          actor: 'code',
+        },
         { id: 'model', label: 'Model', x: 180, y: 148, w: 110, actor: 'model' },
-        { id: 'search', topic: 'tool', label: 'search and read', x: 180, y: 256, w: 160, actor: 'world' },
+        {
+          id: 'search',
+          topic: 'tool',
+          label: 'search and read',
+          x: 180,
+          y: 256,
+          w: 160,
+          actor: 'world',
+        },
       ],
       edges: [
         { id: 'a', from: 'index', to: 'model', label: 'names only' },
@@ -98,9 +154,33 @@ export const LOOKUP: readonly Variant[] = [
     spec: {
       height: 310,
       nodes: [
-        { id: 'meta', topic: 'skill', label: 'Name and description\nabout 100 tokens', x: 180, y: 38, w: 200, actor: 'data' },
-        { id: 'body', topic: 'skill', label: 'SKILL.md\nunder 5,000 tokens', x: 180, y: 156, w: 200, actor: 'data' },
-        { id: 'files', topic: 'skill', label: 'Scripts and references\nany size', x: 180, y: 272, w: 200, actor: 'data' },
+        {
+          id: 'meta',
+          topic: 'skill',
+          label: 'Name and description\nabout 100 tokens',
+          x: 180,
+          y: 38,
+          w: 200,
+          actor: 'data',
+        },
+        {
+          id: 'body',
+          topic: 'skill',
+          label: 'SKILL.md\nunder 5,000 tokens',
+          x: 180,
+          y: 156,
+          w: 200,
+          actor: 'data',
+        },
+        {
+          id: 'files',
+          topic: 'skill',
+          label: 'Scripts and references\nany size',
+          x: 180,
+          y: 272,
+          w: 200,
+          actor: 'data',
+        },
       ],
       edges: [
         { id: 'a', from: 'meta', to: 'body', label: 'when the task matches' },
@@ -135,10 +215,42 @@ export const MEMORY: SysSpec = {
   ],
   nodes: [
     { id: 'm1', topic: 'model', label: 'Agent works', x: 94, y: 76, w: 140, actor: 'model' },
-    { id: 'learn', topic: 'memory-write', label: 'Learns: tests need\nport 5433', x: 260, y: 76, w: 164, actor: 'model' },
-    { id: 'store', topic: 'memory', label: 'Memory file\noutside the window', x: 180, y: 190, w: 180, actor: 'data' },
-    { id: 'load', topic: 'memory-read', label: 'Code puts it\nin the prompt', x: 94, y: 330, w: 140, actor: 'code' },
-    { id: 'm2', topic: 'model', label: 'Agent uses\nport 5433', x: 268, y: 330, w: 130, actor: 'model' },
+    {
+      id: 'learn',
+      topic: 'memory-write',
+      label: 'Learns: tests need\nport 5433',
+      x: 260,
+      y: 76,
+      w: 164,
+      actor: 'model',
+    },
+    {
+      id: 'store',
+      topic: 'memory',
+      label: 'Memory file\noutside the window',
+      x: 180,
+      y: 190,
+      w: 180,
+      actor: 'data',
+    },
+    {
+      id: 'load',
+      topic: 'memory-read',
+      label: 'Code puts it\nin the prompt',
+      x: 94,
+      y: 330,
+      w: 140,
+      actor: 'code',
+    },
+    {
+      id: 'm2',
+      topic: 'model',
+      label: 'Agent uses\nport 5433',
+      x: 268,
+      y: 330,
+      w: 130,
+      actor: 'model',
+    },
   ],
   edges: [
     { id: 'a', from: 'm1', to: 'learn' },
@@ -149,8 +261,24 @@ export const MEMORY: SysSpec = {
 }
 
 export const MEMORY_STEPS: readonly SysStep[] = [
-  { title: 'The agent learns something', text: 'It lost ten minutes on a wrong port. That fact is in the conversation, which will be gone tomorrow.', on: ['m1', 'a', 'learn'] },
-  { title: 'It writes a note', text: 'With an ordinary tool, into an ordinary file or database row. The model itself has not changed.', on: ['learn', 'b', 'store'] },
-  { title: 'A new session reads it', text: 'Your code adds the note to the prompt, or offers a tool to search the notes when there are many.', on: ['store', 'c', 'load'] },
-  { title: 'It looks like remembering', text: 'The agent gets the port right the first time. If the port changes, the note is wrong, so notes need dates and cleaning up.', on: ['load', 'd', 'm2'] },
+  {
+    title: 'The agent learns something',
+    text: 'It lost ten minutes on a wrong port. That fact is in the conversation, which will be gone tomorrow.',
+    on: ['m1', 'a', 'learn'],
+  },
+  {
+    title: 'It writes a note',
+    text: 'With an ordinary tool, into an ordinary file or database row. The model itself has not changed.',
+    on: ['learn', 'b', 'store'],
+  },
+  {
+    title: 'A new session reads it',
+    text: 'Your code adds the note to the prompt, or offers a tool to search the notes when there are many.',
+    on: ['store', 'c', 'load'],
+  },
+  {
+    title: 'It looks like remembering',
+    text: 'The agent gets the port right the first time. If the port changes, the note is wrong, so notes need dates and cleaning up.',
+    on: ['load', 'd', 'm2'],
+  },
 ]

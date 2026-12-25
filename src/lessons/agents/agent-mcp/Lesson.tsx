@@ -104,7 +104,11 @@ export default function AgentMcp() {
         tldr="A server cannot call your app. If it needs more information, it returns a question, and the client sends the whole call again with the answer."
         example="“Delete 12 open issues too?” The app shows the question, and the second attempt carries the yes."
         figures={
-          <Sequence title="A question in the middle of a call" lanes={INPUT_LANES} messages={INPUT} />
+          <Sequence
+            title="A question in the middle of a call"
+            lanes={INPUT_LANES}
+            messages={INPUT}
+          />
         }
       >
         <p>
@@ -132,9 +136,21 @@ export default function AgentMcp() {
                 { id: 'skill', name: 'Skill' },
               ]}
               items={[
-                { text: 'Your agent has to calculate shipping costs with code you already have.', answer: 'function', why: 'One app, your own code. A plain tool is enough.' },
-                { text: 'Three teams with different AI apps need the same customer database.', answer: 'mcp', why: 'Several apps, one service, and one place to control access.' },
-                { text: 'The agent should follow your company’s steps for writing release notes.', answer: 'skill', why: 'That is knowledge, not access. A skill is a folder with instructions that the agent loads when it needs them.' },
+                {
+                  text: 'Your agent has to calculate shipping costs with code you already have.',
+                  answer: 'function',
+                  why: 'One app, your own code. A plain tool is enough.',
+                },
+                {
+                  text: 'Three teams with different AI apps need the same customer database.',
+                  answer: 'mcp',
+                  why: 'Several apps, one service, and one place to control access.',
+                },
+                {
+                  text: 'The agent should follow your company’s steps for writing release notes.',
+                  answer: 'skill',
+                  why: 'That is knowledge, not access. A skill is a folder with instructions that the agent loads when it needs them.',
+                },
               ]}
             />
             <Video
@@ -152,10 +168,30 @@ export default function AgentMcp() {
         </p>
         <Sources
           sources={[
-            { title: 'Architecture overview', publisher: 'Model Context Protocol', date: '2026-07-28', href: 'https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture' },
-            { title: 'Key changes in 2026-07-28', publisher: 'Model Context Protocol', date: 'Jul 2026', href: 'https://modelcontextprotocol.io/specification/2026-07-28/changelog' },
-            { title: 'Tools', publisher: 'Model Context Protocol', date: '2026-07-28', href: 'https://modelcontextprotocol.io/specification/2026-07-28/server/tools' },
-            { title: 'Agent Skills specification', publisher: 'agentskills.io', date: 'read Dec 2026', href: 'https://agentskills.io/specification' },
+            {
+              title: 'Architecture overview',
+              publisher: 'Model Context Protocol',
+              date: '2026-07-28',
+              href: 'https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture',
+            },
+            {
+              title: 'Key changes in 2026-07-28',
+              publisher: 'Model Context Protocol',
+              date: 'Jul 2026',
+              href: 'https://modelcontextprotocol.io/specification/2026-07-28/changelog',
+            },
+            {
+              title: 'Tools',
+              publisher: 'Model Context Protocol',
+              date: '2026-07-28',
+              href: 'https://modelcontextprotocol.io/specification/2026-07-28/server/tools',
+            },
+            {
+              title: 'Agent Skills specification',
+              publisher: 'agentskills.io',
+              date: 'read Dec 2026',
+              href: 'https://agentskills.io/specification',
+            },
           ]}
         />
       </Section>

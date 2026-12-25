@@ -135,10 +135,30 @@ export default function AgentContext() {
         </p>
         <Sources
           sources={[
-            { title: 'Effective context engineering for AI agents', publisher: 'Anthropic', date: 'Sep 2025', href: 'https://anthropic.com/engineering/effective-context-engineering-for-ai-agents' },
-            { title: 'Context engineering for AI agents: lessons from building Manus', publisher: 'Manus', date: 'Jul 2025', href: 'https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus' },
-            { title: 'Unrolling the Codex agent loop', publisher: 'OpenAI', date: 'Jan 2026', href: 'https://openai.com/index/unrolling-the-codex-agent-loop' },
-            { title: 'Prompt caching', publisher: 'Claude docs', date: 'read Dec 2026', href: 'https://platform.claude.com/docs/en/build-with-claude/prompt-caching' },
+            {
+              title: 'Effective context engineering for AI agents',
+              publisher: 'Anthropic',
+              date: 'Sep 2025',
+              href: 'https://anthropic.com/engineering/effective-context-engineering-for-ai-agents',
+            },
+            {
+              title: 'Context engineering for AI agents: lessons from building Manus',
+              publisher: 'Manus',
+              date: 'Jul 2025',
+              href: 'https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus',
+            },
+            {
+              title: 'Unrolling the Codex agent loop',
+              publisher: 'OpenAI',
+              date: 'Jan 2026',
+              href: 'https://openai.com/index/unrolling-the-codex-agent-loop',
+            },
+            {
+              title: 'Prompt caching',
+              publisher: 'Claude docs',
+              date: 'read Dec 2026',
+              href: 'https://platform.claude.com/docs/en/build-with-claude/prompt-caching',
+            },
           ]}
         />
       </Section>

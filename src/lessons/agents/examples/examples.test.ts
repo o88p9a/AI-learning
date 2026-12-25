@@ -20,7 +20,11 @@ const scripted = (...turns: ToolCall[][]): Model => {
 
 describe('loop', () => {
   it('feeds results back and ends when no tool is requested', async () => {
-    const { status, messages } = await runAgent('task', scripted([call('a'), call('b', {}, '2')]), ok)
+    const { status, messages } = await runAgent(
+      'task',
+      scripted([call('a'), call('b', {}, '2')]),
+      ok,
+    )
     expect(status).toBe('done')
     expect(messages.map((m) => m.role)).toEqual(['user', 'assistant', 'tool', 'tool', 'assistant'])
   })
@@ -63,7 +67,9 @@ describe('mcp', () => {
     const { headers, body } = mcpRequest(2, 'tools/call', { name: 'get_order', arguments: {} })
     const { method, params } = JSON.parse(body)
     expect(headers).toMatchObject({ 'Mcp-Method': method, 'Mcp-Name': params.name })
-    expect(params._meta['io.modelcontextprotocol/protocolVersion']).toBe(headers['MCP-Protocol-Version'])
+    expect(params._meta['io.modelcontextprotocol/protocolVersion']).toBe(
+      headers['MCP-Protocol-Version'],
+    )
     expect(mcpRequest(1, 'tools/list').headers).not.toHaveProperty('Mcp-Name')
   })
 })
@@ -71,9 +77,12 @@ describe('mcp', () => {
 describe('context', () => {
   const history: Message[] = [
     { role: 'user', text: 'task' },
-    ...['a', 'b', 'c', 'd', 'e'].map(
-      (id): Message => ({ role: 'tool', callId: id, text: 'x'.repeat(400), isError: false }),
-    ),
+    ...['a', 'b', 'c', 'd', 'e'].map((id): Message => ({
+      role: 'tool',
+      callId: id,
+      text: 'x'.repeat(400),
+      isError: false,
+    })),
   ]
   const summarize = async () => 'summary'
 
@@ -132,7 +141,9 @@ describe('harness', () => {
 
   it('goes back to work when the check fails', async () => {
     const reports = [false, true]
-    const h = harness({ check: async () => ({ ok: reports.shift() ?? true, report: 'test failed' }) })
+    const h = harness({
+      check: async () => ({ ok: reports.shift() ?? true, report: 'test failed' }),
+    })
     const { messages } = await run(h, [{ role: 'user', text: 'task' }])
     expect(messages.filter((m) => m.role === 'assistant')).toHaveLength(2)
     expect(messages.some((m) => m.text.includes('test failed'))).toBe(true)
@@ -141,7 +152,12 @@ describe('harness', () => {
 
 describe('team', () => {
   it('keeps the other findings when one worker fails', async () => {
-    const brief = (objective: string): Brief => ({ objective, outOfScope: '', sources: '', outputFormat: '' })
+    const brief = (objective: string): Brief => ({
+      objective,
+      outOfScope: '',
+      sources: '',
+      outputFormat: '',
+    })
     const answer = await research(
       'q',
       async () => ['a', 'b', 'c'].map(brief),

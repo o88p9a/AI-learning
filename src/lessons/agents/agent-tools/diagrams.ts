@@ -93,13 +93,38 @@ export const CALL: readonly Message[] = [
 export const PIPELINE: SysSpec = {
   height: 458,
   nodes: [
-    { id: 'request', topic: 'tool-request', label: 'Tool request', x: 112, y: 28, w: 150, actor: 'model' },
+    {
+      id: 'request',
+      topic: 'tool-request',
+      label: 'Tool request',
+      x: 112,
+      y: 28,
+      w: 150,
+      actor: 'model',
+    },
     { id: 'exists', label: 'Tool exists?', x: 112, y: 114, w: 150, actor: 'code' },
     { id: 'schema', label: 'Input valid?', x: 112, y: 200, w: 150, actor: 'code' },
     { id: 'policy', topic: 'permission', label: 'Allowed?', x: 112, y: 286, w: 150, actor: 'code' },
     { id: 'run', topic: 'tool', label: 'Run it', x: 112, y: 372, w: 150, actor: 'world' },
-    { id: 'result', topic: 'tool-result', label: 'Text for the model', x: 180, y: 436, w: 320, actor: 'data' },
-    { id: 'error', topic: 'tool-error', label: 'Say what\nis wrong\nand how\nto fix it', x: 296, y: 243, w: 104, h: 190, actor: 'code' },
+    {
+      id: 'result',
+      topic: 'tool-result',
+      label: 'Text for the model',
+      x: 180,
+      y: 436,
+      w: 320,
+      actor: 'data',
+    },
+    {
+      id: 'error',
+      topic: 'tool-error',
+      label: 'Say what\nis wrong\nand how\nto fix it',
+      x: 296,
+      y: 243,
+      w: 104,
+      h: 190,
+      actor: 'code',
+    },
   ],
   edges: [
     { id: 'a', from: 'request', to: 'exists' },
@@ -170,7 +195,14 @@ export const CODE_MODE: readonly Variant[] = [
       height: 290,
       nodes: [
         { id: 'model', label: 'Model\nwrites a script', x: 180, y: 36, w: 170, actor: 'model' },
-        { id: 'sandbox', label: 'Sandbox\nloops, filters, adds up', x: 180, y: 150, w: 200, actor: 'code' },
+        {
+          id: 'sandbox',
+          label: 'Sandbox\nloops, filters, adds up',
+          x: 180,
+          y: 150,
+          w: 200,
+          actor: 'code',
+        },
         { id: 'tool', label: 'get_expenses\n20 people', x: 180, y: 260, w: 150, actor: 'world' },
       ],
       edges: [

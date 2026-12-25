@@ -95,7 +95,9 @@ export function arrow(points: readonly Point[]): { path: string; head: string } 
   const dx = (x - px) / length
   const dy = (y - py) / length
   const base: Point = [x - dx * 9, y - dy * 9]
-  const path = [...points.slice(0, -1), base].map(([a, b], i) => `${i ? 'L' : 'M'}${a} ${b}`).join('')
+  const path = [...points.slice(0, -1), base]
+    .map(([a, b], i) => `${i ? 'L' : 'M'}${a} ${b}`)
+    .join('')
   const head = `M${x} ${y}L${base[0] - dy * 5} ${base[1] + dx * 5}L${base[0] + dy * 5} ${base[1] - dx * 5}Z`
   return { path, head }
 }
@@ -120,7 +122,12 @@ export function labelSpot(points: readonly Point[], shift = 0): Spot {
     if (length <= best.length) continue
     const vertical = Math.abs(x2 - x1) < Math.abs(y2 - y1)
     best = vertical
-      ? { x: shift < 0 ? x1 - 8 : x1 + 8, y: (y1 + y2) / 2 + 5, anchor: shift < 0 ? 'end' : 'start', length }
+      ? {
+          x: shift < 0 ? x1 - 8 : x1 + 8,
+          y: (y1 + y2) / 2 + 5,
+          anchor: shift < 0 ? 'end' : 'start',
+          length,
+        }
       : { x: (x1 + x2) / 2, y: shift > 0 ? y1 + 18 : y1 - 7, anchor: 'middle', length }
   }
   return best

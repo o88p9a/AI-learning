@@ -79,12 +79,40 @@ export function CostFigure() {
   )
 }
 
-const BLOCKS = ['Tool definitions', 'System prompt', 'Project notes', 'Turn 1', 'Turn 2', 'Turn 3', 'New message']
+const BLOCKS = [
+  'Tool definitions',
+  'System prompt',
+  'Project notes',
+  'Turn 1',
+  'Turn 2',
+  'Turn 3',
+  'New message',
+]
 const CHANGES = [
-  { id: 'append', name: 'Add a message at the end', from: 6, text: 'The best case. Everything before the new message is reused.' },
-  { id: 'time', name: 'Put the current time in the system prompt', from: 1, text: 'It changes every second, so the cache never helps. Put the time in the newest message instead.' },
-  { id: 'tool', name: 'Add a tool halfway', from: 0, text: 'Definitions come first, so the whole conversation is processed again. Decide on the tools before you start.' },
-  { id: 'edit', name: 'Shorten turn 2', from: 4, text: 'You save space but pay to process everything after it again. Do it rarely, and clear a lot at once.' },
+  {
+    id: 'append',
+    name: 'Add a message at the end',
+    from: 6,
+    text: 'The best case. Everything before the new message is reused.',
+  },
+  {
+    id: 'time',
+    name: 'Put the current time in the system prompt',
+    from: 1,
+    text: 'It changes every second, so the cache never helps. Put the time in the newest message instead.',
+  },
+  {
+    id: 'tool',
+    name: 'Add a tool halfway',
+    from: 0,
+    text: 'Definitions come first, so the whole conversation is processed again. Decide on the tools before you start.',
+  },
+  {
+    id: 'edit',
+    name: 'Shorten turn 2',
+    from: 4,
+    text: 'You save space but pay to process everything after it again. Do it rarely, and clear a lot at once.',
+  },
 ] as const
 
 export function CacheFigure() {
@@ -144,10 +172,26 @@ function simulate(strategy: Strategy) {
 }
 
 const STRATEGIES: readonly { id: Strategy; name: string; text: string }[] = [
-  { id: 'none', name: 'Do nothing', text: 'The run dies when the window is full, long before the task is done.' },
-  { id: 'clear', name: 'Clear old results', text: 'Cheap, and it loses little, because a file can be read again. The agent’s own reasoning stays, so the window still grows slowly.' },
-  { id: 'compact', name: 'Summarise', text: 'It can go on for a very long time. The price is detail: anything the summary leaves out is gone, so have important facts written to a file first.' },
-  { id: 'subagent', name: 'Use subagents', text: 'Each search runs in a separate window and returns only a short summary. The main window stays small, but the total number of tokens goes up.' },
+  {
+    id: 'none',
+    name: 'Do nothing',
+    text: 'The run dies when the window is full, long before the task is done.',
+  },
+  {
+    id: 'clear',
+    name: 'Clear old results',
+    text: 'Cheap, and it loses little, because a file can be read again. The agent’s own reasoning stays, so the window still grows slowly.',
+  },
+  {
+    id: 'compact',
+    name: 'Summarise',
+    text: 'It can go on for a very long time. The price is detail: anything the summary leaves out is gone, so have important facts written to a file first.',
+  },
+  {
+    id: 'subagent',
+    name: 'Use subagents',
+    text: 'Each search runs in a separate window and returns only a short summary. The main window stays small, but the total number of tokens goes up.',
+  },
 ]
 
 export function WindowSimulator() {

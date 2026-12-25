@@ -143,9 +143,24 @@ export default function AgentHarness() {
         </p>
         <Sources
           sources={[
-            { title: 'The anatomy of an agent harness', publisher: 'LangChain', date: '2026', href: 'https://www.langchain.com/blog/the-anatomy-of-an-agent-harness' },
-            { title: 'Effective harnesses for long-running agents', publisher: 'Anthropic', date: 'Nov 2025', href: 'https://anthropic.com/engineering/effective-harnesses-for-long-running-agents' },
-            { title: 'Harness design for long-running apps', publisher: 'Anthropic', date: 'Mar 2026', href: 'https://anthropic.com/engineering/harness-design-long-running-apps' },
+            {
+              title: 'The anatomy of an agent harness',
+              publisher: 'LangChain',
+              date: '2026',
+              href: 'https://www.langchain.com/blog/the-anatomy-of-an-agent-harness',
+            },
+            {
+              title: 'Effective harnesses for long-running agents',
+              publisher: 'Anthropic',
+              date: 'Nov 2025',
+              href: 'https://anthropic.com/engineering/effective-harnesses-for-long-running-agents',
+            },
+            {
+              title: 'Harness design for long-running apps',
+              publisher: 'Anthropic',
+              date: 'Mar 2026',
+              href: 'https://anthropic.com/engineering/harness-design-long-running-apps',
+            },
           ]}
         />
       </Section>
