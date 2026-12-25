@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { DrillButton } from '../../components/drill/DrillDown'
+import { SpeedsFigure } from './calculations'
 import { number } from './format'
 
 const SLOTS = 8
@@ -28,7 +30,12 @@ export function PositionFigure() {
   return (
     <figure className="figure">
       <div className="dial-layout">
-        <svg className="dial" viewBox="-105 -105 210 210" role="img" aria-label={`Query arrow and key arrow, ${Math.abs(distance * TURN)} degrees apart`}>
+        <svg
+          className="dial"
+          viewBox="-105 -105 210 210"
+          role="img"
+          aria-label={`Query arrow and key arrow, ${Math.abs(distance * TURN)} degrees apart`}
+        >
           <circle r={RADIUS} />
           <Arrow degrees={key * TURN} kind="key" />
           <Arrow degrees={query * TURN} kind="query" />
@@ -39,20 +46,42 @@ export function PositionFigure() {
               <span className="swatch query" />
               Query at position <strong>{query}</strong>
             </span>
-            <input type="range" min={0} max={SLOTS} value={query} onChange={(e) => setQuery(Number(e.currentTarget.value))} />
+            <input
+              type="range"
+              min={0}
+              max={SLOTS}
+              value={query}
+              onChange={(e) => setQuery(Number(e.currentTarget.value))}
+            />
           </label>
           <label className="slider">
             <span>
               <span className="swatch key" />
               Key at position <strong>{key}</strong>
             </span>
-            <input type="range" min={0} max={SLOTS} value={key} onChange={(e) => setKey(Number(e.currentTarget.value))} />
+            <input
+              type="range"
+              min={0}
+              max={SLOTS}
+              value={key}
+              onChange={(e) => setKey(Number(e.currentTarget.value))}
+            />
           </label>
           <div className="row">
-            <button type="button" className="chip" disabled={Math.min(query, key) === 0} onClick={() => move(-1)}>
+            <button
+              type="button"
+              className="chip"
+              disabled={Math.min(query, key) === 0}
+              onClick={() => move(-1)}
+            >
               Move both back
             </button>
-            <button type="button" className="chip" disabled={Math.max(query, key) === SLOTS} onClick={() => move(1)}>
+            <button
+              type="button"
+              className="chip"
+              disabled={Math.max(query, key) === SLOTS}
+              onClick={() => move(1)}
+            >
               Move both forward
             </button>
           </div>
@@ -66,6 +95,11 @@ export function PositionFigure() {
         turns an arrow by {TURN}°. A real head has many such pairs turning at different speeds, so
         that far-apart positions are not confused when one pair completes a circle.
       </figcaption>
+      <div className="row">
+        <DrillButton topic={{ title: 'Many pairs, many speeds', content: <SpeedsFigure /> }}>
+          See several pairs turn together
+        </DrillButton>
+      </div>
     </figure>
   )
 }
