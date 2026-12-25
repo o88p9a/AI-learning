@@ -3,7 +3,11 @@
 Interactive lessons on how LLMs, RAG and agent harnesses work internally, for software engineers.
 Built with TypeScript and React, and hosted on GitHub Pages.
 
-The first lesson, **How attention works**, covers queries, keys and values, scoring, word position,
+Ten lessons teach **LLM foundations** from zero: what an LLM is, tokens, embeddings, the transformer, training,
+sampling, the context window, prompting, limits and fine-tuning. Many of their figures show real GPT-2
+predictions, tokenizer output and word vectors.
+
+The lesson **How attention works**, covers queries, keys and values, scoring, word position,
 softmax, scaling, the causal mask, multiple heads, the transformer layer and the KV cache, and ends with a quiz. Its
 figures run real attention on a tiny hand-built model. Every concept opens with a TL;DR and a basic
 example. Along the way there are interactive diagrams, code in TypeScript and Python, and videos.
@@ -38,6 +42,7 @@ If Pages was off during a push, the deploy job fails. Turn it on and re-run that
 - `src/lib/progress.ts`: saved progress and its storage backend
 - `src/lessons/attention/`: the lesson, its toy model, figures and questions
 - `src/lessons/rag/`: the six RAG lessons. `examples/` holds the code they show, `engine/` the small search engine behind the figures
+- `src/lessons/llm/`: the foundations lessons, one folder each, with shared figure parts in `ui.tsx`. The `.json` files hold real model output
 - `src/pages/`: the home page, its system map, and `pages.ts`, the list of pages beside the lessons
 - `src/trends/`: the industry trends page. After rereading its sources, update `CHECKED` in `data.ts`
 - `src/lessons/attention/examples/`: the code shown in the lesson (TypeScript is tested in CI, Python is not)

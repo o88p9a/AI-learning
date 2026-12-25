@@ -27,8 +27,8 @@ export function PromptXray() {
             <p>Keep them few and concrete. “Be accurate” changes nothing. “If the sources do not contain the answer, say so” does.</p>
           </>
         ))}
-        {used.length === 0 && <p className="xray sources">No sources. Your code should answer this case itself, without calling the model.</p>}
-        {used.map((p, i) => part('sources', `Source ${i + 1}: ${p.title}`, p.text, (
+        {used.length === 0 && <p className="xray rag-sources">No sources. Your code should answer this case itself, without calling the model.</p>}
+        {used.map((p, i) => part('rag-sources', `Source ${i + 1}: ${p.title}`, p.text, (
           <>
             <p>
               Each source has an id, a title and clear borders. The id lets the model cite it, the title
@@ -65,7 +65,7 @@ export function RulesFigure() {
     <figure className="figure">
       <Choice legend="Rule" options={RULES.map((r) => ({ value: r.id, label: r.rule }))} value={id} onChange={setId} />
       <label className="check"><input type="checkbox" checked={on} onChange={() => setOn(!on)} />This rule is in the prompt</label>
-      <div className="stacked" role="status">
+      <div className="rag-stacked" role="status">
         <p className="note-inline">{rule.asked}</p>
         <p className="chunk-result">{on ? rule.with : rule.without}</p>
         <p>{on ? 'The answer now shows what it rests on.' : rule.why}</p>
@@ -203,7 +203,7 @@ export function OrderFigure() {
                   it came first or last, and dropped when it was in the middle.
                 </p>
                 <div className="figure">
-                  <svg className="curve" viewBox="0 0 100 60" preserveAspectRatio="none" role="img" aria-label="Accuracy is high at the start, falls in the middle and rises at the end.">
+                  <svg className="rag-curve" viewBox="0 0 100 60" preserveAspectRatio="none" role="img" aria-label="Accuracy is high at the start, falls in the middle and rises at the end.">
                     <path d="M2 10C20 44 40 50 55 48S85 34 98 20" style={{ stroke: 'var(--weight)' }} />
                   </svg>
                   <figcaption>The shape of the effect, not measured values. Left: useful document first. Right: last.</figcaption>
@@ -256,7 +256,7 @@ export function ClaimsFigure() {
               </div>
             ) : (
               <p role="status">
-                <strong className={judged[i] === claim.ok ? 'good' : 'bad'}>{judged[i] === claim.ok ? 'Right.' : 'Look again.'}</strong> {claim.why}
+                <strong className={judged[i] === claim.ok ? 'rag-good' : 'rag-bad'}>{judged[i] === claim.ok ? 'Right.' : 'Look again.'}</strong> {claim.why}
               </p>
             )}
           </li>
@@ -292,7 +292,7 @@ export function DeclineFigure() {
         ))}
         <i style={{ left: `${limit}%` }} />
       </div>
-      <p className="note-inline"><span className="dot right" /> The documents have the answer <span className="dot missed" /> They do not</p>
+      <p className="note-inline"><span className="rag-dot right" /> The documents have the answer <span className="rag-dot missed" /> They do not</p>
       <Slider label="Answer only at or above" shown={(limit / 100).toFixed(2)} value={limit} min={0} max={100} onChange={setLimit} />
       <dl className="stats" role="status">
         <div><dt>At risk of an invented answer</dt><dd>{invented} of 7</dd></div>
@@ -346,7 +346,7 @@ export function InjectFigure() {
   return (
     <figure className="figure">
       <h3>An attack that needs no click</h3>
-      <ol className="attack">
+      <ol className="rag-attack">
         {ATTACK.map((step, i) => (
           <li key={step.id} className={i >= solid ? 'stopped' : ''}>
             <b>{step.name}</b>
@@ -355,7 +355,7 @@ export function InjectFigure() {
           </li>
         ))}
       </ol>
-      <div className="stacked" role="group" aria-label="Defences">
+      <div className="rag-stacked" role="group" aria-label="Defences">
         {DEFENCES.map((d) => (
           <label key={d.id} className="check">
             <input type="checkbox" checked={on.includes(d.id)} onChange={() => setOn(on.includes(d.id) ? on.filter((x) => x !== d.id) : [...on, d.id])} />

@@ -107,7 +107,7 @@ export default function RagChunking() {
           and your product names not at all.
         </p>
         <p>
-          <a href="#/tokens-and-embeddings">Tokens and embeddings</a> explains where these numbers come
+          <a href="#/embeddings">Tokens and embeddings</a> explains where these numbers come
           from.
         </p>
       </Section>

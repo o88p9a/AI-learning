@@ -22,11 +22,11 @@ export function SystemMap() {
           ))}
         </select>
       </label>
-      <div className="lanes">
+      <div className="rag-lanes">
         {LANES.map((lane) => (
           <section key={lane.name}>
             <h2>{lane.name}</h2>
-            <ol className={lane.flow ? 'lane flowing' : 'lane'}>
+            <ol className={lane.flow ? 'rag-lane flowing' : 'rag-lane'}>
               {lane.parts.map((part) => (
                 <li key={part.id}>
                   <DrillButton
@@ -170,8 +170,8 @@ export function JudgeFigure() {
         ))}
       </ul>
       {picked && (
-        <div className="stacked" role="status">
-          <p><strong className={picked === item.fails ? 'good' : 'bad'}>{picked === item.fails ? 'Right.' : 'Not quite.'}</strong> {item.why}</p>
+        <div className="rag-stacked" role="status">
+          <p><strong className={picked === item.fails ? 'rag-good' : 'rag-bad'}>{picked === item.fails ? 'Right.' : 'Not quite.'}</strong> {item.why}</p>
           <p>{MEASURES[item.fails].fix}</p>
         </div>
       )}
@@ -252,7 +252,7 @@ export function DiagnoseFigure() {
     <figure className="figure">
       <p className="quiz-count">Case {index + 1} of {CASES.length}</p>
       <h3>“{item.complaint}”</h3>
-      <dl className="trace">
+      <dl className="rag-trace">
         {item.trace.map(([name, value]) => (
           <div key={name}><dt>{name}</dt><dd>{value}</dd></div>
         ))}
@@ -267,7 +267,7 @@ export function DiagnoseFigure() {
       </div>
       {picked && (
         <p role="status">
-          <strong className={picked === item.stage ? 'good' : 'bad'}>{picked === item.stage ? 'Right.' : `Not quite, it is “${item.stage}”.`}</strong> {item.why}
+          <strong className={picked === item.stage ? 'rag-good' : 'rag-bad'}>{picked === item.stage ? 'Right.' : `Not quite, it is “${item.stage}”.`}</strong> {item.why}
         </p>
       )}
       <div className="row">
@@ -344,7 +344,7 @@ export function SpeedFigure() {
           )
         })}
       </ol>
-      <div className="stacked">
+      <div className="rag-stacked">
         <label className="check"><input type="checkbox" checked={rewrite} onChange={() => setRewrite(!rewrite)} />Rewrite the question first</label>
         <label className="check"><input type="checkbox" checked={rerank} onChange={() => setRerank(!rerank)} />Rerank 100 candidates</label>
         <label className="check"><input type="checkbox" checked={parallel} onChange={() => setParallel(!parallel)} />Run both searches at once</label>
@@ -452,7 +452,7 @@ function IndexSecurity() {
       />
       <div className="figure">
         <h3>What people overlook</h3>
-        <ul className="plain">
+        <ul className="rag-list">
           <li>Vectors are not anonymous. Much of the original text can be recovered from them, so protect backups like the documents themselves.</li>
           <li>Scores and result counts reveal whether a document exists, even if its text stays hidden. Do not return them to users.</li>
           <li>A deleted document lives on in chunks, caches and backups. Plan how to remove it from each.</li>
@@ -513,7 +513,7 @@ const PATTERNS = {
         node('extract', 'Extract people and things', 'A model lists the entities in every chunk and how they are connected.', (
           <>
             <p>From “Mara moved the billing team to the new office in Porto”, a model might write down:</p>
-            <ul className="figure plain">
+            <ul className="figure rag-list">
               <li>Mara <b>leads</b> billing team</li>
               <li>billing team <b>works in</b> Porto office</li>
             </ul>
@@ -545,7 +545,7 @@ const PATTERNS = {
           node('sql', 'Database', 'Counts and sums. Search cannot add up numbers, a query can.', (
           <>
             <p>A model can write the SQL. Protect the database as if a stranger wrote it:</p>
-            <ul className="figure plain">
+            <ul className="figure rag-list">
               <li>A read-only account that sees only the needed tables</li>
               <li>Row-level security for the signed-in user</li>
               <li>A time limit and a row limit for every query</li>
@@ -565,7 +565,7 @@ export function PatternsFigure() {
   const [id, setId] = useState<keyof typeof PATTERNS>('single')
   const pattern = PATTERNS[id]
   return (
-    <div className="stacked">
+    <div className="rag-stacked">
       <Choice
         legend="Pattern"
         options={(Object.keys(PATTERNS) as (keyof typeof PATTERNS)[]).map((value) => ({ value, label: PATTERNS[value].label }))}

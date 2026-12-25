@@ -108,7 +108,7 @@ function ChunkAlone({ chunk }: { chunk: string }) {
 const EXTRACTS: Record<'page' | 'naive' | 'layout', { text: ReactNode; says: string }> = {
   page: {
     text: (
-      <table className="compare small-table">
+      <table className="rag-compare small-table">
         <thead>
           <tr><th scope="col">Plan</th><th scope="col">Largest file</th><th scope="col">Storage</th></tr>
         </thead>

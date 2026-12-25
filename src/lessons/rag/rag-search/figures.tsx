@@ -68,7 +68,7 @@ export function InvertedFigure() {
           <li key={page.id}>
             <button
               type="button"
-              className={found.has(id) ? 'hit' : ''}
+              className={found.has(id) ? 'rag-hit' : ''}
               onClick={() =>
                 openTopic({
                   title: page.title,
@@ -112,7 +112,7 @@ export function Bm25Figure() {
   return (
     <figure className="figure keyword">
       <h3>Points for one word</h3>
-      <svg className="curve" viewBox="0 0 100 60" preserveAspectRatio="none" role="img" aria-label={`One occurrence scores ${score(1).toFixed(1)}, ten score ${score(10).toFixed(1)}.`}>
+      <svg className="rag-curve" viewBox="0 0 100 60" preserveAspectRatio="none" role="img" aria-label={`One occurrence scores ${score(1).toFixed(1)}, ten score ${score(10).toFixed(1)}.`}>
         <path d={`M${curve}`} />
       </svg>
       <dl className="stats" role="status">
@@ -258,7 +258,7 @@ function WhyNotEmbedding() {
 export function EncoderFigure() {
   const [kind, setKind] = useState<'separate' | 'together'>('separate')
   return (
-    <div className="stacked">
+    <div className="rag-stacked">
       <Choice
         legend="Read them"
         options={[
@@ -444,7 +444,7 @@ export function RewriteFigure() {
         <div>
           <h4>What we search for</h4>
           {item.after.map((query) => (
-            <div key={query} className="stacked">
+            <div key={query} className="rag-stacked">
               <p className="chunk-result">{query}</p>
               <HitList kind="hybrid" query={query} hits={hybridSearch(query)} max={item.after.length > 1 ? 1 : 2} />
             </div>

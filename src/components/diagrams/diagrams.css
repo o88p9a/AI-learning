@@ -1,0 +1,303 @@
+:root {
+  --model: #6b3fa0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --model: #b794f0;
+  }
+}
+
+.actor-model {
+  --role: var(--model);
+}
+
+.actor-code {
+  --role: var(--query);
+}
+
+.actor-world {
+  --role: var(--value);
+}
+
+.actor-person {
+  --role: var(--key);
+}
+
+.actor-data {
+  --role: var(--control-line);
+}
+
+/* Picture and explanation: stacked on a phone, side by side where there is room. */
+
+.steps-box {
+  container-type: inline-size;
+}
+
+.steps {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.steps-picture {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 26rem;
+  margin-inline: auto;
+}
+
+.steps-text {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  min-width: 0;
+}
+
+@container (min-width: 34rem) {
+  .steps {
+    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+    gap: 1.75rem;
+  }
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepper > * {
+  white-space: nowrap;
+}
+
+.stepper .button {
+  min-height: 2.75rem;
+}
+
+.step-detail {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.step-detail h4 {
+  margin: 0;
+  font-size: 1.1875rem;
+  line-height: 1.25;
+}
+
+.step-detail pre,
+.payload {
+  max-width: 100%;
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: 8px;
+  background: var(--sunken);
+  font:
+    0.8125rem/1.5 ui-monospace,
+    'SF Mono',
+    Menlo,
+    Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.step-detail pre code {
+  font: inherit;
+}
+
+/* On a phone the drawing uses the figure's padding too, so its text stays readable. */
+@media (max-width: 30rem) {
+  .steps-picture .sys {
+    width: calc(100% + 1.5rem);
+    margin-inline: -0.75rem;
+  }
+}
+
+/* Drawing */
+
+.sys {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.sys text {
+  fill: var(--ink);
+  font-size: 16px;
+}
+
+.sys-node rect {
+  fill: color-mix(in oklab, var(--role) 12%, var(--surface));
+  stroke: var(--role);
+  stroke-width: 1.5;
+}
+
+.sys-node.on rect {
+  fill: color-mix(in oklab, var(--role) 30%, var(--surface));
+  stroke-width: 3;
+}
+
+.sys-node.on text {
+  font-weight: 700;
+}
+
+.sys-node.off rect {
+  fill: var(--surface);
+}
+
+.opens {
+  cursor: pointer;
+}
+
+.sys-node.opens:hover rect,
+.lane.opens:hover rect {
+  fill: color-mix(in oklab, var(--role) 22%, var(--surface));
+}
+
+.opens:focus-visible {
+  outline: none;
+}
+
+.opens:focus-visible rect {
+  stroke: var(--query);
+  stroke-width: 4;
+}
+
+.drill-mark circle {
+  fill: var(--surface);
+  stroke: var(--role);
+  stroke-width: 1.5;
+}
+
+.drill-mark path {
+  stroke: var(--ink);
+  stroke-width: 1.75;
+}
+
+.hit {
+  fill: transparent;
+  rx: 6px;
+}
+
+.message.opens:hover .hit {
+  fill: color-mix(in oklab, var(--ink) 7%, transparent);
+}
+
+.sys-line {
+  fill: none;
+  stroke: var(--control-line);
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+}
+
+.sys-head {
+  fill: var(--control-line);
+}
+
+.sys-edge.dashed .sys-line {
+  stroke-dasharray: 5 4;
+}
+
+.sys-edge.off {
+  opacity: 0.55;
+}
+
+.sys-edge.on .sys-line {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.sys-edge.on .sys-head {
+  fill: var(--ink);
+}
+
+/* The outline keeps a label readable where it crosses a line. */
+.sys .sys-label {
+  font-size: 15px;
+  stroke: var(--surface);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.sys .sys-label.on,
+.message.on .sys-label {
+  font-weight: 700;
+}
+
+.sys-frame rect {
+  fill: none;
+  stroke: var(--control-line);
+  stroke-width: 1.5;
+}
+
+.sys .sys-frame text {
+  fill: var(--ink-soft);
+  font-size: 15px;
+}
+
+.lane line {
+  stroke: var(--line);
+  stroke-width: 2;
+}
+
+.lane rect {
+  fill: color-mix(in oklab, var(--role) 18%, var(--surface));
+  stroke: var(--role);
+  stroke-width: 1.5;
+}
+
+.sys .lane text {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.message.later {
+  opacity: 0.7;
+}
+
+.actor-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  list-style: none;
+}
+
+.actor-key li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.actor-key li::before {
+  content: '';
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 2px solid var(--role);
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--role) 25%, var(--surface));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sys-edge.on:not(.dashed):not(.message) .sys-line {
+    stroke-dasharray: 1;
+    animation: sys-draw 0.45s ease-out;
+  }
+
+  .sys-node rect {
+    transition: fill 0.2s;
+  }
+
+  @keyframes sys-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+}

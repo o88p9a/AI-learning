@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
+import { DrillButton, useDrillDown, type DrillTopic } from '../components/drill/DrillDown'
 import { Choice } from '../lessons/attention/Sentence'
 import { percent } from '../lessons/attention/format'
 import { CHECKED, EU_DATES, OPEN_LAGS, SEARCH_RESULTS, SYSTEMS, type Delivery, type System } from './data'
@@ -14,6 +15,19 @@ import {
   type LayerKind,
   type Stage,
 } from './model'
+import { agentTopic, BALANCER, RISK_TOPICS, runTopic, SERVER } from './topics/harness'
+import { lagTopic, layerTopic, priceTopic } from './topics/models'
+import { searchTopic } from './topics/retrieval'
+import { dutyTopic, stageTopic } from './topics/system'
+
+/** A part of a figure that opens. Its click area covers the nearest `.opens` element. */
+function Part({ topic, children }: { topic: DrillTopic; children: ReactNode }) {
+  return (
+    <DrillButton topic={topic} className="part-button">
+      {children}
+    </DrillButton>
+  )
+}
 
 /* Longer runs */
 
@@ -63,8 +77,10 @@ export function RunFigure() {
         </thead>
         <tbody>
           {results.map(({ steps, chance }) => (
-            <tr key={steps}>
-              <th scope="row">{steps}</th>
+            <tr key={steps} className="opens">
+              <th scope="row">
+                <Part topic={runTopic(steps, step / 100, CAUGHT[check])}>{steps}</Part>
+              </th>
               <td>
                 <span className="bar-track">
                   <span className="bar" style={{ width: `${chance * 80}%` }} />
@@ -99,6 +115,7 @@ export function PriceFigure() {
   const [choice, setChoice] = useState<(typeof WORK)[number]['value']>('10')
   const work = Number(choice)
   const breakEven = quartersToBreakEven(work)
+  const openTopic = useDrillDown()
 
   return (
     <figure className="figure">
@@ -107,17 +124,23 @@ export function PriceFigure() {
         <h3>Bill per task, compared with today</h3>
         <div
           className="columns price-columns"
-          role="img"
-          aria-label={QUARTERS.map((q) => `Quarter ${q}: ${multiple(relativeBill(work, q))}`).join(', ')}
+          role="group"
+          aria-label="Bill by quarter"
         >
           {QUARTERS.map((q) => (
-            <span key={q} className="column-slot">
+            <button
+              key={q}
+              type="button"
+              className="column-slot"
+              aria-label={`Quarter ${q}: ${multiple(relativeBill(work, q))}`}
+              onClick={() => openTopic(priceTopic(work, q, multiple))}
+            >
               <span>{multiple(relativeBill(work, q))}</span>
               <span
                 className={`column ${relativeBill(work, q) > 1 ? 'above' : ''}`}
                 style={{ height: `${(relativeBill(work, q) / work) * 110}px` }}
               />
-            </span>
+            </button>
           ))}
         </div>
         <div className="price-axis" aria-hidden="true">
@@ -133,7 +156,7 @@ export function PriceFigure() {
       </p>
       <figcaption>
         Assumes the 47% quarterly fall continues and that you move to the cheapest model that is
-        good enough every quarter. Few teams do. Pink columns cost more than today.
+        good enough every quarter. Few teams do. Pink columns cost more than today. Select a column to see what is in it.
       </figcaption>
     </figure>
   )
@@ -155,10 +178,10 @@ const CONTEXTS = [8_192, 32_768, 131_072, 1_048_576]
 const tokenCount = (tokens: number) =>
   tokens >= 1_048_576 ? `${tokens / 1_048_576}M` : `${tokens / 1024}K`
 
-function LayerGrid({ kind, name }: { kind: LayerKind; name: string }) {
+function LayerGrid({ kind, index }: { kind: LayerKind; index: number }) {
   return (
-    <div>
-      <svg viewBox={`0 0 ${GRID} ${GRID}`} role="img" aria-label={`${name}: ${kind} attention`} className="layer-grid">
+    <div className="opens">
+      <svg viewBox={`0 0 ${GRID} ${GRID}`} role="img" aria-label={kind === 'full' ? 'Full attention' : 'Windowed attention'} className="layer-grid">
         {Array.from({ length: GRID }, (_, row) =>
           Array.from({ length: row + 1 }, (_, column) => {
             const seen = row - column < visibleTokens(kind, row, GRID_WINDOW)
@@ -175,7 +198,7 @@ function LayerGrid({ kind, name }: { kind: LayerKind; name: string }) {
           }),
         )}
       </svg>
-      <p>{name}</p>
+      <Part topic={layerTopic(kind, index)}>Layer {index + 1}</Part>
     </div>
   )
 }
@@ -191,7 +214,7 @@ export function PatternFigure() {
       <Choice legend="Layers" options={PATTERN_OPTIONS} value={pattern} onChange={setPattern} />
       <div className="layer-grids">
         {layers.map((kind, i) => (
-          <LayerGrid key={i} kind={kind} name={`Layer ${i + 1}`} />
+          <LayerGrid key={i} kind={kind} index={i} />
         ))}
       </div>
       <label className="slider">
@@ -238,9 +261,11 @@ export function OpenFigure() {
             </tr>
           </thead>
           <tbody>
-            {OPEN_LAGS.map(({ name, from, to }) => (
-              <tr key={name}>
-                <th scope="row">{name}</th>
+            {OPEN_LAGS.map(({ name, from, to }, i) => (
+              <tr key={name} className="opens">
+                <th scope="row">
+                  <Part topic={lagTopic(name, i, to)}>{name}</Part>
+                </th>
                 <td>
                   <span className="bar-track">
                     <span className="bar" style={{ width: `${(to / LONGEST_LAG) * 45}%` }} />
@@ -295,10 +320,10 @@ export function SearchFigure() {
           const grep = x.grep[delivery]
           const vector = x.vector[delivery]
           return (
-            <li key={`${x.model} ${x.harness}`}>
-              <span>
+            <li key={`${x.model} ${x.harness}`} className="opens">
+              <Part topic={searchTopic(x)}>
                 {x.model} <span className="soft">in {x.harness}</span>
-              </span>
+              </Part>
               <span className="visually-hidden">
                 grep {grep}%, vector search {vector}%
               </span>
@@ -363,22 +388,26 @@ export function ProtocolFigure() {
         }}
       />
       <div className="protocol">
-        <div className="protocol-box">
-          <h3>Agent</h3>
+        <div className="protocol-box opens">
+          <h3>
+            <Part topic={agentTopic(stateful)}>Agent</Part>
+          </h3>
           <p>Request {sent}</p>
           <p className="soft">
             {stateful ? (sent === 1 ? 'initialize' : 'Carries a session id') : 'Carries version, client and capabilities'}
           </p>
         </div>
-        <div className="protocol-link" aria-hidden="true">
-          load balancer
+        <div className="protocol-link opens">
+          <Part topic={BALANCER}>load balancer</Part>
         </div>
         <ul>
           {SERVERS.map((name, i) => {
             const state = i !== target ? '' : accepted ? 'accepted' : 'refused'
             return (
-              <li key={name} className={`protocol-box ${state}`}>
-                <h3>{name}</h3>
+              <li key={name} className={`protocol-box opens ${state}`}>
+                <h3>
+                  <Part topic={SERVER}>{name}</Part>
+                </h3>
                 <p>{i === target ? reply : <span className="soft">Idle</span>}</p>
               </li>
             )
@@ -450,14 +479,14 @@ export function InjectionFigure() {
       </label>
       <ol className="attack">
         {RISKS.map(({ id, part }) => (
-          <li key={id} className={has(id) ? 'open' : undefined}>
-            {part}
+          <li key={id} className={`opens ${has(id) ? 'open' : ''}`}>
+            <Part topic={RISK_TOPICS[id]}>{part}</Part>
             {!has(id) && <span className="soft">Removed</span>}
             {id === 'sink' && has(id) && approval && <span className="soft">Waits for approval</span>}
           </li>
         ))}
       </ol>
-      <p className={`verdict ${complete && !approval ? 'wrong' : 'right'}`} aria-live="polite">
+      <p className={`leak-verdict ${complete && !approval ? 'wrong' : 'right'}`} aria-live="polite">
         <strong>{complete && !approval ? 'Data can leak.' : 'The leak is blocked.'}</strong> {verdict}
       </p>
     </figure>
@@ -505,8 +534,10 @@ export function PipelineFigure() {
         <caption>Changes each stage can handle per week</caption>
         <tbody>
           {stages.map((stage) => (
-            <tr key={stage.name} className={stage === slowest ? 'slowest' : undefined}>
-              <th scope="row">{stage.name}</th>
+            <tr key={stage.name} className={`opens ${stage === slowest ? 'slowest' : ''}`}>
+              <th scope="row">
+                <Part topic={stageTopic(stage.name)}>{stage.name}</Part>
+              </th>
               <td>
                 <span className="bar-track">
                   <span className="bar" style={{ width: `${(stage.capacity / MOST_CHANGES) * 80}%` }} />
@@ -536,12 +567,12 @@ export function RulesFigure() {
     <figure className="figure">
       <Choice legend="I ship" options={SYSTEMS} value={system} onChange={setSystem} />
       <ol className="dates">
-        {EU_DATES.map(({ date, duty, systems }) => {
+        {EU_DATES.map(({ date, duty, kind, systems }) => {
           const applies = systems.includes(system)
           return (
-            <li key={duty} className={applies ? 'applies' : undefined}>
+            <li key={duty} className={`opens ${applies ? 'applies' : ''}`}>
               <p>
-                <strong>{longDate(date)}</strong>{' '}
+                <Part topic={dutyTopic(date, duty, kind)}>{longDate(date)}</Part>{' '}
                 <span className="soft">{date <= today ? 'In force' : 'Upcoming'}</span>
               </p>
               <p>{duty}</p>

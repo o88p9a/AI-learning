@@ -74,8 +74,8 @@ export function OpenBook() {
         </div>
         <div>
           <h2>What it answers</h2>
-          <p className="answer">{open ? demo.withSources : demo.alone}</p>
-          <p className="verdict">
+          <p className="rag-answer">{open ? demo.withSources : demo.alone}</p>
+          <p className="rag-verdict">
             {open
               ? demo.from
                 ? 'Right, and you can check it against the passage.'
@@ -129,7 +129,7 @@ export function KnowledgeFigure() {
                 </div>
               ) : (
                 <p role="status">
-                  <strong className={guess === fact.knows ? 'good' : 'bad'}>
+                  <strong className={guess === fact.knows ? 'rag-good' : 'rag-bad'}>
                     {guess === fact.knows ? 'Right.' : 'Not quite.'}
                   </strong>{' '}
                   {fact.knows ? 'It can answer from memory. ' : 'It has to be looked up. '}
@@ -220,7 +220,7 @@ export function IdeaFigure() {
     },
   ]
   return (
-    <div className="stacked">
+    <div className="rag-stacked">
       <QuestionPicker value={question} onChange={setQuestion} />
       <FlowDiagram
         key={question.id}
@@ -270,7 +270,7 @@ export function ChooseFigure() {
     <figure className="figure">
       <h3>Describe your case</h3>
       <Slider label="Size of the documents" shown={`${compact(tokens)} tokens, about ${compact(Math.max(1, tokens / 400))} pages`} value={power} min={4} max={9} step={0.1} onChange={setPower} />
-      <div className="stacked">
+      <div className="rag-stacked">
         <label className="check"><input type="checkbox" checked={changes} onChange={() => setChanges(!changes)} />They change every day</label>
         <label className="check"><input type="checkbox" checked={perUser} onChange={() => setPerUser(!perUser)} />People may read different parts</label>
         <label className="check"><input type="checkbox" checked={style} onChange={() => setStyle(!style)} />Answers also need a fixed style or format</label>
@@ -321,17 +321,17 @@ export function ChainFigure() {
       <h3>100 questions</h3>
       <Slider label="Search finds the right passage" shown={`${found}%`} value={found} min={0} max={100} onChange={setFound} />
       <Slider label="The model uses it correctly" shown={`${used}%`} value={used} min={0} max={100} onChange={setUsed} />
-      <div className="dots" aria-hidden="true">
+      <div className="rag-dots" aria-hidden="true">
         {kinds.flatMap((kind) =>
           Array.from({ length: parts[kind].count }, (_, i) => (
-            <span key={`${kind}${i}`} className={`dot ${kind} ${kind === open ? 'current' : ''}`} />
+            <span key={`${kind}${i}`} className={`rag-dot ${kind} ${kind === open ? 'current' : ''}`} />
           )),
         )}
       </div>
       <div className="row">
         {kinds.map((kind) => (
           <button key={kind} type="button" className="chip" aria-pressed={kind === open} onClick={() => setOpen(kind)}>
-            <span className={`dot ${kind}`} /> {parts[kind].name}: {parts[kind].count}
+            <span className={`rag-dot ${kind}`} /> {parts[kind].name}: {parts[kind].count}
           </button>
         ))}
       </div>
@@ -379,7 +379,7 @@ function Options() {
   return (
     <div className="figure">
       <div className="scroll">
-        <table className="compare">
+        <table className="rag-compare">
           <thead>
             <tr>
               <th scope="col">Question to ask</th>

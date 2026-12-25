@@ -63,3 +63,22 @@ export const longDate = (iso: string): string =>
     year: 'numeric',
     timeZone: 'UTC',
   })
+
+/** Chance of finishing a task of `minutes`. At the horizon it is one half, and it falls as tasks grow. */
+export function finishChance(minutes: number, horizon: number): number {
+  // Steep enough that 80% success comes at about a fifth of the horizon.
+  const steepness = 0.86
+  return 1 / (1 + (minutes / horizon) ** steepness)
+}
+
+/** Steps after which a run is more likely wrong than right. */
+export const halfwayStep = (stepSuccess: number, caught: number): number =>
+  Math.ceil(Math.log(0.5) / Math.log(runSucceeds(stepSuccess, 1, caught)))
+
+/** Input tokens of each turn when every turn sends the whole conversation again. */
+export const turnInputs = (start: number, added: number, turns: number): number[] =>
+  Array.from({ length: turns }, (_, turn) => start + added * turn)
+
+/** Memory for the weights alone, in GB. */
+export const weightMemory = (billionParameters: number, bits: number): number =>
+  (billionParameters * bits) / 8

@@ -160,7 +160,7 @@ export function HitDetail({ kind, query, id }: { kind: SearchKind; query: string
             Only the position in each list counts. A passage at position <i>r</i> gets 1 ÷ (60 +{' '}
             <i>r</i>) from that list, and the results are added.
           </p>
-          <ul className="plain">
+          <ul className="rag-list">
             <li>
               Keyword search: {keywordRank ? `position ${keywordRank}, worth ${(1 / (60 + keywordRank)).toFixed(4)}` : 'not found, worth 0'}
             </li>

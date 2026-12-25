@@ -43,7 +43,7 @@ function Cloud({
       <svg viewBox="0 0 100 100" aria-hidden="true">
         {children}
         {links.map(([a, b]) => (
-          <line key={`${a}-${b}`} className="link" x1={at(a)[0]} y1={at(a)[1]} x2={at(b)[0]} y2={at(b)[1]} />
+          <line key={`${a}-${b}`} className="rag-link" x1={at(a)[0]} y1={at(a)[1]} x2={at(b)[0]} y2={at(b)[1]} />
         ))}
         {path.slice(1).map((id, i) => (
           <line key={i} className="hop" x1={at(path[i]!)[0]} y1={at(path[i]!)[1]} x2={at(id)[0]} y2={at(id)[1]} />
@@ -150,7 +150,7 @@ export function IndexHero() {
         onChange={setWay}
       />
       <div className="hero-cloud">
-        <div className="stacked">
+        <div className="rag-stacked">
           <Cloud
             query={query}
             onMove={setQuery}
@@ -158,7 +158,7 @@ export function IndexHero() {
             label={`${POINTS.length} stored vectors and one question. ${work} were compared.`}
           />
         </div>
-        <div className="stacked" role="status">
+        <div className="rag-stacked" role="status">
           <p className="big-number">{work}</p>
           <p>
             distances calculated to find the {WANTED} closest of {POINTS.length} vectors.
@@ -343,7 +343,7 @@ function HnswSettings() {
     <>
       <div className="figure">
         <div className="scroll">
-          <table className="compare">
+          <table className="rag-compare">
             <thead><tr><th scope="col">Setting</th><th scope="col">Raise it to get</th><th scope="col">You pay with</th><th scope="col">pgvector default</th></tr></thead>
             <tbody>
               <tr><th scope="row">M</th><td>More routes, so fewer missed results</td><td>Memory, and slower inserts</td><td>16</td></tr>
@@ -454,7 +454,7 @@ export function QuantizeFigure() {
   return (
     <figure className="figure">
       <h3>Product quantization on eight numbers</h3>
-      <div className="pieces">
+      <div className="rag-pieces">
         {pieces.map((piece, p) => (
           <button
             key={p}
@@ -660,7 +660,7 @@ export function ChooseIndexFigure() {
             content: (
               <div className="figure">
                 <div className="scroll">
-                  <table className="compare">
+                  <table className="rag-compare">
                     <thead><tr><th scope="col">Question to ask</th><th scope="col">HNSW</th><th scope="col">IVF</th></tr></thead>
                     <tbody>
                       <tr><th scope="row">Speed at the same accuracy</th><td>Better</td><td>Good</td></tr>
