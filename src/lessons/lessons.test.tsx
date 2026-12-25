@@ -1,6 +1,7 @@
 import { cleanup, render, screen } from '@testing-library/react'
 import { Suspense } from 'react'
 import { afterEach, beforeAll, describe, expect, it } from 'vitest'
+import { DrillDownProvider } from '../components/drill/DrillDown'
 import { ProgressProvider } from '../components/ProgressContext'
 import { ProgressStore } from '../lib/progress'
 import { PATH_LESSONS } from './path'
@@ -35,9 +36,11 @@ describe.each(LESSONS)('$title', ({ sections, Component }) => {
     const store = new ProgressStore({ read: () => null, write: () => {} })
     const { container } = render(
       <ProgressProvider store={store}>
-        <Suspense>
-          <Component />
-        </Suspense>
+        <DrillDownProvider>
+          <Suspense>
+            <Component />
+          </Suspense>
+        </DrillDownProvider>
       </ProgressProvider>,
     )
     await screen.findByRole('heading', { level: 1 }, { timeout: 10_000 })

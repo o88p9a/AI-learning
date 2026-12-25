@@ -1,4 +1,5 @@
 import { Suspense, useEffect } from 'react'
+import { DrillDownProvider } from './components/drill/DrillDown'
 import { findLesson } from './lessons/registry'
 import { useHashRoute } from './lib/useHashRoute'
 import { Home } from './pages/Home'
@@ -17,7 +18,7 @@ export function App() {
   }, [page, section])
 
   return (
-    <>
+    <DrillDownProvider>
       <header className="site-header">
         <a className="site-name" href="#/">
           AI Learning
@@ -32,6 +33,6 @@ export function App() {
           <Home />
         )}
       </main>
-    </>
+    </DrillDownProvider>
   )
 }

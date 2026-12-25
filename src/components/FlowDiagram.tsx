@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { useDrillDown } from './drill/DrillDown'
 import './FlowDiagram.css'
 
 export interface FlowNode {
@@ -6,6 +7,8 @@ export interface FlowNode {
   label: string
   /** Shown when the node is selected: what happens here, and what goes in and out. */
   detail: ReactNode
+  /** Opens in a panel when the node is clicked. Can hold further diagrams. */
+  more?: ReactNode
 }
 
 interface Props {
@@ -26,6 +29,22 @@ export function FlowDiagram({ title, steps, loop, caption }: Props) {
   const nodes = columns.flat()
   const [index, setIndex] = useState(0)
   const selected = nodes[index]
+  const openTopic = useDrillDown()
+
+  const click = (node: FlowNode) => {
+    setIndex(nodes.indexOf(node))
+    if (node.more) {
+      openTopic({
+        title: node.label,
+        content: (
+          <>
+            {node.detail}
+            {node.more}
+          </>
+        ),
+      })
+    }
+  }
 
   return (
     <figure className="figure flow">
@@ -39,7 +58,8 @@ export function FlowDiagram({ title, steps, loop, caption }: Props) {
                   key={node.id}
                   type="button"
                   aria-pressed={node === selected}
-                  onClick={() => setIndex(nodes.indexOf(node))}
+                  className={node.more ? 'drillable' : undefined}
+                  onClick={() => click(node)}
                 >
                   {node.label}
                 </button>

@@ -87,6 +87,39 @@ export const QUESTIONS: readonly LessonQuestion[] = [
 | `Video` | YouTube, loaded only when played |
 | `.figure`, `.panels`, `.bars`, `.slider`, `.chip`, `.row` | Classes for your own figures |
 
+## Diagrams that open
+
+Every diagram should let the reader click a part to see more. All of it opens in one shared panel,
+which fills the screen on phones. Topics can open further topics, and the browser's back button goes
+up one level.
+
+In a `FlowDiagram`, give a node `more`. It opens under the node's label, after its `detail`:
+
+```tsx
+{
+  id: 'search',
+  label: 'Search',
+  detail: <p>Finds the closest passages.</p>,
+  more: <FlowDiagram title="Inside the search" steps={SEARCH_STEPS} />,
+}
+```
+
+In your own diagram, use `DrillButton`, or `useDrillDown` for SVG shapes and other elements
+(`src/components/drill/DrillDown.tsx`):
+
+```tsx
+<DrillButton topic={{ title: 'Index', content: <IndexDetail /> }}>Index</DrillButton>
+
+const openTopic = useDrillDown()
+openTopic({ title: 'Index', content: <IndexDetail /> })
+```
+
+- Add the class `drillable` to an HTML part you make clickable yourself, so it shows the plus.
+  `DrillButton` and `FlowDiagram` do this already.
+- Content is fixed when it opens. If it needs to change, put the state inside your component.
+- Go deeper only where there is something to say. Two or three levels is usually enough.
+- Tests that click such a part need a `DrillDownProvider` around the component. The app has one.
+
 ## Phones
 
 Check every figure at 360 px wide. Stack or turn a diagram instead of shrinking it, keep text at
