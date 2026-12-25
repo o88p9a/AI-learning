@@ -1,0 +1,257 @@
+/* The lesson hero is dark, so figures inside it need dark surfaces and light roles. */
+.hero .figure {
+  --surface: #3a2359;
+  --sunken: #4a3170;
+  --line: #5d4486;
+  --model: #cfa8ff;
+  --value: #f0bd4f;
+  --key: #ff8fc4;
+  margin-top: 1.5rem;
+}
+
+.agent-check {
+  align-items: flex-start;
+  min-height: 2.75rem;
+  margin: 0;
+  padding-block: 0.4rem;
+}
+
+.agent-check input {
+  flex: none;
+  margin: 0.2rem 0 0;
+}
+
+.agent-checks {
+  display: grid;
+}
+
+@media (max-width: 48rem) {
+  .lesson-section .choice button,
+  .lesson-section .chip {
+    min-height: 2.75rem;
+  }
+
+  .choice-legend {
+    width: 100%;
+  }
+}
+
+.agent-bars {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.agent-bars li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 1rem;
+}
+
+.agent-bars .bar {
+  grid-column: 1 / -1;
+}
+
+.sort {
+  display: grid;
+  gap: 1.25rem;
+  padding-left: 1.4rem;
+}
+
+.sort li {
+  padding-left: 0.25rem;
+}
+
+.sort .choice {
+  margin-top: 0.5rem;
+}
+
+.sort-why {
+  margin-top: 0.4rem;
+}
+
+.sources ul {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  padding-left: 1.2rem;
+}
+
+/* A run, message by message */
+
+.transcript {
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.transcript li {
+  padding: 0.6rem 0.8rem;
+  border-left: 5px solid var(--role);
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--role) 9%, var(--surface));
+  overflow-wrap: anywhere;
+}
+
+.transcript li.latest {
+  background: color-mix(in oklab, var(--role) 24%, var(--surface));
+}
+
+.transcript strong {
+  display: block;
+}
+
+.transcript code,
+.verdict code,
+.prose code {
+  font: 0.875em ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+/* The answer an interactive figure gives */
+
+.verdict {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.9rem 1rem;
+  border-left: 5px solid var(--state, var(--accent));
+  border-radius: 6px;
+  background: var(--sunken);
+}
+
+.verdict.good {
+  --state: var(--right);
+}
+
+.verdict.bad {
+  --state: var(--wrong);
+}
+
+/* Blocks in a context window */
+
+.window {
+  display: grid;
+  gap: 3px;
+  padding: 6px;
+  border: 2px solid var(--control-line);
+  border-radius: 10px;
+}
+
+.window button,
+.window div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.75rem;
+  border: 2px solid transparent;
+  border-radius: 5px;
+  background: color-mix(in oklab, var(--role) 16%, var(--surface));
+  text-align: left;
+}
+
+.window button[aria-pressed='true'] {
+  border-color: var(--role);
+  font-weight: 650;
+}
+
+.window .miss {
+  background: color-mix(in oklab, var(--wrong) 22%, var(--surface));
+}
+
+.window .hit {
+  background: color-mix(in oklab, var(--right) 20%, var(--surface));
+}
+
+/* Small charts */
+
+.chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  position: relative;
+  height: 11rem;
+  border-bottom: 1px solid var(--control-line);
+}
+
+.chart > span {
+  position: relative;
+  flex: 1;
+  min-height: 2px;
+  border-radius: 3px 3px 0 0;
+  background: var(--model);
+}
+
+.chart > .over {
+  background: var(--wrong);
+}
+
+.chart > .event {
+  background: var(--query);
+}
+
+.chart > hr {
+  position: absolute;
+  inset-inline: 0;
+  margin: 0;
+  border: 0;
+  border-top: 2px dashed var(--wrong);
+}
+
+.big-numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1rem;
+}
+
+.big-numbers strong {
+  display: block;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+/* Bars on a time axis */
+
+.lanes {
+  display: grid;
+  gap: 0.6rem;
+  list-style: none;
+}
+
+.lanes .track {
+  position: relative;
+  height: 1.5rem;
+  border-radius: 4px;
+  background: var(--sunken);
+}
+
+.lanes .track span {
+  position: absolute;
+  inset-block: 0;
+  min-width: 4px;
+  border-radius: 4px;
+  background: var(--role, var(--model));
+}
+
+.lanes button {
+  display: grid;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 0.35rem 0.5rem;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: none;
+  text-align: left;
+}
+
+.lanes button[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+
+.plain-list {
+  display: grid;
+  gap: 0.3rem;
+  padding-left: 1.2rem;
+}
