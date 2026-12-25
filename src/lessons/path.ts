@@ -138,6 +138,33 @@ export const PATH: readonly Stage[] = [
     ],
   },
   {
+    id: 'knowledge',
+    title: 'Building a knowledge base',
+    summary: 'Turning scattered pages, chats and files into something an assistant can rely on.',
+    lessons: [
+      {
+        id: 'knowledge-base',
+        title: 'How to build a knowledge base',
+        summary: 'What it is, what belongs in it, and how to get from a pile of files to a first version.',
+      },
+      {
+        id: 'kb-sources',
+        title: 'Connecting the sources',
+        summary: 'How to copy pages, changes, deletions and permissions out of other systems.',
+      },
+      {
+        id: 'kb-content',
+        title: 'Cleaning and structuring content',
+        summary: 'How to handle copies and contradictions, and write pages that can be found.',
+      },
+      {
+        id: 'kb-upkeep',
+        title: 'Testing and maintaining it',
+        summary: 'How to prove it works, fill the gaps, and stop it going out of date.',
+      },
+    ],
+  },
+  {
     id: 'agents',
     title: 'Agents',
     summary: 'Letting a model act, and keeping it under control.',
