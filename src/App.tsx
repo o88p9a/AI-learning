@@ -7,7 +7,7 @@ import { Home } from './pages/Home'
 import { PAGES } from './pages/pages'
 
 export function App() {
-  const [page, section] = useHashRoute()
+  const [page, section, step] = useHashRoute()
   const lesson = findLesson(page)
   const other = PAGES.find(({ id }) => id === page)
   const title = (lesson ?? other)?.title
@@ -33,7 +33,7 @@ export function App() {
           {lesson ? (
             <lesson.Component key={lesson.id} />
           ) : other ? (
-            <other.Component section={section} />
+            <other.Component section={section} step={step} />
           ) : (
             <Home />
           )}
