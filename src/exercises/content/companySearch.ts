@@ -1,5 +1,6 @@
 import source from '../samples/searchPassages.ts?raw'
 import { callCost, count, dollars, duration, percent, SPEED } from '../numbers'
+import { insideCompanySearch } from './inside/companySearch'
 import type { Exercise } from '../types'
 
 const QUESTIONS = 1_500_000
@@ -183,6 +184,7 @@ export const companySearch: Exercise = {
       tradeoff: 'Costly to build and keep current. Few questions need it, so wait for evals that show they do.',
     },
   ],
+  inside: insideCompanySearch,
   wires: [
     { from: 'ui', to: 'api' },
     { from: 'api', to: 'rewriter' },

@@ -1,6 +1,8 @@
+import { useDrillDown } from '../../components/drill/DrillDown'
 import { view } from '../engine'
 import type { Design, Dial, Exercise, Metric } from '../types'
 import { Board } from './Board'
+import { partTopic } from './InsideView'
 import { Inspector } from './Inspector'
 import { TraceView, usePlayback } from './Trace'
 
@@ -18,6 +20,7 @@ interface Props {
 export function Workbench({ exercise, design, selected, broken, onChange, onSelect }: Props) {
   const { metrics, trace } = exercise.evaluate(view(design))
   const playback = usePlayback(trace, design)
+  const openTopic = useDrillDown()
   const spares = exercise.parts.filter((part) => !design.parts.includes(part.id))
   const dials = exercise.dials.filter((dial) => design.parts.includes(dial.part))
 
@@ -42,9 +45,16 @@ export function Workbench({ exercise, design, selected, broken, onChange, onSele
             selected={selected}
             active={playback.step === null ? undefined : trace.spans[playback.step]?.part}
             broken={broken}
-            onSelect={onSelect}
+            onSelect={(id) => {
+              const part = exercise.parts.find((candidate) => candidate.id === id)
+              if (part && id === selected) openTopic(partTopic(exercise, part))
+              else onSelect(id)
+            }}
           />
-          <p className="note">Dashed lines run in the background. Nobody waits for them.</p>
+          <p className="note">
+            Select a part to change it, and select it again to look inside. Dashed lines run in the
+            background.
+          </p>
           <section className="tray" aria-label="Parts you can add">
             <h3>Parts you can add</h3>
             {spares.length === 0 ? (
