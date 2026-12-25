@@ -1,4 +1,4 @@
-.trends .soft {
+.soft {
   color: var(--ink-soft);
 }
 
@@ -162,6 +162,93 @@
 }
 
 /* Figures */
+
+/* A part that opens: its button covers the whole row or box. */
+.opens {
+  position: relative;
+}
+
+.part-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: inherit;
+  text-align: inherit;
+  line-height: inherit;
+}
+
+.part-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+}
+
+.part-button:focus-visible {
+  outline: none;
+}
+
+.part-button:focus-visible::before {
+  outline: 3px solid var(--query);
+  outline-offset: 2px;
+}
+
+.opens:hover .part-button {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.dates .part-button {
+  font-weight: 700;
+}
+
+.price-columns button {
+  height: 100%;
+  justify-content: flex-end;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.price-columns button:hover {
+  background: var(--sunken);
+}
+
+.run-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.run-strip span {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--weight) calc(var(--w) * 100%), var(--sunken));
+}
+
+.run-strip .halfway {
+  outline: 2px solid var(--key);
+  outline-offset: 1px;
+}
+
+.column.stacked {
+  display: flex;
+  flex-direction: column;
+}
+
+.column.stacked span {
+  border-radius: 4px 4px 0 0;
+  background: var(--key);
+}
+
+.swatch.again {
+  background: var(--weight);
+}
+
+.bar.role {
+  background: var(--role);
+}
 
 .price-columns {
   height: 160px;
@@ -361,16 +448,16 @@
   border-top: 2px solid var(--control-line);
 }
 
-.verdict {
+.leak-verdict {
   padding-left: 0.9rem;
   box-shadow: inset 4px 0 var(--state);
 }
 
-.verdict.right {
+.leak-verdict.right {
   --state: var(--right);
 }
 
-.verdict.wrong {
+.leak-verdict.wrong {
   --state: var(--wrong);
 }
 
@@ -416,8 +503,14 @@
     grid-column: 1 / -1;
   }
 
-  .trends .check {
-    min-height: 2.5rem;
+  .trends .check,
+  .trends .choice button,
+  .trends .chip {
+    min-height: 2.75rem;
+  }
+
+  .bars .opens :is(th, td) {
+    height: 2.75rem;
   }
 
   /* One block per row: the name, then its bar and date below it. */

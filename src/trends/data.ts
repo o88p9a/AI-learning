@@ -69,6 +69,8 @@ export const OPEN_LAGS: readonly { name: string; from: number; to: number }[] = 
   { name: 'Laptop-sized, recalling facts', from: 28, to: 28 },
 ]
 
+export type DutyKind = 'model' | 'telling' | 'marking' | 'high-risk'
+
 export type System = 'chat' | 'generator' | 'high-risk' | 'model'
 
 export const SYSTEMS: readonly { value: System; label: string }[] = [
@@ -79,12 +81,17 @@ export const SYSTEMS: readonly { value: System; label: string }[] = [
 ]
 
 /** EU AI Act dates after the Digital Omnibus, published in the Official Journal on 24 July 2026. */
-export const EU_DATES: readonly { date: string; duty: string; systems: readonly System[] }[] = [
-  { date: '2025-08-02', duty: 'Providers of general-purpose models must document them.', systems: ['model'] },
-  { date: '2026-08-02', duty: 'People must be told when they are talking to an AI system.', systems: ['chat'] },
-  { date: '2026-08-02', duty: 'New systems must mark generated content in a machine-readable way.', systems: ['generator', 'chat'] },
-  { date: '2026-12-02', duty: 'Generators already on the market before 2 August 2026 must mark their content too.', systems: ['generator', 'chat'] },
-  { date: '2027-08-02', duty: 'General-purpose models released before August 2025 must comply.', systems: ['model'] },
-  { date: '2027-12-02', duty: 'Stand-alone high-risk systems, such as hiring and credit scoring, must meet the full requirements.', systems: ['high-risk'] },
-  { date: '2028-08-02', duty: 'High-risk AI inside regulated products, such as medical devices, must meet them.', systems: [] },
+export const EU_DATES: readonly {
+  date: string
+  duty: string
+  kind: DutyKind
+  systems: readonly System[]
+}[] = [
+  { date: '2025-08-02', duty: 'Providers of general-purpose models must document them.', kind: 'model', systems: ['model'] },
+  { date: '2026-08-02', duty: 'People must be told when they are talking to an AI system.', kind: 'telling', systems: ['chat'] },
+  { date: '2026-08-02', duty: 'New systems must mark generated content in a machine-readable way.', kind: 'marking', systems: ['generator', 'chat'] },
+  { date: '2026-12-02', duty: 'Generators already on the market before 2 August 2026 must mark their content too.', kind: 'marking', systems: ['generator', 'chat'] },
+  { date: '2027-08-02', duty: 'General-purpose models released before August 2025 must comply.', kind: 'model', systems: ['model'] },
+  { date: '2027-12-02', duty: 'Stand-alone high-risk systems, such as hiring and credit scoring, must meet the full requirements.', kind: 'high-risk', systems: ['high-risk'] },
+  { date: '2028-08-02', duty: 'High-risk AI inside regulated products, such as medical devices, must meet them.', kind: 'high-risk', systems: [] },
 ]
