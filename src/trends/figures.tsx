@@ -486,7 +486,7 @@ export function InjectionFigure() {
           </li>
         ))}
       </ol>
-      <p className={`verdict ${complete && !approval ? 'wrong' : 'right'}`} aria-live="polite">
+      <p className={`leak-verdict ${complete && !approval ? 'wrong' : 'right'}`} aria-live="polite">
         <strong>{complete && !approval ? 'Data can leak.' : 'The leak is blocked.'}</strong> {verdict}
       </p>
     </figure>

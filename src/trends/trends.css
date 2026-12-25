@@ -448,16 +448,16 @@
   border-top: 2px solid var(--control-line);
 }
 
-.verdict {
+.leak-verdict {
   padding-left: 0.9rem;
   box-shadow: inset 4px 0 var(--state);
 }
 
-.verdict.right {
+.leak-verdict.right {
   --state: var(--right);
 }
 
-.verdict.wrong {
+.leak-verdict.wrong {
   --state: var(--wrong);
 }
 
