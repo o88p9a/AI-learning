@@ -13,6 +13,17 @@ export function Home() {
         belongs.
       </p>
       <SystemMap />
+      <section className="status">
+        <div>
+          <h2>Where AI is going</h2>
+          <p>Nine trends that change how these systems are built, with sources and diagrams.</p>
+        </div>
+        <p>
+          <a className="button quiet" href="#/trends">
+            See the trends
+          </a>
+        </p>
+      </section>
       <LessonStatus />
       <SavedProgress />
     </div>
