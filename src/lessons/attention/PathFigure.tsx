@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import type { Matrix } from '../../lib/attention'
 import { isStrong, number } from './format'
 import { FEATURES, HEAD_DIMS } from './toyModel'
-import { LESSON_ID, SECTIONS, type SectionId } from './sections'
+import meta from './meta'
 import type { AttentionState } from './useAttention'
 
 interface Step {
@@ -11,7 +11,7 @@ interface Step {
   formula: ReactNode
   shape: string
   text: string
-  section: SectionId
+  section: string
 }
 
 const STEPS: readonly Step[] = [
@@ -46,7 +46,7 @@ export function PathFigure({ state }: { state: AttentionState }) {
   const width = matrix[0]?.length ?? 0
   const columns = width === tokens.length ? tokens : width === FEATURES.length ? FEATURES : HEAD_DIMS
   const largest = Math.max(1e-9, ...matrix.flat().filter(Number.isFinite).map(Math.abs))
-  const section = SECTIONS.find((s) => s.id === step.section)
+  const section = meta.sections.find((s) => s.id === step.section)
 
   return (
     <figure className="figure path">
@@ -76,7 +76,7 @@ export function PathFigure({ state }: { state: AttentionState }) {
           <p className="equation">{step.formula}</p>
           <p className="shape">{step.shape} numbers</p>
           <p>{step.text}</p>
-          {section && <a href={`#/${LESSON_ID}/${section.id}`}>Read “{section.title}”</a>}
+          {section && <a href={`#/attention/${section.id}`}>Read “{section.title}”</a>}
           <div className="row">
             <button type="button" className="button quiet" disabled={index === 0} onClick={() => setIndex(index - 1)}>
               Back

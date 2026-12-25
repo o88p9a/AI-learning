@@ -7,6 +7,8 @@ import {
   type Matrix,
   type Vector,
 } from '../../lib/attention'
+import { useDrillDown } from '../../components/drill/DrillDown'
+import { BLOCK_TOPICS } from './blockTopics'
 import { bytes, isStrong, number, percent } from './format'
 import { Choice, ENDINGS } from './Sentence'
 import { embed, FEATURES, HEAD_DIMS, HEADS, sentence, type HeadId } from './toyModel'
@@ -29,9 +31,27 @@ export function ProjectionFigure({ state }: { state: AttentionState }) {
   const x = embeddings[focus] ?? []
   const { weights } = HEADS[head]
   const parts: { kind: Kind; name: string; matrix: Matrix; out: Vector; says: string }[] = [
-    { kind: 'query', name: 'Query', matrix: weights.query, out: result.queries[focus] ?? [], says: 'what I look for' },
-    { kind: 'key', name: 'Key', matrix: weights.key, out: result.keys[focus] ?? [], says: 'how I can be found' },
-    { kind: 'value', name: 'Value', matrix: weights.value, out: result.values[focus] ?? [], says: 'what I hand over' },
+    {
+      kind: 'query',
+      name: 'Query',
+      matrix: weights.query,
+      out: result.queries[focus] ?? [],
+      says: 'what I look for',
+    },
+    {
+      kind: 'key',
+      name: 'Key',
+      matrix: weights.key,
+      out: result.keys[focus] ?? [],
+      says: 'how I can be found',
+    },
+    {
+      kind: 'value',
+      name: 'Value',
+      matrix: weights.value,
+      out: result.values[focus] ?? [],
+      says: 'what I hand over',
+    },
   ]
 
   return (
@@ -102,9 +122,7 @@ export function ScoreFigure({ state }: { state: AttentionState }) {
   return (
     <figure className="figure">
       <div className="row" role="group" aria-label="Choose a token to compare with">
-        <span>
-          Compare “{tokens[focus]}” with
-        </span>
+        <span>Compare “{tokens[focus]}” with</span>
         {tokens.slice(0, focus + 1).map((token, i) => (
           <button
             key={i}
@@ -146,7 +164,9 @@ export function ScoreFigure({ state }: { state: AttentionState }) {
         </table>
       </div>
       <p className="equation">
-        {products.map((p, i) => (i === 0 ? number(p) : p < 0 ? ` − ${number(-p)}` : ` + ${number(p)}`))}
+        {products.map((p, i) =>
+          i === 0 ? number(p) : p < 0 ? ` − ${number(-p)}` : ` + ${number(p)}`,
+        )}
         {' = '}
         {number(total)}, then ÷ √4 = <strong>{number(total / 2)}</strong>
       </p>
@@ -246,7 +266,11 @@ export function ScalingFigure() {
               aria-label={`Average softmax weights, largest first: ${shares.map(percent).join(', ')}`}
             >
               {shares.map((share, i) => (
-                <span key={i} className="column-slot" title={`Key ranked ${i + 1}: ${percent(share)}`}>
+                <span
+                  key={i}
+                  className="column-slot"
+                  title={`Key ranked ${i + 1}: ${percent(share)}`}
+                >
                   {i === 0 && <span>{percent(share)}</span>}
                   <span className="column" style={{ height: `${share * 120}px` }} />
                 </span>
@@ -310,7 +334,9 @@ export function MaskFigure({ state }: { state: AttentionState }) {
                   <button type="button" aria-pressed={i === focus} onClick={() => setFocus(i)}>
                     {token}
                     {changed[i] && <span className="changed" title="Depends on the last word" />}
-                    {changed[i] && <span className="visually-hidden"> (depends on the last word)</span>}
+                    {changed[i] && (
+                      <span className="visually-hidden"> (depends on the last word)</span>
+                    )}
                   </button>
                 </th>
                 {grid[i]?.map((weight, j) =>
@@ -373,7 +399,10 @@ export function MixFigure({ state }: { state: AttentionState }) {
               <tr key={i}>
                 <th scope="row">{token}</th>
                 <td className="cell weight">{percent(row[i] ?? 0)}</td>
-                <Cells values={(result.values[i] ?? []).map((v) => v * (row[i] ?? 0))} kind="plain" />
+                <Cells
+                  values={(result.values[i] ?? []).map((v) => v * (row[i] ?? 0))}
+                  kind="plain"
+                />
               </tr>
             ))}
           </tbody>
@@ -427,7 +456,12 @@ export function HeadsFigure({ state }: { state: AttentionState }) {
               )
             })}
           </div>
-          <button type="button" className="chip" aria-pressed={id === head} onClick={() => setHead(id)}>
+          <button
+            type="button"
+            className="chip"
+            aria-pressed={id === head}
+            onClick={() => setHead(id)}
+          >
             {id === head ? 'Used in every figure' : 'Use in every figure'}
           </button>
         </div>
@@ -473,9 +507,18 @@ const PARTS = [
 
 export function BlockFigure() {
   const [selected, setSelected] = useState<(typeof PARTS)[number]['id']>('attention')
+  const openTopic = useDrillDown()
   const part = PARTS.find((p) => p.id === selected) ?? PARTS[1]
   const button = (p: (typeof PARTS)[number]) => (
-    <button type="button" aria-pressed={p.id === selected} onClick={() => setSelected(p.id)}>
+    <button
+      type="button"
+      className="drillable"
+      aria-pressed={p.id === selected}
+      onClick={() => {
+        setSelected(p.id)
+        openTopic({ title: p.name, content: BLOCK_TOPICS[p.id] })
+      }}
+    >
       {p.name}
     </button>
   )
