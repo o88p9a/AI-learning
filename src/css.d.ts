@@ -8,5 +8,7 @@ declare module 'react' {
     '--step'?: number
     '--from'?: number
     '--to'?: number
+    /** Colour of a number cell in the embeddings lesson. */
+    '--tone'?: string
   }
 }
