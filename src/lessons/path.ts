@@ -44,9 +44,19 @@ export const PATH: readonly Stage[] = [
     summary: 'What happens between your prompt and the reply.',
     lessons: [
       {
-        id: 'tokens-and-embeddings',
-        title: 'Tokens and embeddings',
-        summary: 'How text becomes numbers, and why similar meanings end up close together.',
+        id: 'tokens',
+        title: 'Tokens',
+        summary: 'How text is cut into the numbers a model reads, and why you pay for each one.',
+      },
+      {
+        id: 'embeddings',
+        title: 'Embeddings',
+        summary: 'How a list of numbers can stand for meaning, and how computers compare it.',
+      },
+      {
+        id: 'transformer',
+        title: 'Inside a transformer',
+        summary: 'The whole model from input to prediction, one layer at a time.',
       },
       {
         id: 'attention',
@@ -54,29 +64,39 @@ export const PATH: readonly Stage[] = [
         summary: 'How each word collects information from the words before it.',
       },
       {
-        id: 'sampling',
-        title: 'How the next token is chosen',
-        summary: 'Temperature, top-p, and why the same prompt can give different answers.',
-      },
-      {
         id: 'training',
         title: 'How models are trained',
         summary: 'From raw text to an assistant that follows instructions and reasons.',
       },
       {
-        id: 'prompts-and-context',
-        title: 'Prompts and the context window',
-        summary: 'What the model can see, how to ask, and how to get structured output.',
+        id: 'sampling',
+        title: 'How the next token is chosen',
+        summary: 'Temperature, top-p, and why the same prompt can give different answers.',
       },
       {
-        id: 'inference',
-        title: 'Running models in production',
-        summary: 'Latency, batching, quantisation, and what a token costs to serve.',
+        id: 'context-window',
+        title: 'The context window',
+        summary: 'What the model can see, what it forgets, and what long prompts cost.',
+      },
+      {
+        id: 'prompting',
+        title: 'Prompts that work',
+        summary: 'How to ask, get structured output, and test a prompt like code.',
+      },
+      {
+        id: 'llm-limits',
+        title: 'Hallucination and other limits',
+        summary: 'Why models make things up, and how to build around it.',
       },
       {
         id: 'fine-tuning',
         title: 'Prompting, RAG or fine-tuning?',
         summary: 'Three ways to adapt a model, and how to pick the cheapest one that works.',
+      },
+      {
+        id: 'inference',
+        title: 'Running models in production',
+        summary: 'Latency, batching, quantisation, and what a token costs to serve.',
       },
       {
         id: 'multimodal',

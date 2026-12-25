@@ -1,0 +1,496 @@
+/* Shared by the LLM foundation lessons. Everything stacks on phones and controls stay 44px tall. */
+
+.pick,
+.drills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pick-label {
+  flex-basis: 100%;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.pick .chip,
+.figure .chip,
+.hero .chip {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.85rem;
+}
+
+.toggle {
+  min-height: 2.75rem;
+  padding-block: 0.4rem;
+  margin: 0;
+}
+
+.toggle input {
+  flex: none;
+}
+
+.stackable {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1.25rem 2rem;
+}
+
+.split > * {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.hbars {
+  display: grid;
+  gap: 0.25rem;
+  list-style: none;
+}
+
+.hbar {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, 9rem) minmax(0, 1fr) 4rem;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 2rem;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  text-align: left;
+}
+
+button.hbar {
+  min-height: 2.75rem;
+  border-color: var(--control-line);
+}
+
+button.hbar:hover {
+  background: var(--sunken);
+}
+
+.hbar-label {
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+
+.hbar-track {
+  display: block;
+}
+
+.hbar-track .bar {
+  display: block;
+  height: 0.9rem;
+  border-radius: 0 4px 4px 0;
+}
+
+.hbar-value {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.off {
+  opacity: 0.45;
+}
+
+/* Text the model reads or writes */
+
+.paper {
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  background: var(--sunken);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.paper .new {
+  background: var(--weight);
+  color: var(--on-weight);
+  border-radius: 4px;
+  padding: 0.1rem 0.25rem;
+}
+
+.paper .marker {
+  color: var(--literal);
+  font-weight: 650;
+}
+
+.paper .cut {
+  color: var(--ink-soft);
+  text-decoration: line-through;
+}
+
+.pieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.piece {
+  display: inline-grid;
+  justify-items: center;
+  min-height: 2.75rem;
+  align-content: center;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--sunken);
+  line-height: 1.25;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.piece small {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+button.piece {
+  border-color: var(--control-line);
+}
+
+.piece[aria-pressed='true'],
+.piece.lit {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.piece[aria-pressed='true'] small,
+.piece.lit small {
+  color: inherit;
+}
+
+.piece.shade {
+  background: color-mix(in oklab, var(--weight) calc(var(--w) * 100%), var(--sunken));
+}
+
+.piece.shade.strong,
+.piece.shade.strong small {
+  color: var(--on-weight);
+}
+
+button.piece.shade[aria-pressed='true'] {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+
+button.piece.shade[aria-pressed='true']:not(.strong) {
+  color: var(--ink);
+}
+
+.piece.dashed {
+  border-style: dashed;
+  background: transparent;
+}
+
+/* A bar made of labelled parts */
+
+.meter {
+  display: flex;
+  gap: 2px;
+  height: 2.5rem;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--sunken);
+}
+
+.meter span {
+  min-width: 0;
+  background: var(--part, var(--weight));
+}
+
+.meter .free {
+  background: transparent;
+}
+
+.key-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  list-style: none;
+}
+
+.key-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.key-list i {
+  flex: none;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 3px;
+  background: var(--part, var(--weight));
+}
+
+.part-a { --part: var(--accent); }
+.part-b { --part: var(--query); }
+.part-c { --part: var(--key); }
+.part-d { --part: var(--value); }
+.part-e { --part: var(--right); }
+.part-f { --part: var(--control-line); }
+
+.result {
+  padding: 0.85rem 1rem;
+  border-left: 4px solid var(--accent);
+  background: var(--sunken);
+  border-radius: 0 8px 8px 0;
+}
+
+.result.good { border-color: var(--right); }
+.result.bad { border-color: var(--wrong); }
+
+.big {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.cards {
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.card-row {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+button.card-row {
+  width: 100%;
+  border-color: var(--control-line);
+  background: transparent;
+  text-align: left;
+}
+
+.card-row[aria-pressed='true'] {
+  border-color: var(--accent);
+  box-shadow: inset 5px 0 var(--accent);
+}
+
+.soft {
+  color: var(--ink-soft);
+}
+
+.good-text { color: var(--right); }
+.bad-text { color: var(--wrong); }
+
+.plot {
+  display: block;
+  width: 100%;
+  max-width: 44rem;
+  height: auto;
+  overflow: visible;
+}
+
+.plot text {
+  fill: var(--ink);
+  font-size: 18px;
+}
+
+.plot-ends {
+  max-width: 44rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+.plot .axis { stroke: var(--control-line); fill: none; stroke-width: 1.5; }
+.plot .curve { stroke: var(--accent); fill: none; stroke-width: 3; }
+.plot .curve-b { stroke: var(--key); fill: none; stroke-width: 3; }
+.plot .dot { fill: var(--query); }
+
+.table {
+  width: 100%;
+  font-size: 0.9375rem;
+}
+
+.table th,
+.table td {
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table .mid {
+  text-align: center;
+}
+
+.plain-list {
+  display: grid;
+  gap: 0.4rem;
+  padding-left: 1.2rem;
+}
+
+.sources {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+/* The lesson-opening figure sits on the dark hero. */
+.hero .figure {
+  margin-top: 1.75rem;
+  background: rgb(255 255 255 / 7%);
+}
+
+.hero .piece,
+.hero .paper {
+  background: #3d2660;
+}
+
+.hero .piece[aria-pressed='true'],
+.hero .piece.lit {
+  background: var(--accent);
+}
+
+/* Nested boxes: what an LLM is part of */
+
+.rings,
+.ring {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.ring {
+  padding: 0.75rem;
+  border: 2px solid var(--control-line);
+  border-radius: 12px;
+}
+
+.ring.on {
+  border-color: var(--accent);
+}
+
+.ring > button {
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font-weight: 650;
+  text-align: left;
+}
+
+.ring.on > button {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Word map */
+
+.map-word {
+  cursor: pointer;
+}
+
+.word-map {
+  /* The hero figure’s own background, so labels stay readable where lines cross them. */
+  --map-ground: #3d2b57;
+  max-width: 30rem;
+  margin-inline: auto;
+}
+
+.word-map text {
+  font-size: 14px;
+}
+
+.word-map .link {
+  stroke: var(--weight);
+}
+
+.word-map text {
+  paint-order: stroke;
+  stroke: var(--map-ground);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.word-map .picked text {
+  font-weight: 750;
+}
+
+.word-map .dim {
+  opacity: 0.4;
+}
+
+.strip-cells {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.strip-cells span {
+  padding: 0.2rem 0;
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--tone) calc(var(--w) * 100%), var(--sunken));
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+textarea.paper {
+  font-size: 1rem;
+}
+
+.strip-cells .hidden-number {
+  color: transparent;
+}
+
+@media (max-width: 30rem) {
+  .hbar {
+    grid-template-columns: minmax(4.5rem, 6.5rem) minmax(0, 1fr) 3.4rem;
+    gap: 0.5rem;
+    padding-inline: 0.35rem;
+  }
+
+  /* Charts shrink with the screen, so their labels are drawn larger to stay readable. */
+  .plot text {
+    font-size: 28.5px;
+  }
+
+  .plot.word-map text {
+    font-size: 18.6px;
+  }
+
+  .plot.angle text {
+    font-size: 17px;
+  }
+
+  .strip-cells {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.cache-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.cache-row .row {
+  flex-wrap: nowrap;
+  margin: 0;
+}
+
+.swatched {
+  padding-left: 0.75rem;
+  border-left: 5px solid var(--part);
+  border-radius: 3px;
+}
