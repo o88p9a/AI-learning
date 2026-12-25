@@ -1,5 +1,6 @@
 import source from '../samples/runAgent.ts?raw'
 import { CACHE_READ, CACHE_WRITE, count, dollars, duration, percent, PRICES } from '../numbers'
+import { insideCodingAgents } from './inside/codingAgents'
 import type { Exercise } from '../types'
 
 const CALLS = 120
@@ -215,6 +216,7 @@ export const codingAgents: Exercise = {
       tradeoff: 'Each has its own context to fill. It is faster, for about twice the tokens.',
     },
   ],
+  inside: insideCodingAgents,
   wires: [
     { from: 'api', to: 'scheduler' },
     { from: 'scheduler', to: 'orchestrator' },

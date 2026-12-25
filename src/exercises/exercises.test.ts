@@ -11,6 +11,7 @@ import {
   WIDE,
   wirePoints,
 } from './engine'
+import type { Inside } from './content/inside/types'
 import type { Design, Exercise } from './types'
 
 /** Everything a design gets wrong: missed targets and incidents it doesn't survive. */
@@ -69,6 +70,18 @@ describe.each(EXERCISES.map((exercise) => [exercise.id, exercise] as const))('%s
         }
       }
     }
+  })
+
+  it('can look inside every part', () => {
+    expect(Object.keys(exercise.inside).sort()).toEqual(parts.map((part) => part.id).sort())
+    const visit = (inside: Inside) => {
+      const labels = inside.steps.map(([label]) => label)
+      expect(labels.length, inside.title).toBeGreaterThan(2)
+      expect(new Set(labels).size, inside.title).toBe(labels.length)
+      if (inside.loop) expect(inside.loop.from).toBeLessThan(labels.length)
+      for (const [, , deeper] of inside.steps) if (deeper) visit(deeper)
+    }
+    Object.values(exercise.inside).forEach(visit)
   })
 
   it('places incidents on parts that are on the board', () => {

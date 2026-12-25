@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
+import { DrillButton } from '../../components/drill/DrillDown'
 import { duration } from '../numbers'
 import type { Design, Exercise, Trace } from '../types'
+import { partTopic } from './InsideView'
 
 export interface Playback {
   /** Index of the span being played, or null when stopped. */
@@ -37,7 +39,7 @@ export function TraceView({ exercise, trace, playback }: Props) {
   const { step } = playback
   const { spans, readableAfter = spans.length } = trace
   const total = spans.reduce((sum, span) => sum + span.ms, 0)
-  const names = new Map(exercise.parts.map((part) => [part.id, part.name]))
+  const parts = new Map(exercise.parts.map((part) => [part.id, part]))
 
   return (
     <section className="trace" aria-label="Request trace">
@@ -59,6 +61,7 @@ export function TraceView({ exercise, trace, playback }: Props) {
       <ol>
         {spans.map((span, i) => {
           const start = spans.slice(0, i).reduce((sum, earlier) => sum + earlier.ms, 0)
+          const part = parts.get(span.part)!
           const state = [
             i === step && 'active',
             step !== null && i > step && 'later',
@@ -66,8 +69,11 @@ export function TraceView({ exercise, trace, playback }: Props) {
           ]
           return (
             <li key={`${span.part} ${span.label}`} className={state.filter(Boolean).join(' ')}>
-              <span>
-                {span.label} <span className="trace-part">{names.get(span.part)}</span>
+              <span className="trace-label">
+                {span.label}{' '}
+                <DrillButton className="trace-part" topic={partTopic(exercise, part)}>
+                  {part.name}
+                </DrillButton>
               </span>
               <span className="trace-track">
                 <span
