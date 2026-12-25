@@ -1,0 +1,452 @@
+.trends .soft {
+  color: var(--ink-soft);
+}
+
+.trends .prose h3 {
+  margin-top: 0.5rem;
+}
+
+.trends .prose h3 + p {
+  margin-top: -0.75rem;
+}
+
+.trends .intro {
+  font-size: 1.1875rem;
+}
+
+/* Hero chart: a light trail over the dark ground */
+
+.horizon {
+  margin-top: 2.5rem;
+}
+
+.horizon-plot {
+  position: relative;
+  height: clamp(15rem, 38vw, 24rem);
+  margin-left: 4.5rem;
+  border-bottom: 1px solid var(--control-line);
+}
+
+.horizon-tick,
+.horizon-limit {
+  position: absolute;
+  inset-inline: 0;
+  border-top: 1px solid var(--sunken);
+}
+
+.horizon-tick span {
+  position: absolute;
+  right: calc(100% + 0.75rem);
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+.horizon-limit {
+  border-top: 2px dashed var(--control-line);
+}
+
+.horizon-limit span {
+  position: absolute;
+  bottom: 0.3rem;
+  left: 0;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.horizon-plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--weight);
+  stroke-width: 2;
+  opacity: 0.6;
+}
+
+.horizon-range {
+  position: absolute;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--query);
+}
+
+.horizon-dot {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  transform: translate(-50%, 50%);
+}
+
+.horizon-dot::before {
+  content: '';
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid #2f1b4b;
+  border-radius: 50%;
+  background: var(--weight);
+}
+
+.horizon-dot:hover::before,
+.horizon-dot[aria-pressed='true']::before {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.horizon-dot[aria-pressed='true'] {
+  z-index: 1;
+}
+
+.horizon-dot[aria-pressed='true']::before {
+  background: var(--query);
+}
+
+.horizon-years {
+  position: relative;
+  height: 1.75rem;
+  margin-left: 4.5rem;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.horizon-years span {
+  position: absolute;
+  top: 0.3rem;
+}
+
+.chip:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.hero-source {
+  margin-top: 1.5rem;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+/* Index: the same areas as the map on the home page */
+
+.trend-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 2rem;
+  margin-block: 2.5rem 1rem;
+}
+
+.trend-index h2 {
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--control-line);
+  font-size: 1.1875rem;
+}
+
+.trend-index ul,
+.sources ul {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+  list-style: none;
+}
+
+.trend-index li {
+  line-height: 1.4;
+}
+
+.sources {
+  font-size: 0.9375rem;
+}
+
+/* Figures */
+
+.trends pre {
+  margin: 0;
+  overflow-x: auto;
+  font: 0.875rem/1.6 ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+.price-columns {
+  height: 160px;
+}
+
+.price-columns .column-slot {
+  font-size: 0.9375rem;
+}
+
+.column.above {
+  background: var(--key);
+}
+
+.price-axis {
+  display: flex;
+  gap: 2px;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.price-axis span {
+  flex: 1;
+  text-align: center;
+}
+
+.layer-grids {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  text-align: center;
+}
+
+.layer-grid {
+  display: block;
+  width: 100%;
+  fill: var(--sunken);
+}
+
+.layer-grid .seen {
+  fill: var(--weight);
+}
+
+.lags {
+  width: 100%;
+}
+
+.lags thead th {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.lags th,
+.lags td {
+  padding: 0.4rem 1rem 0.4rem 0;
+  line-height: 1.35;
+}
+
+.lags td:nth-child(2) {
+  width: 40%;
+}
+
+.lags td {
+  white-space: nowrap;
+}
+
+.legend {
+  gap: 1.5rem;
+}
+
+.dots {
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.dots li {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr) 4rem;
+  align-items: center;
+  gap: 1rem;
+  line-height: 1.3;
+}
+
+.dot-track {
+  position: relative;
+  height: 2px;
+  margin-inline: 7px;
+  background: var(--line);
+}
+
+.dot-gap {
+  position: absolute;
+  height: 2px;
+  background: var(--control-line);
+}
+
+.dot {
+  position: absolute;
+  top: -6px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border: 1px solid var(--surface);
+  border-radius: 50%;
+  background: var(--role);
+}
+
+.dot-numbers {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.protocol {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) 6.5rem minmax(0, 6fr);
+  align-items: center;
+}
+
+.protocol ul {
+  display: grid;
+  gap: 0.6rem;
+  list-style: none;
+}
+
+.protocol-box {
+  min-height: 5.6rem;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  line-height: 1.4;
+}
+
+.protocol-box.accepted {
+  border-color: var(--right);
+}
+
+.protocol-box.refused {
+  border-color: var(--wrong);
+}
+
+.protocol-link {
+  border-bottom: 2px solid var(--control-line);
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.trends .figure > .button {
+  justify-self: start;
+}
+
+.risks {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.risks legend {
+  margin-bottom: 0.4rem;
+  padding: 0;
+  font-weight: 650;
+}
+
+.attack {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.attack li {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: 5rem;
+  padding: 0.6rem 0.75rem;
+  border: 2px dashed var(--line);
+  border-radius: 8px;
+  color: var(--ink-soft);
+  line-height: 1.35;
+}
+
+.attack .open {
+  border: 2px solid var(--control-line);
+  color: var(--ink);
+}
+
+.attack li + li::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 2px);
+  width: 1.5rem;
+  border-top: 2px solid var(--control-line);
+}
+
+.verdict {
+  padding-left: 0.9rem;
+  box-shadow: inset 4px 0 var(--state);
+}
+
+.verdict.right {
+  --state: var(--right);
+}
+
+.verdict.wrong {
+  --state: var(--wrong);
+}
+
+.slowest .bar {
+  background: var(--key);
+}
+
+.dates {
+  display: grid;
+  gap: 0.25rem;
+  list-style: none;
+}
+
+.dates li {
+  padding: 0.5rem 0.9rem;
+  box-shadow: inset 2px 0 var(--line);
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+.dates .applies {
+  background: var(--sunken);
+  box-shadow: inset 4px 0 var(--accent);
+  color: var(--ink);
+}
+
+@media (max-width: 48rem) {
+  .horizon-plot,
+  .horizon-years {
+    margin-left: 3.75rem;
+  }
+
+  .price-columns .column-slot {
+    font-size: 0.8125rem;
+  }
+
+  .dots li {
+    grid-template-columns: minmax(0, 1fr) 4rem;
+    gap: 0.5rem 1rem;
+  }
+
+  .dots li > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .protocol,
+  .attack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .protocol-link {
+    margin-block: 0.5rem;
+  }
+
+  .attack li {
+    min-height: 0;
+  }
+
+  .attack li + li::before {
+    inset: auto auto calc(100% + 2px) 50%;
+    width: 0;
+    height: 1.5rem;
+    border-left: 2px solid var(--control-line);
+  }
+
+  .layer-grids {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

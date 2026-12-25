@@ -35,5 +35,6 @@ If Pages was off during a push, the deploy job fails. Turn it on and re-run that
 - `src/lib/attention.ts`: the attention maths, independent of React
 - `src/lib/progress.ts`: saved progress and its storage backend
 - `src/lessons/attention/`: the lesson, its toy model, figures and questions
+- `src/trends/`: the industry trends page. After rereading its sources, update `CHECKED` in `data.ts`
 - `src/components/Quiz.tsx`: the quiz, reusable by later lessons
 - `docs/persistence.md`: the options compared for saving progress
