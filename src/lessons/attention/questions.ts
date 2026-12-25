@@ -1,12 +1,6 @@
-import type { QuizQuestion } from '../../components/Quiz'
-import { LESSON_ID, SECTIONS, type SectionId } from './sections'
+import type { LessonQuestion } from '../../components/lesson/LessonPage'
 
-const review = (id: SectionId) => ({
-  href: `#/${LESSON_ID}/${id}`,
-  title: SECTIONS.find((section) => section.id === id)?.title ?? id,
-})
-
-export const QUESTIONS: readonly QuizQuestion[] = [
+export const QUESTIONS: readonly LessonQuestion[] = [
   {
     id: 'prefix-reuse',
     prompt:
@@ -26,7 +20,7 @@ export const QUESTIONS: readonly QuizQuestion[] = [
       },
     ],
     answer: 1,
-    review: review('mask'),
+    section: 'mask',
   },
   {
     id: 'double-scores',
@@ -46,7 +40,7 @@ export const QUESTIONS: readonly QuizQuestion[] = [
       },
     ],
     answer: 2,
-    review: review('softmax'),
+    section: 'softmax',
   },
   {
     id: 'width-scaling',
@@ -67,7 +61,7 @@ export const QUESTIONS: readonly QuizQuestion[] = [
       },
     ],
     answer: 0,
-    review: review('scaling'),
+    section: 'scaling',
   },
   {
     id: 'word-order',
@@ -88,7 +82,7 @@ export const QUESTIONS: readonly QuizQuestion[] = [
       },
     ],
     answer: 2,
-    review: review('position'),
+    section: 'position',
   },
   {
     id: 'zero-value',
@@ -109,7 +103,7 @@ export const QUESTIONS: readonly QuizQuestion[] = [
       },
     ],
     answer: 1,
-    review: review('mix'),
+    section: 'mix',
   },
   {
     id: 'grouped-heads',
@@ -130,7 +124,7 @@ export const QUESTIONS: readonly QuizQuestion[] = [
       },
     ],
     answer: 0,
-    review: review('cache'),
+    section: 'cache',
   },
   {
     id: 'decode-work',
@@ -151,6 +145,6 @@ export const QUESTIONS: readonly QuizQuestion[] = [
       },
     ],
     answer: 2,
-    review: review('cache'),
+    section: 'cache',
   },
 ]

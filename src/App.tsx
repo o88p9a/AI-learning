@@ -1,17 +1,20 @@
-import { useEffect } from 'react'
-import { AttentionLesson } from './lessons/attention/AttentionLesson'
-import { LESSON_ID } from './lessons/attention/sections'
+import { Suspense, useEffect } from 'react'
+import { findLesson } from './lessons/registry'
 import { useHashRoute } from './lib/useHashRoute'
 import { Home } from './pages/Home'
 
 export function App() {
   const [page, section] = useHashRoute()
-  const isLesson = page === LESSON_ID
+  const lesson = findLesson(page)
+  const title = lesson?.title
 
   useEffect(() => {
-    document.title = isLesson ? 'How attention works | AI Learning' : 'AI Learning'
+    document.title = title ? `${title} | AI Learning` : 'AI Learning'
+  }, [title])
+
+  useEffect(() => {
     if (!section) window.scrollTo(0, 0)
-  }, [isLesson, section])
+  }, [page, section])
 
   return (
     <>
@@ -20,7 +23,15 @@ export function App() {
           AI Learning
         </a>
       </header>
-      <main>{isLesson ? <AttentionLesson section={section} /> : <Home />}</main>
+      <main>
+        {lesson ? (
+          <Suspense fallback={<p className="page">Loading lesson…</p>}>
+            <lesson.Component key={lesson.id} />
+          </Suspense>
+        ) : (
+          <Home />
+        )}
+      </main>
     </>
   )
 }

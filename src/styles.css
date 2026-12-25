@@ -352,6 +352,8 @@ input {
 /* Lesson */
 
 .note {
+  max-width: 44rem;
+  margin-top: 1rem;
   color: var(--ink-soft);
 }
 
@@ -360,6 +362,14 @@ input {
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 2rem 3.5rem;
   padding-block: 4rem;
+}
+
+.lesson-section.wide {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.wide > .prose {
+  max-width: 44rem;
 }
 
 .prose {

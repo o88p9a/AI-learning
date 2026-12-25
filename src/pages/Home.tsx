@@ -1,6 +1,6 @@
 import { useState, type ChangeEvent } from 'react'
 import { useProgress, useProgressStore } from '../components/ProgressContext'
-import { LESSON_ID, SECTIONS } from '../lessons/attention/sections'
+import { LESSONS, type Lesson } from '../lessons/registry'
 import { bestAttempt, lessonProgress } from '../lib/progress'
 
 export function Home() {
@@ -13,7 +13,9 @@ export function Home() {
         belongs.
       </p>
       <SystemMap />
-      <LessonStatus />
+      {LESSONS.map((lesson) => (
+        <LessonStatus key={lesson.id} lesson={lesson} />
+      ))}
       <SavedProgress />
     </div>
   )
@@ -40,7 +42,7 @@ function SystemMap() {
           <div className="map-box map-model">
             <h2>Language model</h2>
             <p>Reads every token so far and predicts the next one.</p>
-            <a className="button" href={`#/${LESSON_ID}`}>
+            <a className="button" href="#/attention">
               Open “How attention works”
             </a>
           </div>
@@ -50,34 +52,34 @@ function SystemMap() {
   )
 }
 
-function LessonStatus() {
-  const lesson = lessonProgress(useProgress().progress, LESSON_ID)
-  const best = bestAttempt(lesson)
-  const latest = lesson.attempts.at(-1)
-  const visited = SECTIONS.filter((section) => lesson.sections.includes(section.id)).length
+function LessonStatus({ lesson }: { lesson: Lesson }) {
+  const saved = lessonProgress(useProgress().progress, lesson.id)
+  const best = bestAttempt(saved)
+  const latest = saved.attempts.at(-1)
+  const visited = lesson.sections.filter((section) => saved.sections.includes(section.id)).length
 
   return (
     <section className="status">
       <div>
-        <h2>How attention works</h2>
+        <h2>{lesson.title}</h2>
         <p>
           {visited === 0
             ? 'You have not started this lesson yet.'
-            : `You have read ${visited} of ${SECTIONS.length} sections.`}
+            : `You have read ${visited} of ${lesson.sections.length} sections.`}
         </p>
         {best && latest && (
           <p>
             Best quiz score {best.score} of {best.total}, latest {latest.score} of {latest.total},{' '}
-            {lesson.attempts.length} {lesson.attempts.length === 1 ? 'attempt' : 'attempts'}.
+            {saved.attempts.length} {saved.attempts.length === 1 ? 'attempt' : 'attempts'}.
           </p>
         )}
       </div>
       <ol className="section-list">
-        {SECTIONS.map((section) => {
-          const done = lesson.sections.includes(section.id)
+        {lesson.sections.map((section) => {
+          const done = saved.sections.includes(section.id)
           return (
             <li key={section.id} className={done ? 'done' : undefined}>
-              <a href={`#/${LESSON_ID}/${section.id}`}>{section.title}</a>
+              <a href={`#/${lesson.id}/${section.id}`}>{section.title}</a>
               {done && <span className="visually-hidden"> (read)</span>}
             </li>
           )
