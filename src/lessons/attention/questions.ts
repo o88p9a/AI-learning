@@ -67,7 +67,7 @@ export const QUESTIONS: readonly QuizQuestion[] = [
       },
     ],
     answer: 0,
-    review: review('softmax'),
+    review: review('scaling'),
   },
   {
     id: 'word-order',
