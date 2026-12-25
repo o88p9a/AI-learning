@@ -220,7 +220,12 @@
 }
 
 .lags td:nth-child(2) {
-  width: 40%;
+  width: 42%;
+}
+
+/* Never squeezed by its label, so lengths stay comparable. */
+.lags .bar {
+  flex: none;
 }
 
 .lags td {
@@ -409,6 +414,41 @@
 
   .dots li > :first-child {
     grid-column: 1 / -1;
+  }
+
+  .trends .check {
+    min-height: 2.5rem;
+  }
+
+  /* One block per row: the name, then its bar and date below it. */
+  .lags,
+  .lags caption,
+  .lags tbody {
+    display: block;
+  }
+
+  .lags thead {
+    display: none;
+  }
+
+  .lags tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-block: 0.5rem;
+  }
+
+  .lags tbody :is(th, td):nth-child(n) {
+    width: auto;
+    padding: 0.1rem 0;
+  }
+
+  .lags tbody th {
+    grid-column: 1 / -1;
+  }
+
+  .lags tbody td:last-child::before {
+    content: 'like ';
+    color: var(--ink-soft);
   }
 
   .protocol,

@@ -233,7 +233,7 @@ export function OpenFigure() {
           <thead>
             <tr>
               <th scope="col">What you run</th>
-              <th scope="col">Months behind</th>
+              <th scope="col">Behind by</th>
               <th scope="col">Like the frontier of</th>
             </tr>
           </thead>
@@ -243,8 +243,8 @@ export function OpenFigure() {
                 <th scope="row">{name}</th>
                 <td>
                   <span className="bar-track">
-                    <span className="bar" style={{ width: `${(to / LONGEST_LAG) * 75}%` }} />
-                    {from === to ? Math.round(to) : `${from} to ${to}`}
+                    <span className="bar" style={{ width: `${(to / LONGEST_LAG) * 45}%` }} />
+                    {from === to ? Math.round(to) : `${from} to ${to}`} months
                   </span>
                 </td>
                 <td>{monthsBefore(CHECKED, to)}</td>
