@@ -1,5 +1,6 @@
 import source from '../samples/processInvoice.ts?raw'
 import { callCost, count, dollars, duration, percent, SPEED } from '../numbers'
+import { insideInvoicePipeline } from './inside/invoicePipeline'
 import type { Exercise } from '../types'
 
 const MONTHLY = 400_000
@@ -157,6 +158,7 @@ export const invoicePipeline: Exercise = {
       tradeoff: 'Every invoice needs the same steps, so you pay for about 4 times the tokens to decide something you already know.',
     },
   ],
+  inside: insideInvoicePipeline,
   wires: [
     { from: 'upload', to: 'queue' },
     { from: 'queue', to: 'workers' },

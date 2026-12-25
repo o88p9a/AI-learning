@@ -1,3 +1,5 @@
+import type { Inside } from './content/inside/types'
+
 /** What the learner has built: which parts are on the board and how they are set. */
 export interface Design {
   parts: string[]
@@ -136,6 +138,8 @@ export interface Exercise {
   facts: readonly { label: string; value: string }[]
   sizing: readonly SizingQuestion[]
   parts: readonly Part[]
+  /** What opens when a part is clicked, by part id. */
+  inside: Readonly<Record<string, Inside>>
   wires: readonly Wire[]
   dials: readonly Dial[]
   evaluate(design: DesignView): Evaluation

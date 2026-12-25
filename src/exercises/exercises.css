@@ -15,6 +15,10 @@
   font-size: 1.1875rem;
 }
 
+.exercise .note {
+  margin-top: 0;
+}
+
 /* Index */
 
 .exercise-index {
@@ -406,7 +410,7 @@
 
 .trace ol {
   display: grid;
-  gap: 0.35rem;
+  gap: 0.15rem;
   list-style: none;
 }
 
@@ -419,7 +423,12 @@
 }
 
 .trace-part {
+  min-height: 1.75rem;
   margin-left: 0.4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
 }
 
 .trace-track {
@@ -580,6 +589,16 @@
     padding: 1.25rem 0 0;
     border-top: 1px solid var(--line);
     border-left: 0;
+  }
+
+  /* The inspector follows the board directly, so a tap on a part shows its result. */
+  .workbench-board {
+    display: contents;
+  }
+
+  .tray,
+  .dials {
+    order: 1;
   }
 }
 

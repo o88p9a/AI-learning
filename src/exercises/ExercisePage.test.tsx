@@ -1,6 +1,7 @@
 import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { DrillDownProvider } from '../components/drill/DrillDown'
 import { ProgressProvider } from '../components/ProgressContext'
 import { ProgressStore } from '../lib/progress'
 import { EXERCISES } from './catalog'
@@ -12,6 +13,10 @@ const exercise = EXERCISES[0]!
 beforeEach(() => {
   localStorage.clear()
   Element.prototype.scrollIntoView = vi.fn()
+  // jsdom has no modal dialogs.
+  HTMLDialogElement.prototype.showModal = function () {
+    this.open = true
+  }
   window.matchMedia = vi.fn().mockReturnValue({
     matches: false,
     addEventListener: () => {},
@@ -24,7 +29,9 @@ function open() {
   const store = new ProgressStore({ read: () => null, write: () => {} })
   render(
     <ProgressProvider store={store}>
-      <ExercisePage exercise={exercise} step={undefined} />
+      <DrillDownProvider>
+        <ExercisePage exercise={exercise} step={undefined} />
+      </DrillDownProvider>
     </ProgressProvider>,
   )
   return { user: userEvent.setup(), goals: () => reachedGoals(store.getSnapshot().progress, exercise) }
@@ -45,6 +52,19 @@ describe('ExercisePage', () => {
     open()
     const board = screen.getByRole('group', { name: 'Your design' })
     expect(within(board).getByRole('button', { name: 'Fallback route' })).toBeTruthy()
+  })
+
+  it('looks inside a part that is selected again, and deeper from there', async () => {
+    const { user } = open()
+    const board = screen.getByRole('group', { name: 'Your design' })
+    const model = within(board).getByRole('button', { name: /^Model/ })
+    await user.click(model)
+    expect(screen.queryByRole('dialog')).toBeNull()
+    await user.click(model)
+    const panel = screen.getByRole('dialog', { name: 'Model' })
+    await user.click(within(panel).getByRole('button', { name: 'Read the prompt' }))
+    expect(screen.getByRole('dialog', { name: 'Read the prompt' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Keep keys and values' })).toBeTruthy()
   })
 
   it('counts sizing only when it was worked out', async () => {

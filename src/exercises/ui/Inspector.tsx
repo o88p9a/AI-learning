@@ -1,6 +1,8 @@
+import { DrillButton } from '../../components/drill/DrillDown'
 import { Tldr } from '../../components/Tldr'
 import { settingKey, toggle } from '../engine'
 import type { Design, Exercise } from '../types'
+import { partTopic } from './InsideView'
 
 interface Props {
   exercise: Exercise
@@ -22,6 +24,7 @@ export function Inspector({ exercise, design, selected, onChange }: Props) {
       <p>
         <strong>Trade-off</strong> {part.tradeoff}
       </p>
+      <DrillButton topic={partTopic(exercise, part)}>Look inside</DrillButton>
       {placed &&
         part.settings?.map((setting) => {
           const key = settingKey(part, setting)

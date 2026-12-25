@@ -1,5 +1,6 @@
 import source from '../samples/streamWithFallback.ts?raw'
 import { CACHE_READ, callCost, count, dollars, duration, percent, SPEED } from '../numbers'
+import { insideSupportChat } from './inside/supportChat'
 import type { Exercise } from '../types'
 
 const REQUESTS = 1_000_000
@@ -154,6 +155,7 @@ export const supportChat: Exercise = {
       tradeoff: 'It smooths out bursts by making requests wait.',
     },
   ],
+  inside: insideSupportChat,
   wires: [
     { from: 'browser', to: 'limiter' },
     { from: 'limiter', to: 'api' },

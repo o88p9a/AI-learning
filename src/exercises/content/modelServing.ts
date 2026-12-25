@@ -1,5 +1,6 @@
 import source from '../samples/pickReplica.ts?raw'
 import { count, dollars, duration, percent } from '../numbers'
+import { insideModelServing } from './inside/modelServing'
 import type { DesignView, Exercise } from '../types'
 
 const PEAK = 60
@@ -213,6 +214,7 @@ export const modelServing: Exercise = {
       tradeoff: 'One more system to run, for a hit rate near zero here.',
     },
   ],
+  inside: insideModelServing,
   wires: [
     { from: 'clients', to: 'admission' },
     { from: 'admission', to: 'balancer' },

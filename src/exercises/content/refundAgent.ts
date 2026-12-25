@@ -1,5 +1,6 @@
 import source from '../samples/refundTool.ts?raw'
 import { callCost, count, dollars, duration, percent } from '../numbers'
+import { insideRefundAgent } from './inside/refundAgent'
 import type { Exercise } from '../types'
 
 const LARGEST_ORDER = 2_000
@@ -159,6 +160,7 @@ export const refundAgent: Exercise = {
       tradeoff: 'Each handover repeats the context: about 4 times the tokens for a job one agent can do.',
     },
   ],
+  inside: insideRefundAgent,
   wires: [
     { from: 'chat', to: 'loop' },
     { from: 'loop', to: 'model' },
