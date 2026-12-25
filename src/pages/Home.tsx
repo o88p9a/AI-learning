@@ -14,6 +14,7 @@ export function Home() {
       </p>
       <SystemMap />
       <LessonStatus />
+      <DesignExercises />
       <SavedProgress />
     </div>
   )
@@ -46,6 +47,25 @@ function SystemMap() {
           </div>
         </div>
       </div>
+    </section>
+  )
+}
+
+function DesignExercises() {
+  return (
+    <section className="status">
+      <div>
+        <h2>Design AI systems</h2>
+        <p>
+          Six exercises from easy to hard. Build each system on a live board, meet its targets for
+          speed, cost and quality, and then break it.
+        </p>
+      </div>
+      <p>
+        <a className="button" href="#/design">
+          Open the exercises
+        </a>
+      </p>
     </section>
   )
 }

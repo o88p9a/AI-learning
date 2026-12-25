@@ -36,5 +36,6 @@ If Pages was off during a push, the deploy job fails. Turn it on and re-run that
 - `src/lib/progress.ts`: saved progress and its storage backend
 - `src/lessons/attention/`: the lesson, its toy model, figures and questions
 - `src/lessons/attention/examples/`: the code shown in the lesson (TypeScript is tested in CI, Python is not)
+- `src/exercises/`: the system design exercises. Each file in `content/` is one exercise with its simulator, and `samples/` holds the code it shows
 - `src/components/Quiz.tsx`: the quiz, reusable by later lessons
 - `docs/persistence.md`: the options compared for saving progress
