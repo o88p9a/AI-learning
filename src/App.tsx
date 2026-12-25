@@ -1,5 +1,6 @@
 import { Suspense, useEffect } from 'react'
 import { DrillDownProvider } from './components/drill/DrillDown'
+import { CourseMenu } from './components/CourseMenu'
 import { findLesson } from './lessons/registry'
 import { useHashRoute } from './lib/useHashRoute'
 import { Home } from './pages/Home'
@@ -23,6 +24,7 @@ export function App() {
         <a className="site-name" href="#/">
           AI Learning
         </a>
+        <CourseMenu current={lesson} />
       </header>
       <main>
         {lesson ? (

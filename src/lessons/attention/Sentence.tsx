@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
+import { usePairDrill } from './calculations'
 import { isStrong, percent } from './format'
 import type { Ending, HeadId } from './toyModel'
 import { HEADS } from './toyModel'
@@ -55,7 +56,9 @@ export function Tokens({ state }: { state: AttentionState }) {
         className={`token ${isStrong(weight) ? 'strong' : ''} ${future ? 'future' : ''}`}
         style={{ '--w': weight }}
         aria-pressed={i === focus}
-        title={future ? `${token}: not visible to “${tokens[focus]}”` : `${token}: ${percent(weight)}`}
+        title={
+          future ? `${token}: not visible to “${tokens[focus]}”` : `${token}: ${percent(weight)}`
+        }
         onClick={() => setFocus(i)}
       >
         {token}
@@ -78,7 +81,12 @@ export function SentenceBar({ state }: { state: AttentionState }) {
 
   return (
     <div className="sentence-bar">
-      <div className="sentence-scroll" ref={bar} role="group" aria-label="Choose the token that is attending">
+      <div
+        className="sentence-scroll"
+        ref={bar}
+        role="group"
+        aria-label="Choose the token that is attending"
+      >
         <Tokens state={state} />
       </div>
     </div>
@@ -165,16 +173,24 @@ export function Readout({ state }: { state: AttentionState }) {
     .sort((a, b) => b.weight - a.weight)
   const even = visible.length > 1 && Math.max(...visible) - Math.min(...visible) < 0.001
 
+  const openPair = usePairDrill(state)
+  const strongest = row.indexOf(Math.max(...row))
+
   return (
-    <p className="readout" role="status">
-      {focus === 0
-        ? `“${tokens[0]}” comes first, so it can only attend to itself.`
-        : even
-          ? `“${tokens[focus]}” asks nothing in this head, so its attention spreads evenly over ${visible.length} tokens.`
-          : `“${tokens[focus]}” attends to ${top
-              .slice(0, 3)
-              .map((entry) => `${entry.token} ${percent(entry.weight)}`)
-              .join(', ')}.`}
-    </p>
+    <div className="readout">
+      <p role="status">
+        {focus === 0
+          ? `“${tokens[0]}” comes first, so it can only attend to itself.`
+          : even
+            ? `“${tokens[focus]}” asks nothing in this head, so its attention spreads evenly over ${visible.length} tokens.`
+            : `“${tokens[focus]}” attends to ${top
+                .slice(0, 3)
+                .map((entry) => `${entry.token} ${percent(entry.weight)}`)
+                .join(', ')}.`}
+      </p>
+      <button type="button" className="chip drillable" onClick={() => openPair(focus, strongest)}>
+        See how {percent(row[strongest] ?? 0)} is calculated
+      </button>
+    </div>
   )
 }

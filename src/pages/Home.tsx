@@ -1,91 +1,88 @@
 import { useState, type ChangeEvent } from 'react'
 import { useProgress, useProgressStore } from '../components/ProgressContext'
-import { LESSONS, type Lesson } from '../lessons/registry'
-import { bestAttempt, lessonProgress } from '../lib/progress'
+import { PATH, PATH_LESSONS } from '../lessons/path'
+import { findLesson, LESSONS, type Lesson } from '../lessons/registry'
+import { bestAttempt, lessonProgress, type Progress } from '../lib/progress'
+import { SystemMap } from './SystemMap'
 
 export function Home() {
+  const { progress } = useProgress()
+  const started = LESSONS.some((lesson) => lessonProgress(progress, lesson.id).sections.length > 0)
+  const next = LESSONS.find((lesson) => readCount(progress, lesson) < lesson.sections.length)
+
   return (
     <div className="page">
-      <h1 className="home-title">How AI systems work, from the inside</h1>
+      <h1 className="home-title">Learn how AI systems work, from zero</h1>
       <p className="home-intro">
-        Interactive lessons for engineers. Each one opens a component, lets you change its inputs,
-        and checks what you understood. This is how the pieces fit together, and where each lesson
-        belongs.
+        {PATH_LESSONS.length} interactive lessons for software engineers, from “What is an LLM?” to
+        agents in production. Each concept starts with a TL;DR and an example, then lets you try it.
       </p>
+      {next && (
+        <a className="button home-next" href={`#/${next.id}`}>
+          {started ? 'Continue with' : 'Start with'} “{next.title}”
+        </a>
+      )}
       <SystemMap />
-      {LESSONS.map((lesson) => (
-        <LessonStatus key={lesson.id} lesson={lesson} />
-      ))}
+      <LearningPath />
       <SavedProgress />
     </div>
   )
 }
 
-function SystemMap() {
+const readCount = (progress: Progress, lesson: Lesson): number => {
+  const read = lessonProgress(progress, lesson.id).sections
+  return lesson.sections.filter((section) => read.includes(section.id)).length
+}
+
+function LearningPath() {
   return (
-    <section className="map" aria-label="Course map">
-      <div className="map-harness">
-        <div className="map-text">
-          <h2>Agent harness</h2>
-          <p>Runs the loop: builds the prompt, calls the model, executes tools, repeats.</p>
-          <p className="planned">Lessons planned</p>
-        </div>
-        <div className="map-inner">
-          <div className="map-box">
-            <h2>Retrieval (RAG)</h2>
-            <p>Finds passages worth reading and puts them in the prompt.</p>
-            <p className="planned">Lessons planned</p>
+    <section className="path-list" aria-labelledby="path-title">
+      <h2 id="path-title">The learning path</h2>
+      {PATH.map((stage) => (
+        <section key={stage.id} className="stage">
+          <div>
+            <h3>{stage.title}</h3>
+            <p>{stage.summary}</p>
           </div>
-          <div className="map-link" aria-hidden="true">
-            <span>context</span>
-          </div>
-          <div className="map-box map-model">
-            <h2>Language model</h2>
-            <p>Reads every token so far and predicts the next one.</p>
-            <a className="button" href="#/attention">
-              Open “How attention works”
-            </a>
-          </div>
-        </div>
-      </div>
+          <ol>
+            {stage.lessons.map((entry) => {
+              const lesson = findLesson(entry.id)
+              return (
+                <li key={entry.id} className={lesson ? undefined : 'planned'}>
+                  <span className="lesson-number">{PATH_LESSONS.indexOf(entry) + 1}</span>
+                  <div>
+                    {lesson ? (
+                      <a href={`#/${entry.id}`}>{entry.title}</a>
+                    ) : (
+                      <span>{entry.title}</span>
+                    )}
+                    <p>{entry.summary}</p>
+                    <p className="lesson-status">
+                      {lesson ? <Status lesson={lesson} /> : 'Planned'}
+                    </p>
+                  </div>
+                </li>
+              )
+            })}
+          </ol>
+        </section>
+      ))}
     </section>
   )
 }
 
-function LessonStatus({ lesson }: { lesson: Lesson }) {
-  const saved = lessonProgress(useProgress().progress, lesson.id)
-  const best = bestAttempt(saved)
-  const latest = saved.attempts.at(-1)
-  const visited = lesson.sections.filter((section) => saved.sections.includes(section.id)).length
-
+function Status({ lesson }: { lesson: Lesson }) {
+  const { progress } = useProgress()
+  const read = readCount(progress, lesson)
+  const total = lesson.sections.length
+  const best = bestAttempt(lessonProgress(progress, lesson.id))
+  if (read === 0 && !best) return `${total} sections, not started`
   return (
-    <section className="status">
-      <div>
-        <h2>{lesson.title}</h2>
-        <p>
-          {visited === 0
-            ? 'You have not started this lesson yet.'
-            : `You have read ${visited} of ${lesson.sections.length} sections.`}
-        </p>
-        {best && latest && (
-          <p>
-            Best quiz score {best.score} of {best.total}, latest {latest.score} of {latest.total},{' '}
-            {saved.attempts.length} {saved.attempts.length === 1 ? 'attempt' : 'attempts'}.
-          </p>
-        )}
-      </div>
-      <ol className="section-list">
-        {lesson.sections.map((section) => {
-          const done = saved.sections.includes(section.id)
-          return (
-            <li key={section.id} className={done ? 'done' : undefined}>
-              <a href={`#/${lesson.id}/${section.id}`}>{section.title}</a>
-              {done && <span className="visually-hidden"> (read)</span>}
-            </li>
-          )
-        })}
-      </ol>
-    </section>
+    <>
+      <meter min={0} max={total} value={read} aria-label="Sections read" />
+      {read} of {total} sections read
+      {best && `, best quiz score ${best.score} of ${best.total}`}
+    </>
   )
 }
 
