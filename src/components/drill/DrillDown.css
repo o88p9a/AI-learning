@@ -75,6 +75,7 @@
 }
 
 .drill-level {
+  grid-auto-rows: max-content;
   position: absolute;
   inset: 0;
   display: grid;

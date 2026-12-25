@@ -1,7 +1,9 @@
 import { createContext, useContext, useEffect, type ReactNode } from 'react'
 import { useHashRoute } from '../../lib/useHashRoute'
-import { findLesson, QUIZ_SECTION, type Lesson } from '../../lessons/registry'
+import { PATH, PATH_LESSONS } from '../../lessons/path'
+import { findLesson, LESSONS, QUIZ_SECTION, type Lesson } from '../../lessons/registry'
 import { useProgressStore } from '../ProgressContext'
+import { SectionList } from '../SectionList'
 import { Quiz, type QuizQuestion } from '../Quiz'
 import { Tldr } from '../Tldr'
 
@@ -31,6 +33,8 @@ export function LessonPage({ id, hero, tldr, example, bar, questions, children }
   if (!lesson) throw new Error(`Lesson "${id}" is not registered`)
   useReadingProgress(lesson)
   useSectionScroll()
+  const number = PATH_LESSONS.findIndex((entry) => entry.id === id) + 1
+  const stage = PATH.find(({ lessons }) => lessons.some((entry) => entry.id === id))
 
   return (
     <LessonContext value={lesson}>
@@ -38,6 +42,9 @@ export function LessonPage({ id, hero, tldr, example, bar, questions, children }
         <div className="hero">
           <div className="page">
             <h1>{lesson.title}</h1>
+            <p className="lesson-place">
+              Lesson {number} of {PATH_LESSONS.length}, in “{stage?.title}”
+            </p>
             {hero}
           </div>
         </div>
@@ -45,6 +52,10 @@ export function LessonPage({ id, hero, tldr, example, bar, questions, children }
         <div className="page">
           <div className="intro">
             <Tldr example={example}>{tldr}</Tldr>
+            <details className="outline">
+              <summary>In this lesson: {lesson.sections.length} sections</summary>
+              <SectionList lesson={lesson} />
+            </details>
           </div>
           {children}
           <section className="lesson-section" id={QUIZ_SECTION.id}>
@@ -67,9 +78,34 @@ export function LessonPage({ id, hero, tldr, example, bar, questions, children }
               />
             </div>
           </section>
+          <LessonLinks id={id} />
         </div>
       </article>
     </LessonContext>
+  )
+}
+
+/** The closest lessons before and after this one that can be opened. */
+function LessonLinks({ id }: { id: string }) {
+  const index = LESSONS.findIndex((lesson) => lesson.id === id)
+  const previous = LESSONS[index - 1]
+  const next = LESSONS[index + 1]
+  return (
+    <nav className="lesson-links" aria-label="Lessons before and after">
+      {next && (
+        <a className="button" href={`#/${next.id}`}>
+          Next: {next.title}
+        </a>
+      )}
+      {previous && (
+        <a className="button quiet" href={`#/${previous.id}`}>
+          Previous: {previous.title}
+        </a>
+      )}
+      <a className="button quiet" href="#/">
+        See the whole path
+      </a>
+    </nav>
   )
 }
 

@@ -127,3 +127,9 @@ Check every figure at 360 px wide. Stack or turn a diagram instead of shrinking 
 only the table scrolls.
 
 `npm run check` renders every lesson and fails if a listed section is missing or has no TL;DR.
+
+## Pages beside the lessons
+
+The trends page and similar pages are listed in `src/pages/pages.ts`. Add an entry with an id, a
+title, a summary and a lazy component, and it gets its address (`#/id`), a place in the menu and a
+section on the home page.
