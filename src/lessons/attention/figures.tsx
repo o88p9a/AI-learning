@@ -7,7 +7,7 @@ import {
   type Matrix,
   type Vector,
 } from '../../lib/attention'
-import { bytes, number, percent } from './format'
+import { bytes, isStrong, number, percent } from './format'
 import { Choice, ENDINGS } from './Sentence'
 import { embed, FEATURES, HEAD_DIMS, HEADS, sentence, type HeadId } from './toyModel'
 import type { AttentionState } from './useAttention'
@@ -321,7 +321,7 @@ export function MaskFigure({ state }: { state: AttentionState }) {
                   ) : (
                     <td
                       key={j}
-                      className={weight > 0.45 ? 'strong' : undefined}
+                      className={isStrong(weight) ? 'strong' : undefined}
                       style={{ '--w': weight }}
                       title={`${token} to ${tokens[j]}: ${percent(weight)}`}
                     >
@@ -418,7 +418,7 @@ export function HeadsFigure({ state }: { state: AttentionState }) {
               return (
                 <span
                   key={i}
-                  className={`token ${weight > 0.45 ? 'strong' : ''} ${i > focus ? 'future' : ''}`}
+                  className={`token ${isStrong(weight) ? 'strong' : ''} ${i > focus ? 'future' : ''}`}
                   style={{ '--w': weight }}
                   title={`${token}: ${percent(weight)}`}
                 >

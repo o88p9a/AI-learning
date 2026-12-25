@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { percent } from './format'
+import { isStrong, percent } from './format'
 import type { Ending, HeadId } from './toyModel'
 import { HEADS } from './toyModel'
 import type { AttentionState } from './useAttention'
@@ -52,7 +52,7 @@ export function Tokens({ state }: { state: AttentionState }) {
         // Tokens repeat, and their position is their identity.
         key={i}
         type="button"
-        className={`token ${weight > 0.45 ? 'strong' : ''} ${future ? 'future' : ''}`}
+        className={`token ${isStrong(weight) ? 'strong' : ''} ${future ? 'future' : ''}`}
         style={{ '--w': weight }}
         aria-pressed={i === focus}
         title={future ? `${token}: not visible to “${tokens[focus]}”` : `${token}: ${percent(weight)}`}
