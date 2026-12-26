@@ -34,7 +34,7 @@ const PARTS = {
     id: 'retrieval',
     name: 'Retrieval',
     text: 'Searches your documents for relevant passages and adds them to the prompt, so the model can answer from facts it was never trained on.',
-    lessons: ['rag', 'rag-chunking', 'rag-search'],
+    lessons: ['rag', 'knowledge-base', 'rag-chunking', 'rag-search'],
   },
   tools: {
     id: 'tools',

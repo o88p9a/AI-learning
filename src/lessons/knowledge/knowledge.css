@@ -1,0 +1,412 @@
+/* Shared by the knowledge base lessons. Everything stacks on phones. */
+
+.kb-builder {
+  display: grid;
+  gap: 2rem;
+}
+
+.kb-builder > div {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.kb-builder h4 {
+  margin: 0;
+  font-size: 1.1875rem;
+}
+
+.kb-steps,
+.kb-answers,
+.kb-forms,
+.kb-parts,
+.kb-events {
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.kb-steps li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.kb-steps label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  gap: 0 0.75rem;
+  min-height: 2.75rem;
+  padding-block: 0.3rem;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.kb-steps input {
+  grid-row: 1 / span 2;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin: 0.05rem 0 0;
+}
+
+.kb-answers button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 0.75rem;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--control-line);
+  border-radius: 8px;
+  background: transparent;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.kb-answers button:hover,
+:is(.kb-cards, .kb-forms, .kb-parts, .kb-record) button.card-row:not([aria-pressed='true']):hover {
+  background: var(--sunken);
+}
+
+.kb-answers button > .llm-soft {
+  grid-column: 1;
+}
+
+.kb-badge {
+  grid-area: 1 / 2 / span 2;
+  padding: 0.15rem 0.6rem;
+  border: 2px solid var(--state);
+  border-radius: 6px;
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
+.kb-badge.good {
+  --state: var(--right);
+}
+
+.kb-badge.bad {
+  --state: var(--wrong);
+}
+
+/* The hero is dark in both colour schemes, so the state colours have to be the light ones. */
+.hero :is(.kb-badge, .kb-light) {
+  --right: #6fcf8f;
+  --wrong: #ff9a90;
+}
+
+.kb-text mark {
+  padding: 0.05rem 0.2rem;
+  border-radius: 4px;
+  background: var(--weight);
+  color: var(--on-weight);
+}
+
+.kb-before span,
+.kb-after span {
+  margin-right: 0.4em;
+  font-weight: 650;
+}
+
+.kb-before {
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--wrong);
+}
+
+.kb-after {
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--right);
+}
+
+.kb-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.kb-cards button.card-row,
+.kb-forms .card-row,
+.kb-parts .card-row {
+  gap: 0.2rem;
+  line-height: 1.4;
+}
+
+/* On a card the plus sits in the corner instead of after the last line. */
+:is(.kb-forms, .kb-parts, .kb-record) .card-row.drillable {
+  position: relative;
+  padding-right: 2.75rem;
+}
+
+:is(.kb-forms, .kb-parts, .kb-record) .card-row.drillable::after {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+}
+
+.kb-forms {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.kb-forms .card-row {
+  height: 100%;
+  align-content: start;
+}
+
+.kb-questions .covered {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.kb-questions .nowhere {
+  outline: 1px dashed var(--control-line);
+  outline-offset: -1px;
+  background: transparent;
+}
+
+.kb-parts dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 0.35rem 1.25rem;
+}
+
+.kb-parts dt {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 56rem) {
+  .kb-builder {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .kb-parts dl > div {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+  }
+}
+
+/* Lesson: connecting the sources */
+
+.kb-translate {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.5rem 2.5rem;
+}
+
+.kb-translate > div {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.kb-translate h4 {
+  margin: 0;
+}
+
+.kb-record {
+  display: grid;
+  gap: 0.35rem;
+  list-style: none;
+}
+
+.kb-record .card-row {
+  grid-template-columns: 5rem minmax(0, 1fr);
+  min-height: 2.75rem;
+  padding-block: 0.5rem;
+  line-height: 1.4;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.kb-record .card-row.drillable::after {
+  top: 0.65rem;
+}
+
+.hero .kb-payload {
+  background: #3d2660;
+}
+
+.kb-events li {
+  --state: var(--right);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.1rem 1rem;
+  padding: 0.6rem 0.9rem;
+  border-left: 5px solid var(--state);
+  border-radius: 6px;
+  background: var(--sunken);
+}
+
+.kb-events .late {
+  --state: var(--value);
+}
+
+.kb-events .never {
+  --state: var(--wrong);
+}
+
+.kb-events .llm-soft {
+  flex-basis: 100%;
+}
+
+/* Lesson: cleaning and structuring */
+
+.kb-claims .card-row {
+  min-height: 2.75rem;
+}
+
+.kb-grid {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.kb-grid i {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: var(--sunken);
+}
+
+.kb-grid .on {
+  background: color-mix(in oklab, var(--accent) 55%, var(--surface));
+}
+
+.kb-grid .target {
+  outline: 3px solid var(--key);
+  outline-offset: 1px;
+}
+
+.kb-tree,
+.kb-tree ul {
+  display: grid;
+  gap: 0.35rem;
+  list-style: none;
+}
+
+.kb-tree ul {
+  margin: 0.35rem 0 0.35rem 1rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--line);
+}
+
+.kb-tree button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.75rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--control-line);
+  border-radius: 6px;
+  background: transparent;
+  text-align: left;
+}
+
+.kb-tree .good {
+  border-color: var(--right);
+  box-shadow: inset 5px 0 var(--right);
+}
+
+.kb-tree .bad {
+  border-color: var(--wrong);
+  box-shadow: inset 5px 0 var(--wrong);
+}
+
+@media (max-width: 30rem) {
+  .kb-grid {
+    grid-template-columns: repeat(16, minmax(0, 1fr));
+  }
+}
+
+/* Lesson: testing and maintaining */
+
+.kb-board {
+  display: grid;
+  gap: 0.4rem;
+  list-style: none;
+}
+
+.kb-board button {
+  display: grid;
+  grid-template-columns: repeat(3, auto) minmax(0, 1fr);
+  gap: 0.15rem 1.25rem;
+  width: 100%;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--control-line);
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: inset 5px 0 var(--state);
+  line-height: 1.4;
+  text-align: left;
+}
+
+.kb-board button:hover {
+  background: var(--sunken);
+}
+
+.kb-board .good {
+  --state: var(--right);
+}
+
+.kb-board .bad {
+  --state: var(--wrong);
+}
+
+.kb-board b {
+  grid-column: 1 / -1;
+}
+
+.kb-board .kb-action {
+  grid-column: 4;
+  font-weight: 650;
+  text-align: right;
+}
+
+.kb-launch {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.5rem 3rem;
+}
+
+.kb-launch h4 {
+  margin: 0 0 0.25rem;
+}
+
+.kb-launch ul {
+  list-style: none;
+}
+
+.kb-launch li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.4;
+}
+
+.kb-launch li > a {
+  padding-block: 0.6rem;
+}
+
+@media (max-width: 30rem) {
+  .kb-board button {
+    grid-template-columns: repeat(2, auto);
+    justify-content: start;
+  }
+
+  .kb-board .kb-action {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+}
