@@ -1,10 +1,12 @@
 # Accounts
 
 Learners can sign in to have their scores on every device and to see their study sessions. It is
-optional, and off until you connect a free [Supabase](https://supabase.com) project. Without one, the
-site shows no trace of it.
+optional, and runs on a free [Supabase](https://supabase.com) project, which `src/account/config.ts`
+names. Without a project, the site shows no trace of accounts.
 
-## Switch it on
+## Set up a project
+
+This is done for the live site. A fork needs its own project, or its learners end up in this one.
 
 About ten minutes. Learners then sign in with an email address and a password.
 
@@ -16,12 +18,9 @@ About ten minutes. Learners then sign in with an email address and a password.
    email** off, and set the minimum password length to 8. Confirming needs a mail service, see below.
 4. Open **Connect** and copy the project URL and the publishable key (`sb_publishable_…`). Both are
    public. Never use the secret key here.
-5. In this repository, open **Settings > Secrets and variables > Actions > Variables** and add
-   `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`.
-6. In **Actions > Deploy to GitHub Pages**, choose **Run workflow**. "Sign in" then appears at the top
-   of the site.
+5. Put both in `src/account/config.ts` and merge it. "Sign in" appears at the top of the site.
 
-To switch accounts off again, delete the two variables and deploy.
+To switch accounts off, set `PROJECT` in that file to `null`.
 
 ## A forgotten password
 
@@ -120,4 +119,5 @@ level security, or the site cannot use them or everyone can. `src/account/schema
 migrations in a small Postgres and checks who can reach what.
 
 To try the whole thing locally, run `npx supabase init` and `npx supabase start` in a copy of the
-repository (needs Docker), and put the two values it prints in `.env.local`.
+repository (needs Docker), and put the two values it prints in `.env.local`, as `VITE_SUPABASE_URL` and
+`VITE_SUPABASE_PUBLISHABLE_KEY`. Without that, `npm run dev` uses the live project.
