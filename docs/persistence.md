@@ -40,7 +40,7 @@ Details behind the table:
   site does not have.
 - **Supabase** is built to be called from a browser with a public key, so it works from GitHub Pages.
   Access rules on the database then do all the protecting. Its free plan includes the database and
-  sign-in with Google, Facebook and GitHub, for 50,000 monthly users and 500 MB
+  sign-in, with passwords or accounts such as Google, for 50,000 monthly users and 500 MB
   ([pricing](https://supabase.com/pricing)).
 
 ## How the code is split

@@ -1,5 +1,5 @@
 import { localStorageBackend, PROGRESS_KEY, type ProgressStore } from '../lib/progress'
-import type { AccountApi, Learner, Provider } from './api'
+import type { AccountApi, Learner, Provider, SignInOptions } from './api'
 import type { Redirect } from './redirect'
 import { SessionLog, version, type StudySession } from './study'
 import { AccountSync, type SyncStatus } from './sync'
@@ -52,8 +52,24 @@ export class Account {
     if (redirect?.kind === 'failed') this.failSignIn()
   }
 
-  async providers(): Promise<Provider[]> {
-    return (await this.connect()).providers()
+  async options(): Promise<SignInOptions> {
+    return (await this.connect()).options()
+  }
+
+  /** Resolves to false when the learner first has to open the link in an email. */
+  async signUp(email: string, password: string): Promise<boolean> {
+    const learner = await (await this.connect()).signUp(email, password)
+    if (learner) this.enter(learner)
+    return learner !== null
+  }
+
+  async signInWithPassword(email: string, password: string): Promise<void> {
+    this.enter(await (await this.connect()).signInWithPassword(email, password))
+  }
+
+  async changePassword(current: string, next: string): Promise<void> {
+    if (this.state.kind !== 'member' || !this.state.learner.email) return
+    await (await this.connect()).changePassword(this.state.learner.email, current, next)
   }
 
   async signIn(provider: Provider): Promise<void> {
@@ -133,7 +149,7 @@ export class Account {
     }
   }
 
-  private failSignIn(notice = 'Signing in did not work. Try again, or use another way to sign in.'): void {
+  private failSignIn(notice = 'Signing in did not work. If you have just confirmed your email address, sign in with your password.'): void {
     // Someone who was signed in already still is.
     if (this.state.kind !== 'member') this.set({ kind: 'guest', notice })
   }
@@ -188,9 +204,14 @@ function rememberedLearner(): Learner | null {
   try {
     const saved: unknown = JSON.parse(localStorage.getItem(LEARNER_KEY) ?? 'null')
     if (typeof saved !== 'object' || saved === null) return null
-    const { id, name, email } = saved as Record<string, unknown>
+    const { id, name, email, hasPassword } = saved as Record<string, unknown>
     if (typeof id !== 'string' || typeof name !== 'string') return null
-    return { id, name, email: typeof email === 'string' ? email : undefined }
+    return {
+      id,
+      name,
+      email: typeof email === 'string' ? email : undefined,
+      hasPassword: hasPassword === true,
+    }
   } catch {
     return null
   }
