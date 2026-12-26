@@ -1,5 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
 
+// These tests are not about accounts, so they leave the live account service alone.
+test.beforeEach(({ page }) => page.route('https://*.supabase.co/**', (route) => route.abort()))
+
 /** Everything the browser complains about while a page is open. */
 function complaints(page: Page) {
   const list: string[] = []
