@@ -66,20 +66,20 @@ export function BuilderFigure() {
         },
       ]}
     >
-      <div className="split">
+      <div className="llm-split">
         <div>
           {PARTS.map((p) => (
             <Toggle key={p.id} label={p.label} checked={on[p.id] ?? false} onChange={(v) => setOn({ ...on, [p.id]: v })} />
           ))}
         </div>
-        <p className="paper">
+        <p className="llm-paper">
           Write an apology for today’s outage.
           {PARTS.filter((p) => on[p.id]).map((p) => (
             <span key={p.id}>{`\n\n${p.text}`}</span>
           ))}
         </p>
       </div>
-      <div role="status" className={`result ${missing.length === 0 ? 'good' : ''}`}>
+      <div role="status" className={`llm-result ${missing.length === 0 ? 'good' : ''}`}>
         {missing.length === 0 ? (
           <p>A new colleague could do this without asking a question. That is the test.</p>
         ) : (
@@ -87,7 +87,7 @@ export function BuilderFigure() {
             <p>
               <strong>Left to guesswork:</strong>
             </p>
-            <ul className="plain-list">
+            <ul className="llm-plain-list">
               {missing.map((p) => (
                 <li key={p.id}>{p.gap}</li>
               ))}
@@ -135,7 +135,7 @@ export function FewShotFigure() {
         {
           title: 'Choosing good examples',
           content: (
-            <ul className="plain-list">
+            <ul className="llm-plain-list">
               <li>Three to five are usually enough.</li>
               <li>Cover the awkward cases, not five easy ones.</li>
               <li>Vary what should vary. If all examples are short, all answers will be short.</li>
@@ -148,7 +148,7 @@ export function FewShotFigure() {
     >
       <Pick label="Review to judge" options={few.queries.map((q, value) => ({ value, label: q.review }))} value={index} onChange={setIndex} />
       <Slider label="Examples in the prompt" shown={String(shots)} value={shots} min={0} max={3} onChange={setShots} />
-      <p className="paper">
+      <p className="llm-paper">
         {few.shots.slice(0, shots).map(([text, label]) => `Review: ${text}\nSentiment: ${label}\n\n`).join('')}
         {`Review: ${query.review}\nSentiment:`}
         <span className="new">{` ${visible(next[0]![0])}`}</span>
@@ -183,7 +183,7 @@ export function ChainFigure() {
         {
           title: 'Common shapes',
           content: (
-            <table className="table">
+            <table className="llm-table">
               <tbody>
                 <tr><th scope="row">Chain</th><td>Each step uses the previous result. Extract, judge, write.</td></tr>
                 <tr><th scope="row">Route</th><td>First decide the type of request, then use a prompt made for it.</td></tr>
@@ -216,15 +216,15 @@ export function ChainFigure() {
       {split ? (
         <ol className="cards">
           {CHAIN.map((step, i) => (
-            <li key={step.name} className={`card-row ${i > broken ? 'off' : ''}`}>
+            <li key={step.name} className={`card-row ${i > broken ? 'llm-off' : ''}`}>
               <span>
                 <strong>{step.name}</strong>
                 <br />
-                <span className="soft">In:</span> {step.input}
+                <span className="llm-soft">In:</span> {step.input}
                 <br />
-                <span className="soft">Out:</span> {step.output}
+                <span className="llm-soft">Out:</span> {step.output}
                 <br />
-                <span className={i === broken ? 'bad-text' : i < broken ? 'good-text' : 'soft'}>
+                <span className={i === broken ? 'bad-text' : i < broken ? 'good-text' : 'llm-soft'}>
                   {i === broken ? 'Check fails: ' : i < broken ? 'Check passed: ' : 'Not run: '}
                   {step.check}
                 </span>
@@ -237,13 +237,13 @@ export function ChainFigure() {
           <span>
             <strong>Extract, judge and write</strong>
             <br />
-            <span className="soft">In:</span> Contract, 40 pages
+            <span className="llm-soft">In:</span> Contract, 40 pages
             <br />
-            <span className="soft">Out:</span> Summary for the legal team
+            <span className="llm-soft">Out:</span> Summary for the legal team
           </span>
         </p>
       )}
-      <p className={`result ${split ? 'good' : 'bad'}`} role="status">
+      <p className={`llm-result ${split ? 'good' : 'bad'}`} role="status">
         {split
           ? `You catch the mistake at “${CHAIN[broken]!.name}”, before later steps build on it, and you know which prompt to fix.`
           : 'You see a wrong summary. It does not tell you which part went wrong.'}
@@ -295,7 +295,7 @@ export function GrammarFigure() {
                 The schema guarantees the shape. If the message is about shipping and only billing, bug and other are
                 allowed, the model must choose one of them.
               </p>
-              <ul className="plain-list">
+              <ul className="llm-plain-list">
                 <li>Offer a way out, such as “other” or “unknown”.</li>
                 <li>Put a “reason” field before the verdict, so the model works it out first.</li>
                 <li>Still check business rules in code: does this order exist?</li>
@@ -307,12 +307,12 @@ export function GrammarFigure() {
       ]}
     >
       <Toggle label="Enforce the schema" checked={enforced} onChange={(v) => { setEnforced(v); setStep(0) }} />
-      <p className="paper">
+      <p className="llm-paper">
         {GRAMMAR.slice(0, step).map((g) => g.want).join(' ') || ' '}
         {!done && ' …'}
       </p>
       {done ? (
-        <p className="result good">Valid by construction. No parsing error is possible.</p>
+        <p className="llm-result good">Valid by construction. No parsing error is possible.</p>
       ) : (
         <>
           <Bars
@@ -382,7 +382,7 @@ export function EvalFigure() {
         {
           title: 'Three kinds of checks',
           content: (
-            <table className="table">
+            <table className="llm-table">
               <tbody>
                 <tr><th scope="row">Code</th><td>Valid JSON, right label, under 90 words. Fast and exact, so use it wherever you can.</td></tr>
                 <tr><th scope="row">A model as judge</th><td>“Does the reply mention the refund deadline?” Good for text. Ask specific yes-or-no questions, and compare its verdicts with your own first.</td></tr>
@@ -405,7 +405,7 @@ export function EvalFigure() {
       <Pick label="Prompt" options={VERSIONS.map((v, value) => ({ value, label: v.name }))} value={index} onChange={setIndex} />
       <p>{version.change}</p>
       <Bars label="Pass rate per case" rows={CASES.map((label, i) => ({ label, size: version.pass[i]!, shown: percent(version.pass[i]!) }))} />
-      <p className={`result ${average === 1 ? 'good' : ''}`} role="status">
+      <p className={`llm-result ${average === 1 ? 'good' : ''}`} role="status">
         Average <strong>{percent(average)}</strong>.{' '}
         {CASES.filter((_, i) => previous && version.pass[i]! < previous.pass[i]!).map((c) => `“${c}” got worse, and the average alone would have hidden it.`)}
       </p>

@@ -45,14 +45,14 @@ export function BudgetFigure() {
         ))}
         {free > 0 && <span className="free" style={{ flexGrow: free }} />}
       </div>
-      <div className="split">
+      <div className="llm-split">
         {PARTS.map((p) => (
           <div key={p.id} className={`swatched ${p.className}`}>
             <Slider label={p.label} shown={grouped(sizes[p.id]!)} value={sizes[p.id]!} min={0} max={p.max} step={p.step} onChange={(v) => setSizes({ ...sizes, [p.id]: v })} />
           </div>
         ))}
       </div>
-      <p className={`result ${free >= 0 ? 'good' : 'bad'}`} role="status">
+      <p className={`llm-result ${free >= 0 ? 'good' : 'bad'}`} role="status">
         {free >= 0
           ? `${grouped(used)} tokens planned, ${grouped(free)} free.`
           : `${grouped(-free)} tokens too many. The API rejects the request, or the reply is cut off.`}
@@ -115,7 +115,7 @@ export function ResendFigure() {
       <Slider label="Turns" shown={String(turns)} value={turns} min={1} max={30} onChange={setTurns} />
       <Slider label="New tokens per turn (question and answer)" shown={grouped(perTurn)} value={perTurn} min={100} max={3000} step={100} onChange={setPerTurn} />
       <Toggle label="Use prompt caching" checked={cached} onChange={setCached} />
-      <svg className="plot" viewBox="0 0 600 150" role="img" aria-label={`From ${sent[0]} tokens on turn 1 to ${max} on turn ${turns}`}>
+      <svg className="llm-plot" viewBox="0 0 600 150" role="img" aria-label={`From ${sent[0]} tokens on turn 1 to ${max} on turn ${turns}`}>
         {sent.map((n, i) => {
           const width = 590 / turns
           const height = (n / max) * 140
@@ -212,12 +212,12 @@ export function FullFigure() {
           </li>
         )}
         {CHAT.map((message, i) => (
-          <li key={message.text} className={`card-row ${(keeps as readonly number[]).includes(i) ? '' : 'off'}`}>
+          <li key={message.text} className={`card-row ${(keeps as readonly number[]).includes(i) ? '' : 'llm-off'}`}>
             {message.text}
           </li>
         ))}
       </ul>
-      <p className="result" role="status">{note}</p>
+      <p className="llm-result" role="status">{note}</p>
     </Figure>
   )
 }
@@ -246,7 +246,7 @@ export function FocusFigure() {
           title: 'What the research shows',
           content: (
             <>
-              <ul className="plain-list">
+              <ul className="llm-plain-list">
                 <li><strong>Position matters.</strong> “Lost in the Middle” (2023) found that models used information best at the start or end of a long prompt, and worst in the middle.</li>
                 <li><strong>Length matters.</strong> Chroma tested 18 models in 2025. All became less reliable as the input grew, even on simple tasks. They called it context rot.</li>
                 <li><strong>Lookalikes hurt.</strong> In the same study, even one passage that resembles the answer lowered accuracy.</li>
@@ -291,7 +291,7 @@ export function FocusFigure() {
         label="Useful share"
         rows={[{ label: 'Useful text', size: useful, shown: percent(useful) }]}
       />
-      <p className={`result ${hasNeeded && distractors === 0 ? 'good' : 'bad'}`} role="status">
+      <p className={`llm-result ${hasNeeded && distractors === 0 ? 'good' : 'bad'}`} role="status">
         {!hasNeeded
           ? 'The answer is not in the prompt. A model may fill the gap with a typical return period.'
           : distractors > 0
@@ -361,7 +361,7 @@ export function CacheFigure() {
         {
           title: 'Common mistakes',
           content: (
-            <ul className="plain-list">
+            <ul className="llm-plain-list">
               <li>A timestamp or request id at the top of the system prompt.</li>
               <li>Tools or JSON keys in a different order each time.</li>
               <li>Personal details before the shared instructions.</li>
@@ -377,7 +377,7 @@ export function CacheFigure() {
           return (
             <li key={block.id} className="card-row cache-row">
               <span>
-                <strong>{block.label}</strong> <span className="soft">{grouped(block.tokens)}, {block.changes ? 'changes every time' : 'always the same'}</span>
+                <strong>{block.label}</strong> <span className="llm-soft">{grouped(block.tokens)}, {block.changes ? 'changes every time' : 'always the same'}</span>
                 <br />
                 <span className={hit ? 'good-text' : 'bad-text'}>{hit ? 'reused' : 'read again'}</span>
               </span>
@@ -389,7 +389,7 @@ export function CacheFigure() {
           )
         })}
       </ol>
-      <p className={`result ${reused / total > 0.9 ? 'good' : ''}`} role="status">
+      <p className={`llm-result ${reused / total > 0.9 ? 'good' : ''}`} role="status">
         <strong>{percent(reused / total)}</strong> of {compact(total)} tokens reused.
         {reused / total > 0.9 && ' Stable text first, changing text last.'}
       </p>

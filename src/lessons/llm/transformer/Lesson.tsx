@@ -222,7 +222,7 @@ export default function Transformer() {
           author="Andrej Karpathy, 4 hours"
           why="Builds and trains the exact model used in these figures. For when you want to write one yourself."
         />
-        <p className="sources">
+        <p className="llm-sources">
           Sources: <Source href="https://ar5iv.labs.arxiv.org/html/2407.21783">Llama 3</Source>,{' '}
           <Source href="https://arxiv.org/abs/2401.04088">Mixtral of Experts</Source>,{' '}
           <Source href="https://arxiv.org/abs/2412.19437">DeepSeek-V3</Source>.

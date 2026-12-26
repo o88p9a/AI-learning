@@ -170,7 +170,7 @@ export default function Prompting() {
           Store prompts in version control, review changes, and log which version produced which reply. A prompt is part
           of your program.
         </p>
-        <p className="sources">
+        <p className="llm-sources">
           Source:{' '}
           <Source href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">
             Claude prompting best practices

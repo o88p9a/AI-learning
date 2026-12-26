@@ -44,7 +44,7 @@ export function AdviceFigure() {
         {
           title: 'Why not teach facts by fine-tuning?',
           content: (
-            <ul className="plain-list">
+            <ul className="llm-plain-list">
               <li>A fact seen a few times is learned unreliably, and mixes with similar ones.</li>
               <li>Teaching facts the model did not know can make it hallucinate more, since it learns to answer beyond its knowledge.</li>
               <li>You cannot cite a source, limit access per user, or delete one fact.</li>
@@ -59,7 +59,7 @@ export function AdviceFigure() {
           <Toggle key={q.id} label={q.label} checked={on[q.id] ?? false} onChange={(v) => setOn({ ...on, [q.id]: v })} />
         ))}
       </div>
-      <div className="result" role="status">
+      <div className="llm-result" role="status">
         <p className="big">{advice.name}</p>
         <p>{advice.why}</p>
       </div>
@@ -87,7 +87,7 @@ export function CasesFigure() {
           title: 'The three compared',
           content: (
             <div className="scroll">
-              <table className="table">
+              <table className="llm-table">
                 <thead>
                   <tr><th scope="col">Question</th><th scope="col">Prompt</th><th scope="col">RAG</th><th scope="col">Fine-tuning</th></tr>
                 </thead>
@@ -118,7 +118,7 @@ export function CasesFigure() {
         },
       ]}
     >
-      <p className="soft">{index + 1} of {CASES.length}</p>
+      <p className="llm-soft">{index + 1} of {CASES.length}</p>
       <p className="big">{item.text}</p>
       <div className="row">
         {['Prompt', 'RAG', 'Fine-tuning'].map((option) => (
@@ -129,7 +129,7 @@ export function CasesFigure() {
       </div>
       <div role="status">
         {guess && (
-          <p className={`result ${guess === item.answer ? 'good' : 'bad'}`}>
+          <p className={`llm-result ${guess === item.answer ? 'good' : 'bad'}`}>
             <strong>{guess === item.answer ? 'Right.' : `${item.answer} fits better.`}</strong> {item.why}
           </p>
         )}
@@ -194,7 +194,7 @@ export function LoraFigure() {
       ]}
     >
       <Slider label="Rank" shown={String(rank)} value={rank} min={4} max={128} step={4} onChange={setRank} />
-      <svg className="plot" viewBox="0 0 600 210" role="img" aria-label={`A large frozen matrix plus two thin strips of rank ${rank}`}>
+      <svg className="llm-plot" viewBox="0 0 600 210" role="img" aria-label={`A large frozen matrix plus two thin strips of rank ${rank}`}>
         <rect x="10" y="10" width="160" height="160" rx="6" fill="var(--sunken)" stroke="var(--control-line)" />
         <text x="90" y="96" textAnchor="middle">frozen</text>
         <text x="200" y="98" textAnchor="middle">+</text>
@@ -329,7 +329,7 @@ export function OverfitFigure() {
         {
           title: 'What to do about it',
           content: (
-            <ul className="plain-list">
+            <ul className="llm-plain-list">
               <li>Stop earlier. One to three passes over the data are often enough.</li>
               <li>Add more varied examples.</li>
               <li>Use a lower rank or a lower learning rate.</li>
@@ -339,19 +339,19 @@ export function OverfitFigure() {
       ]}
     >
       <Slider label="Passes over the training data" shown={String(epoch)} value={epoch} min={0} max={10} onChange={setEpoch} />
-      <svg className="plot" viewBox="0 0 600 215" role="img" aria-label={`Training loss ${train(epoch).toFixed(2)}, held-out loss ${test(epoch).toFixed(2)}`}>
+      <svg className="llm-plot" viewBox="0 0 600 215" role="img" aria-label={`Training loss ${train(epoch).toFixed(2)}, held-out loss ${test(epoch).toFixed(2)}`}>
         <path className="axis" d="M40 8V190H595" />
         <path className="curve" d={line(train)} />
         <path className="curve-b" d={line(test)} />
         <path className="axis" strokeDasharray="4 4" d={`M${x(epoch)} 8V190`} />
-        <circle className="dot" cx={x(epoch)} cy={y(train(epoch))} r="7" />
-        <circle className="dot" cx={x(epoch)} cy={y(test(epoch))} r="7" />
+        <circle className="llm-dot" cx={x(epoch)} cy={y(train(epoch))} r="7" />
+        <circle className="llm-dot" cx={x(epoch)} cy={y(test(epoch))} r="7" />
       </svg>
       <ul className="key-list">
         <li className="part-a"><i />Loss on training examples {train(epoch).toFixed(2)}</li>
         <li className="part-c"><i />Loss on held-out examples {test(epoch).toFixed(2)}</li>
       </ul>
-      <p className={`result ${epoch >= 3 && epoch <= 5 ? 'good' : ''}`} role="status">
+      <p className={`llm-result ${epoch >= 3 && epoch <= 5 ? 'good' : ''}`} role="status">
         {epoch < 3
           ? 'Both still fall. Keep going.'
           : epoch <= 5

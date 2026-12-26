@@ -43,7 +43,7 @@ export function LayersFigure() {
           title: 'All layers at once',
           content: (
             <div className="scroll">
-              <table className="table">
+              <table className="llm-table">
                 <thead>
                   <tr>
                     <th scope="col">Layer</th>
@@ -57,7 +57,7 @@ export function LayersFigure() {
                       <td>{i}</td>
                       {(row as [string, number][]).slice(0, 2).map(([token, p]) => (
                         <td key={token}>
-                          {visible(token)} <span className="soft">{percent(p)}</span>
+                          {visible(token)} <span className="llm-soft">{percent(p)}</span>
                         </td>
                       ))}
                     </tr>
@@ -175,7 +175,7 @@ export function LayerFigure() {
         onChange={setFocus}
       />
       <svg
-        className="plot"
+        className="llm-plot"
         viewBox="0 0 600 210"
         role="img"
         aria-label={`${WORDS[focus]} reads ${WORDS.filter((_, i) => reads(i)).join(', ')}`}
@@ -260,7 +260,7 @@ export function StreamFigure() {
         label="Contents of the stream"
         rows={FEATURES.map((label, i) => ({ label, size: totals[i] ?? 0, shown: (totals[i] ?? 0).toFixed(1) }))}
       />
-      <p className="result" role="status">
+      <p className="llm-result" role="status">
         <strong>{addition.name}:</strong> {addition.note}
       </p>
       <div className="row">
@@ -330,7 +330,7 @@ export function NeuronFigure() {
         {Number(first)} + {Number(last)} − {bias} = {String(sum).replace('-', '−')}, after the filter:{' '}
         <strong>{active}</strong>
       </p>
-      <p className={`result ${active > 0 ? 'good' : ''}`} role="status">
+      <p className={`llm-result ${active > 0 ? 'good' : ''}`} role="status">
         {active > 0 ? (
           <>
             The detector fires and adds <strong>“basketball”</strong> to the stream.
@@ -367,7 +367,7 @@ export function ParametersFigure() {
           content: (
             <>
               <p>With width d, feed-forward size f, vocabulary V and L layers:</p>
-              <ul className="plain-list">
+              <ul className="llm-plain-list">
                 <li>Embedding table: V × d</li>
                 <li>Attention, per layer: four matrices, up to 4 × d × d. Shared key and value heads make two of them smaller.</li>
                 <li>Feed-forward, per layer: 2 × d × f, or 3 × d × f with SwiGLU</li>
@@ -475,9 +475,9 @@ export function ExpertsFigure() {
       ]}
     >
       <Pick label="Token" options={Object.keys(ROUTES)} value={token} onChange={setToken} />
-      <div className="pieces" role="status" aria-label={`Experts used: ${active.map((i) => i + 1).join(' and ')}`}>
+      <div className="llm-pieces" role="status" aria-label={`Experts used: ${active.map((i) => i + 1).join(' and ')}`}>
         {Array.from({ length: 8 }, (_, i) => (
-          <span key={i} className={`piece ${active.includes(i) ? 'lit' : 'off'}`}>
+          <span key={i} className={`llm-piece ${active.includes(i) ? 'lit' : 'llm-off'}`}>
             Expert {i + 1}
           </span>
         ))}

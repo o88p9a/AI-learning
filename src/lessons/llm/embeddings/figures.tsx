@@ -65,7 +65,7 @@ export function WordMap() {
         value={word}
         onChange={(value) => setIndex(WORDS.findIndex(([w]) => w === value))}
       />
-      <svg className="plot word-map" viewBox="0 0 340 470" role="group" aria-label="Map of words, select one">
+      <svg className="llm-plot word-map" viewBox="0 0 340 470" role="group" aria-label="Map of words, select one">
         {near.map(({ i, score }) => (
           <line
             key={i}
@@ -96,7 +96,7 @@ export function WordMap() {
               }}
             >
               <circle cx={px} cy={py + 6} r="16" fill="transparent" />
-              <circle className="dot" cx={px} cy={py + 6} r={i === index ? 5 : 3} />
+              <circle className="llm-dot" cx={px} cy={py + 6} r={i === index ? 5 : 3} />
               <text x={px} y={py - 3} textAnchor="middle">
                 {name}
               </text>
@@ -160,7 +160,7 @@ export function LookupFigure() {
           </span>
         ))}
       </div>
-      <p className="soft">Compare cat with dog, then with server. Similar words have a similar pattern.</p>
+      <p className="llm-soft">Compare cat with dog, then with server. Similar words have a similar pattern.</p>
     </Figure>
   )
 }
@@ -206,12 +206,12 @@ export function AngleFigure() {
       ]}
       caption="Only two of the many dimensions are drawn. The formula is the same for 768."
     >
-      <div className="split">
-        <svg className="plot angle" viewBox="0 0 300 150" aria-hidden="true">
+      <div className="llm-split">
+        <svg className="llm-plot angle" viewBox="0 0 300 150" aria-hidden="true">
           <line className="curve" x1="150" y1="125" x2={ax} y2={ay} />
-          <circle className="dot" cx={ax} cy={ay} r="6" />
+          <circle className="llm-dot" cx={ax} cy={ay} r="6" />
           <line className="curve-b" x1="150" y1="125" x2={bx} y2={by} />
-          <circle className="dot" cx={bx} cy={by} r="6" />
+          <circle className="llm-dot" cx={bx} cy={by} r="6" />
           <text x={ax - 8} y={146}>A</text>
           <text x={bx + (bx < 150 ? -18 : 10)} y={by + 4}>B</text>
         </svg>
@@ -329,7 +329,7 @@ export function BankFigure() {
       ]}
       caption="Measured in GPT-2 small, comparing its internal vectors for the last word, after subtracting the part that all tokens share."
     >
-      <p className="paper">
+      <p className="llm-paper">
         The boat drifted to the river <strong>bank</strong>
       </p>
       <Slider
@@ -341,7 +341,7 @@ export function BankFigure() {
         onChange={setLayer}
       />
       <div role="status" className="stackable">
-        <p className="soft">Similarity to “bank” in:</p>
+        <p className="llm-soft">Similarity to “bank” in:</p>
         <ul className="cards">
           {bank.sentences.slice(1).map((sentence, i) => (
             <li key={sentence}>
@@ -401,7 +401,7 @@ export function SearchFigure() {
         {
           title: 'Choosing a model',
           content: (
-            <ul className="plain-list">
+            <ul className="llm-plain-list">
               <li>Test on your own questions. Rankings on public benchmarks are only a starting point.</li>
               <li>Check that it supports your languages and the length of your passages.</li>
               <li>Longer vectors need more storage. Some models let you shorten them with little loss.</li>
@@ -421,7 +421,7 @@ export function SearchFigure() {
       <div role="status" className="stackable">
         <ol className="cards">
           {order.map(({ doc, score }, i) => (
-            <li key={doc} className={`card-row ${i === 0 ? '' : 'off'}`}>
+            <li key={doc} className={`card-row ${i === 0 ? '' : 'llm-off'}`}>
               <span>{doc}</span>
               <Bars label={doc} rows={[{ label: 'similarity', size: score, shown: score.toFixed(2) }]} />
             </li>

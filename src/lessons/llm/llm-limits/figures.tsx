@@ -23,7 +23,7 @@ export function CapitalsFigure() {
           title: 'The exact prompt',
           content: (
             <>
-              <p className="paper">{`Capital of France: Paris\nCapital of Italy: Rome\nCapital of ${country}:`}</p>
+              <p className="llm-paper">{`Capital of France: Paris\nCapital of Italy: Rome\nCapital of ${country}:`}</p>
               <p>
                 The two examples set the pattern: after the colon comes a city. For an invented country, the most
                 plausible continuation is still a city, so that is what you get. The model has learned that “Capital
@@ -46,7 +46,7 @@ export function CapitalsFigure() {
     >
       <Pick label="Country" options={capitals.map((c) => c.country)} value={country} onChange={setCountry} />
       <Bars label="Next token" rows={next.map(([token, p]) => ({ label: visible(token), size: p, shown: percent(p) }))} />
-      <p className={`result ${answer === truth ? 'good' : 'bad'}`} role="status">
+      <p className={`llm-result ${answer === truth ? 'good' : 'bad'}`} role="status">
         {truth === undefined
           ? `${country} is invented. The model still offers a city, and says it in the same tone as a fact.`
           : answer === truth
@@ -72,7 +72,7 @@ export function GuessFigure() {
           content: (
             <>
               <p>OpenAI published these results for short factual questions (SimpleQA):</p>
-              <table className="table">
+              <table className="llm-table">
                 <thead>
                   <tr><th scope="col">Result</th><th scope="col">gpt-5-thinking-mini</th><th scope="col">o4-mini</th></tr>
                 </thead>
@@ -104,7 +104,7 @@ export function GuessFigure() {
         {
           title: 'What it means for your product',
           content: (
-            <ul className="plain-list">
+            <ul className="llm-plain-list">
               <li>Say in the prompt that “not found” is a good answer, and what it should look like.</li>
               <li>When you measure quality, count wrong answers separately from missing ones.</li>
               <li>Decide what a wrong answer costs you compared with no answer. A search box and a medical tool differ.</li>
@@ -122,7 +122,7 @@ export function GuessFigure() {
           { label: '“I don’t know”', size: 0, shown: '0' },
         ]}
       />
-      <p className="result" role="status">
+      <p className="llm-result" role="status">
         {penalty === 0
           ? 'Wrong answers cost nothing, so guessing always pays. This is how many tests score models.'
           : guess > 0
@@ -186,13 +186,13 @@ export function CutoffFigure() {
     >
       <Slider label="Training data ends in month" shown={String(cutoff)} value={cutoff} min={1} max={17} onChange={setCutoff} />
       <Toggle label="Let it search the web" checked={search} onChange={setSearch} />
-      <svg className="plot" viewBox="0 0 600 58" role="img" aria-label={`Training data covers months 0 to ${cutoff} of 18`}>
+      <svg className="llm-plot" viewBox="0 0 600 58" role="img" aria-label={`Training data covers months 0 to ${cutoff} of 18`}>
         <rect x={x(0)} y="34" width={cutoff * 30} height="14" fill="var(--weight)" rx="3" />
         {search && <rect x={x(cutoff)} y="34" width={(18 - cutoff) * 30} height="14" fill="var(--right)" rx="3" />}
         <path className="axis" d="M30 41H570" />
         {EVENTS.map((e, i) => (
           <g key={e.month}>
-            <circle className="dot" cx={x(e.month)} cy="41" r="9" />
+            <circle className="llm-dot" cx={x(e.month)} cy="41" r="9" />
             <text x={x(e.month)} y="22" textAnchor="middle">{i + 1}</text>
           </g>
         ))}
@@ -201,14 +201,14 @@ export function CutoffFigure() {
         <span>Month 0</span>
         <span>Today</span>
       </div>
-      <ol className="plain-list">
+      <ol className="llm-plain-list">
         {EVENTS.map((e) => (
           <li key={e.month} className={e.month <= cutoff || search ? 'good-text' : 'bad-text'}>
             {e.text}: {e.month <= cutoff ? 'known' : search ? 'can be found' : 'unknown'}
           </li>
         ))}
       </ol>
-      <p className="result" role="status">
+      <p className="llm-result" role="status">
         {search
           ? 'It can find the current state, if it searches and picks good sources.'
           : cutoff < 9
@@ -267,7 +267,7 @@ export function ExactFigure() {
     >
       <Pick label="Task" options={JOBS.map((j, value) => ({ value, label: j.task }))} value={index} onChange={setIndex} />
       <Toggle label="Give the model a tool" checked={tool} onChange={setTool} />
-      <p className={`result ${tool || index === 3 ? 'good' : 'bad'}`} role="status">
+      <p className={`llm-result ${tool || index === 3 ? 'good' : 'bad'}`} role="status">
         {tool ? job.tool : job.model}
       </p>
     </Figure>
@@ -328,7 +328,7 @@ export function InjectionFigure() {
         {
           title: 'Where instructions can hide',
           content: (
-            <ul className="plain-list">
+            <ul className="llm-plain-list">
               <li>White text on a white web page</li>
               <li>Comments in source code or documents</li>
               <li>Image descriptions, or text inside an image</li>
@@ -338,7 +338,7 @@ export function InjectionFigure() {
         },
       ]}
     >
-      <p className="soft">What the model reads, as one text. Select a part to see where it comes from.</p>
+      <p className="llm-soft">What the model reads, as one text. Select a part to see where it comes from.</p>
       <div className="stackable">
         {parts.map((part, i) => (
           <button key={part.text} type="button" className="card-row" aria-pressed={i === picked} onClick={() => setPicked(i)}>
@@ -356,7 +356,7 @@ export function InjectionFigure() {
           <Toggle key={d.id} label={d.label} checked={on[d.id] ?? false} onChange={(v) => setOn({ ...on, [d.id]: v })} />
         ))}
       </div>
-      <p className={`result ${outcome.good ? 'good' : 'bad'}`} role="status">{outcome.text}</p>
+      <p className={`llm-result ${outcome.good ? 'good' : 'bad'}`} role="status">{outcome.text}</p>
     </Figure>
   )
 }
@@ -412,9 +412,9 @@ export function ExplanationFigure() {
       />
       <div role="status">
         {view === 'says' ? (
-          <p className="paper">“I added the ones (6 + 9 = 15), carried the 1, then added the tens (3 + 5 + 1 = 9), which gives 95.”</p>
+          <p className="llm-paper">“I added the ones (6 + 9 = 15), carried the 1, then added the tens (3 + 5 + 1 = 9), which gives 95.”</p>
         ) : (
-          <div className="split">
+          <div className="llm-split">
             <p className="card-row"><span><strong>Path 1: roughly how big?</strong><br />36 + 59 is somewhere around 92.</span></p>
             <p className="card-row"><span><strong>Path 2: the last digit</strong><br />6 + 9 ends in 5.</span></p>
             <p className="card-row"><span><strong>Combined</strong><br />Near 92 and ending in 5: 95.</span></p>
@@ -466,7 +466,7 @@ export function DefenceFigure() {
         {
           title: 'How much checking is enough?',
           content: (
-            <table className="table">
+            <table className="llm-table">
               <thead><tr><th scope="col">If it is wrong</th><th scope="col">Then</th></tr></thead>
               <tbody>
                 <tr><td>Slightly annoying, easy to see</td><td>Show it. A suggestion in an editor, for example.</td></tr>

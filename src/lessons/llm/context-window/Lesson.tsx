@@ -125,7 +125,7 @@ export default function ContextWindow() {
           Choosing what goes in is called <b>context engineering</b>, and it often improves results more than rewording
           the prompt. <LessonLink id="rag">Retrieval (RAG)</LessonLink> is one way to automate it.
         </p>
-        <p className="sources">
+        <p className="llm-sources">
           Sources: <Source href="https://arxiv.org/abs/2307.03172">Lost in the Middle</Source>,{' '}
           <Source href="https://www.trychroma.com/research/context-rot">Context Rot</Source>,{' '}
           <Source href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Claude docs on context windows</Source>.
