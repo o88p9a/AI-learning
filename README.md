@@ -12,7 +12,11 @@ The site has 29 lessons in five stages:
 4. **Building a knowledge base**: connecting sources, cleaning content, testing and upkeep
 5. **Agents**: tools, MCP, context and memory, the harness, multi-agent systems, evals and safety
 
-Beside them are six system design exercises with live simulators, and a page on where the industry is going.
+Beside them are:
+
+- 60 interview questions with model answers. Learners answer aloud or in writing, then score themselves
+- six system design exercises with live simulators
+- a page on where the industry is going
 
 Every concept opens with a TL;DR and a basic example. Diagrams play step by step, show data moving
 through the system, and open into more detail when you select a part.
@@ -61,5 +65,6 @@ If Pages was off during a push, the deploy job fails. Turn it on and re-run that
 - `src/trends/`: the industry trends page. After rereading its sources, update `CHECKED` in `data.ts`
 - `src/lessons/attention/examples/`: the code shown in the lesson (TypeScript is tested in CI, Python is not)
 - `src/exercises/`: the system design exercises. Each file in `content/` is one exercise with its simulator, and `samples/` holds the code it shows
+- `src/interview/`: the interview questions. `list.ts` holds the questions, `answers/` their model answers, and `voice/` speech recognition and reading aloud, both done by the browser
 - `src/components/Quiz.tsx`: the quiz, reusable by later lessons
 - `docs/persistence.md`: the options compared for saving progress

@@ -27,6 +27,14 @@ export const PAGES: readonly SitePage[] = [
     Component: lazy(() => import('../exercises/DesignPages')),
   },
   {
+    id: 'interview',
+    title: 'Practise for interviews',
+    short: 'Interview practice',
+    summary:
+      'Sixty open questions with model answers. Answer aloud or in writing, then check what you covered.',
+    Component: lazy(() => import('../interview/InterviewPages')),
+  },
+  {
     id: 'trends',
     title: 'Where AI is going',
     short: 'Trends',

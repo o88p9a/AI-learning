@@ -83,3 +83,37 @@ test('an unknown address leads back to the course', async ({ page }) => {
   await page.locator('main').getByRole('link').first().click()
   await expect(page).not.toHaveURL(/no-such-page/)
 })
+
+test('an interview question is answered aloud, compared and saved', async ({ page }) => {
+  const errors = complaints(page)
+  // Test browsers have no speech service, so this one “hears” a fixed sentence.
+  await page.addInitScript(() => {
+    class Recognition extends EventTarget {
+      onresult?: (event: unknown) => void
+      onend?: () => void
+      start() {
+        setTimeout(() => this.onresult?.({ results: [[{ transcript: 'the model asks and my code runs it' }]] }), 50)
+      }
+      stop() {
+        this.onend?.()
+      }
+      abort() {}
+    }
+    Object.assign(window, { SpeechRecognition: Recognition, webkitSpeechRecognition: Recognition })
+  })
+  await page.goto('#/interview/tool-call')
+  await page.getByRole('button', { name: 'Answer aloud' }).click()
+  await expect(page.getByRole('textbox')).toHaveValue('the model asks and my code runs it')
+  await page.getByRole('button', { name: 'Stop', exact: true }).click()
+  await page.getByRole('button', { name: 'Compare with the model answer' }).click()
+  await page.getByRole('checkbox').first().check()
+  await page.getByRole('button', { name: 'Save my score' }).click()
+
+  const spare = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  )
+  expect(spare).toBeLessThanOrEqual(0)
+  await page.getByRole('link', { name: 'All questions' }).click()
+  await expect(page.getByText('1 of 4 points')).toBeVisible()
+  expect(errors).toEqual([])
+})

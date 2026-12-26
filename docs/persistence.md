@@ -7,7 +7,9 @@ interface.
 ## What is saved
 
 One small JSON document: which sections have been read, and every finished quiz attempt with its
-date, score and missed questions. It should stay in the kilobytes for years.
+date, score and missed questions. Interview questions are saved the same way, under
+`interview-<question id>`, with the points the learner missed. What the learner said or typed is not
+saved. The document should stay in the kilobytes for years.
 
 The site is static, so there is no server to keep secrets or data. Any option beyond the browser
 needs a third party and a sign-in.

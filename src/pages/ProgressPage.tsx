@@ -1,6 +1,8 @@
 import { useState, type ChangeEvent } from 'react'
 import { ProgressRing } from '../components/shell/ProgressRing'
 import { useProgress, useProgressStore } from '../components/ProgressContext'
+import { QUESTION_LIST } from '../interview/list'
+import { practised } from '../interview/practice'
 import { lessonStatus } from '../lib/lessonStatus'
 import { PATH } from '../lessons/path'
 import { findLesson, LESSONS } from '../lessons/registry'
@@ -31,6 +33,12 @@ export function ProgressPage() {
         <div>
           <dt>Best quiz scores, on average</dt>
           <dd>{scores.length ? `${Math.round(average * 100)}%` : 'No quiz taken yet'}</dd>
+        </div>
+        <div>
+          <dt>Interview questions practised</dt>
+          <dd>
+            {practised(progress)} of {QUESTION_LIST.length}
+          </dd>
         </div>
       </dl>
 

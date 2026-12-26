@@ -16,7 +16,7 @@ const SUGGESTIONS: readonly SearchEntry[] = LESSONS.slice(0, 3).map(({ id, title
 const isTyping = (target: EventTarget | null) =>
   target instanceof HTMLElement && target.closest('input, textarea, select') !== null
 
-/** Finds lessons, their sections and exercises by title. Opens with Ctrl+K, Cmd+K or a slash. */
+/** Finds lessons, their sections, exercises and interview questions by title. Opens with Ctrl+K, Cmd+K or a slash. */
 export function Search() {
   const dialog = useRef<HTMLDialogElement>(null)
   const list = useRef<HTMLDivElement>(null)
@@ -81,8 +81,8 @@ export function Search() {
           <input
             type="search"
             value={query}
-            placeholder="Search lessons and exercises"
-            aria-label="Search lessons and exercises"
+            placeholder="Search lessons, exercises and questions"
+            aria-label="Search lessons, exercises and questions"
             role="combobox"
             aria-expanded={found.length > 0}
             aria-controls={`${id}-results`}
