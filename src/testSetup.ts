@@ -14,8 +14,7 @@ if (typeof window !== 'undefined') {
   HTMLDialogElement.prototype.close = function () {
     this.open = false
   }
+  // Nor anything to scroll.
+  Element.prototype.scrollIntoView ??= () => {}
+  window.scrollTo = () => {}
 }
-
-// jsdom has no layout, so there is nothing to scroll.
-Element.prototype.scrollIntoView ??= () => {}
-window.scrollTo = () => {}

@@ -1,4 +1,6 @@
 import { useState, type ChangeEvent } from 'react'
+import { useAccount, useAccountState } from '../account/AccountContext'
+import { StudyHistory } from '../account/StudyHistory'
 import { ProgressRing } from '../components/shell/ProgressRing'
 import { useProgress, useProgressStore } from '../components/ProgressContext'
 import { QUESTION_LIST } from '../interview/list'
@@ -9,6 +11,8 @@ import { findLesson, LESSONS } from '../lessons/registry'
 
 export function ProgressPage() {
   const { progress } = useProgress()
+  const account = useAccount()
+  const member = useAccountState()?.kind === 'member'
   const all = LESSONS.map((lesson) => lessonStatus(progress, lesson))
   const scores = all.flatMap(({ best }) => (best ? [best.score / best.total] : []))
   const average = scores.reduce((sum, score) => sum + score, 0) / scores.length
@@ -41,6 +45,8 @@ export function ProgressPage() {
           </dd>
         </div>
       </dl>
+
+      {account && member && <StudyHistory account={account} />}
 
       <SavedProgress />
 
@@ -93,6 +99,7 @@ export function ProgressPage() {
 function SavedProgress() {
   const store = useProgressStore()
   const { status } = useProgress()
+  const account = useAccountState()
   const [message, setMessage] = useState('')
 
   const exportFile = () => {
@@ -122,10 +129,17 @@ function SavedProgress() {
     <section className="saved">
       <h2>Back it up or move it</h2>
       <p>
-        {status === 'saved'
-          ? 'Progress and quiz scores are saved in this browser only. Export a file to back them up or move them to another device.'
-          : 'This browser is blocking storage, so progress will be lost when you close the tab. Export a file to keep it.'}
+        {account?.kind === 'member'
+          ? 'Progress and quiz scores are saved in your account, with a copy in this browser. You can also export them to a file.'
+          : status === 'saved'
+            ? 'Progress and quiz scores are saved in this browser only. Export a file to back them up or move them to another device.'
+            : 'This browser is blocking storage, so progress will be lost when you close the tab. Export a file to keep it.'}
       </p>
+      {account?.kind === 'guest' && (
+        <p>
+          Or <a href="#/account">sign in</a>, and they follow you to every device.
+        </p>
+      )}
       <div className="row">
         <button type="button" className="button quiet" onClick={exportFile}>
           Export progress
