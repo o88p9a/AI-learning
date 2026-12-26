@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Stepper } from '../../../components/diagrams/Stepper'
+import { usePlayer } from '../../../components/diagrams/usePlayer'
 import { runAgent, type Message, type ToolCall } from '../examples/loop'
 import { Choice, Slider } from '../ui'
 
@@ -110,13 +111,13 @@ function Line({ message }: { message: Message }) {
   )
 }
 
+const ROLE_NAMES = { user: 'Customer', assistant: 'Model', tool: 'Tool result' }
 const ACTOR = { user: 'person', assistant: 'model', tool: 'world' }
 
 /** Runs the lesson's own loop with a model that follows a script. */
 export function RunSimulator() {
   const [id, setId] = useState('simple')
   const [limit, setLimit] = useState(5)
-  const [index, setIndex] = useState(0)
   const [run, setRun] = useState<Awaited<ReturnType<typeof runAgent>>>()
 
   useEffect(() => {
@@ -132,6 +133,8 @@ export function RunSimulator() {
   }, [id, limit])
 
   const messages = run?.messages ?? []
+  const player = usePlayer(messages.length ? messages.map((message) => message.text) : [''])
+  const { index } = player
   const shown = messages.slice(0, index + 1)
   const calls = shown.filter((message) => message.role === 'assistant').length
   const ended = shown.length > 0 && index >= messages.length - 1
@@ -147,7 +150,7 @@ export function RunSimulator() {
         value={id}
         onChange={(value) => {
           setId(value)
-          setIndex(0)
+          player.go(0)
         }}
       />
       <Slider
@@ -157,10 +160,10 @@ export function RunSimulator() {
         value={limit}
         onChange={(value) => {
           setLimit(value)
-          setIndex(0)
+          player.go(0)
         }}
       />
-      <Stepper index={index} count={Math.max(1, messages.length)} onChange={setIndex} />
+      <Stepper player={player} titles={messages.map(({ role }) => ROLE_NAMES[role])} />
       <p role="status">
         {ended
           ? run?.status === 'done'

@@ -1,3 +1,4 @@
+import { SUMMARIES } from '../summaries'
 import source from '../samples/pickReplica.ts?raw'
 import { count, dollars, duration, percent } from '../numbers'
 import { insideModelServing } from './inside/modelServing'
@@ -49,10 +50,7 @@ function fleet(design: DesignView, replicas: number, rate = PEAK) {
 }
 
 export const modelServing: Exercise = {
-  id: 'model-serving',
-  level: 'Hard',
-  title: 'Serve a model on your own GPUs',
-  summary: 'Run a 70-billion-parameter model for 60 requests a second, and survive losing a machine.',
+  ...SUMMARIES['model-serving'],
   tldr: 'A GPU server is limited by two things: memory for each conversation’s KV cache, and time to read prompts. You fill it by running many requests in one batch, up to the point where everyone’s text slows down.',
   example:
     'A server holding 100 chats produces one token for each of them every 28 ms. Add 100 more, and each token takes 42 ms, but the machine writes a third more text in total.',

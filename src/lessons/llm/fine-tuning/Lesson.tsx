@@ -54,7 +54,6 @@ export default function FineTuning() {
 
       <Section
         id="ladder"
-        wide
         tldr={
           <>
             Climb only when the step you are on has been measured and is not enough. Many products never need the last ones.
@@ -137,7 +136,6 @@ export default function FineTuning() {
 
       <Section
         id="overfitting"
-        wide
         tldr={
           <>
             With too much training on a small set, the model memorises it. Watch the score on examples it has not seen, and

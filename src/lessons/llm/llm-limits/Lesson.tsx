@@ -118,7 +118,6 @@ export default function Limits() {
 
       <Section
         id="injection"
-        wide
         tldr={
           <>
             Everything in the context is text, and any text can contain instructions. Someone who controls a document can try
@@ -140,7 +139,6 @@ export default function Limits() {
 
       <Section
         id="explanations"
-        wide
         tldr={
           <>
             When you ask a model why it said something, it writes a plausible explanation. It does not look up what happened

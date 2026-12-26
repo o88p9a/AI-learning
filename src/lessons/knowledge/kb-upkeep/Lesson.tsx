@@ -159,7 +159,6 @@ export default function KbUpkeep() {
 
       <Section
         id="launch"
-        wide
         tldr="Before real readers come, check the content, the access, the tests and the operation. Most failures after a launch are on this list."
         example="Everything works, but nobody has tried it as a user without rights. That is the first thing to do today."
         figures={<LaunchFigure />}

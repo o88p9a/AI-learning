@@ -127,7 +127,6 @@ export default function Embeddings() {
 
       <Section
         id="search"
-        wide
         tldr={
           <>
             An embedding model turns a whole sentence or page into one vector. Search then means finding the
@@ -141,11 +140,11 @@ export default function Embeddings() {
             <Flow
               title="From documents to results"
               steps={[
-                ['Passages', 'Split documents into passages small enough to be about one thing.', 'One vector has to stand for the whole passage. If it covers five topics, the vector is a blur of all five and matches none of them well. Headings and paragraphs are good places to cut.'],
-                ['Embedding model', 'A separate, smaller model that returns one vector per passage. You can call it through an API or run it yourself.', 'It is often a transformer too, but its output is one vector instead of a next token. Many have a separate mode for questions and for documents. Mixing them up makes results worse without any error.'],
-                ['Vector store', 'Keeps each vector next to its text. A Postgres extension such as pgvector is enough for many apps.', 'Comparing with every vector is fine for thousands of passages. For millions, an index such as HNSW links each vector to near neighbours and hops towards the best match. It is much faster and can miss a few results.'],
-                ['Embed the question', 'Use the same model. If you change models, you have to embed every document again.', 'For a switch without downtime, fill a second column with the new vectors, compare the results on real questions, then change the queries over.'],
-                ['Closest passages', 'Return the best few. A language model can then answer from them, which is RAG.', <p key="m">Vector search is weak on exact terms such as error codes and part numbers. Combining it with keyword search covers both. <LessonLink id="rag" optional>Continue with RAG.</LessonLink></p>],
+                ['Passages', 'Split documents into passages small enough to be about one thing.', 'One vector has to stand for the whole passage. If it covers five topics, the vector is a blur of all five and matches none of them well. Headings and paragraphs are good places to cut.', { in: 'Documents', out: 'Short texts, each about one thing', risk: 'a passage says “it” and nobody knows what “it” is' }],
+                ['Embedding model', 'A separate, smaller model that returns one vector per passage. You can call it through an API or run it yourself.', 'It is often a transformer too, but its output is one vector instead of a next token. Many have a separate mode for questions and for documents. Mixing them up makes results worse without any error.', { in: 'A passage', out: 'A vector', cost: 'One call per passage, usually far cheaper than writing text' }],
+                ['Vector store', 'Keeps each vector next to its text. A Postgres extension such as pgvector is enough for many apps.', 'Comparing with every vector is fine for thousands of passages. For millions, an index such as HNSW links each vector to near neighbours and hops towards the best match. It is much faster and can miss a few results.', { in: 'Vectors with their text', out: 'A place to search', cost: 'Storage grows with the length of the vectors' }],
+                ['Embed the question', 'Use the same model. If you change models, you have to embed every document again.', 'For a switch without downtime, fill a second column with the new vectors, compare the results on real questions, then change the queries over.', { in: 'What the user asked', out: 'A vector from the same model', cost: 'One call for each question', risk: 'the documents were embedded with another model' }],
+                ['Closest passages', 'Return the best few. A language model can then answer from them, which is RAG.', <p key="m">Vector search is weak on exact terms such as error codes and part numbers. Combining it with keyword search covers both. <LessonLink id="rag" optional>Continue with RAG.</LessonLink></p>, { in: 'The question’s vector', out: 'The best few passages', risk: 'nothing fits, and the least bad passages come back anyway' }],
               ]}
             />
           </>

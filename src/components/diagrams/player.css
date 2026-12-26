@@ -1,0 +1,162 @@
+/* Play, back, next, and one bar for each step. */
+
+.player {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.player-timeline {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.player-timeline li {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The bar is thin, the area you can hit is not. */
+.player-timeline button {
+  display: grid;
+  align-items: center;
+  width: 100%;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.player-timeline button::before,
+.player-timeline button span {
+  content: '';
+  grid-area: 1 / 1;
+  height: 6px;
+  border-radius: 3px;
+}
+
+.player-timeline button::before {
+  background: color-mix(in oklab, var(--control-line) 35%, var(--surface));
+}
+
+.player-timeline button:hover::before {
+  background: var(--control-line);
+}
+
+.player-timeline .done span {
+  background: color-mix(in oklab, var(--accent) 55%, var(--surface));
+}
+
+.player-timeline [aria-current] span {
+  height: 10px;
+  background: var(--accent);
+  transform-origin: left;
+}
+
+.player-timeline [aria-current] .filling {
+  animation: player-fill linear both;
+}
+
+@keyframes player-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.player-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.player-row > * {
+  white-space: nowrap;
+}
+
+.player-row .button {
+  min-height: 2.75rem;
+  padding-inline: 0.95rem;
+}
+
+/* On a phone the count stays beside the buttons. */
+@media (max-width: 26rem) {
+  .player-row .button {
+    padding-inline: 0.7rem;
+  }
+
+  .player-row .player-play {
+    min-width: 5.75rem;
+  }
+}
+
+.player-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 6.5rem;
+}
+
+.player-play svg {
+  flex: none;
+  width: 1.05rem;
+  fill: currentcolor;
+}
+
+.player-play svg.line {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.player-count {
+  margin-left: 0.25rem;
+  color: var(--ink-soft);
+}
+
+/* What goes in and out of a step */
+
+.step-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.75rem 1.5rem;
+  margin-top: 0.25rem;
+}
+
+.step-facts > div {
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--control-line);
+}
+
+.step-facts .fact-in,
+.step-facts .fact-out {
+  border-color: var(--query);
+}
+
+.step-facts .fact-risk {
+  border-color: var(--wrong);
+}
+
+.step-facts dt {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.step-facts dd {
+  font-size: 0.9875rem;
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-timeline [aria-current] .filling {
+    animation: none;
+  }
+}

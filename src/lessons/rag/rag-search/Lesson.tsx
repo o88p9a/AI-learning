@@ -57,7 +57,6 @@ export default function RagSearch() {
 
       <Section
         id="hybrid"
-        wide
         tldr="Run both searches and merge the lists by position. A passage that ranks well in both rises to the top."
         example="Third place in both lists beats first place in only one."
         figures={
@@ -111,7 +110,6 @@ export default function RagSearch() {
 
       <Section
         id="rewrite"
-        wide
         tldr="People type fragments, follow-ups and several questions at once. Turning them into one clear question per search can help more than a better index."
         example="“How long do I have?” becomes “How long do I have to return an annual plan?”"
         figures={<RewriteFigure />}

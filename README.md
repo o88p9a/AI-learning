@@ -3,19 +3,21 @@
 Interactive lessons on how LLMs, RAG and agent harnesses work internally, for software engineers.
 Built with TypeScript and React, and hosted on GitHub Pages.
 
-Ten lessons teach **LLM foundations** from zero: what an LLM is, tokens, embeddings, the transformer, training,
-sampling, the context window, prompting, limits and fine-tuning. Many of their figures show real GPT-2
-predictions, tokenizer output and word vectors.
+The site has 29 lessons in five stages:
 
-Four lessons teach **building a knowledge base** that an assistant answers from: planning, connecting sources,
-cleaning and structuring content, and testing and upkeep.
+1. **Start here**: what an LLM, RAG and an agent are
+2. **Inside language models**: tokens, embeddings, the transformer, attention, training, sampling, the context
+   window, prompting, limits and fine-tuning. Many figures show real GPT-2 predictions, tokenizer output and word vectors
+3. **Retrieval**: preparing documents, vector indexes, hybrid search, grounded answers, evaluation
+4. **Building a knowledge base**: connecting sources, cleaning content, testing and upkeep
+5. **Agents**: tools, MCP, context and memory, the harness, multi-agent systems, evals and safety
 
-The lesson **How attention works**, covers queries, keys and values, scoring, word position,
-softmax, scaling, the causal mask, multiple heads, the transformer layer and the KV cache, and ends with a quiz. Its
-figures run real attention on a tiny hand-built model. Every concept opens with a TL;DR and a basic
-example. Along the way there are interactive diagrams, code in TypeScript and Python, and videos.
+Beside them are six system design exercises with live simulators, and a page on where the industry is going.
 
-![The attention lesson: arcs run from the word “overloaded” back to the words it attends to, most strongly “server”](docs/screenshots/lesson-opening.png)
+Every concept opens with a TL;DR and a basic example. Diagrams play step by step, show data moving
+through the system, and open into more detail when you select a part.
+
+![The home page: a diagram follows one question from the user through the agent harness to the model, retrieval and tools](docs/screenshots/site-home.png)
 
 ## Develop
 
@@ -25,7 +27,10 @@ Needs Node 22.12 or newer.
 npm install
 npm run dev      # local server
 npm run check    # type check, lint, tests and build
+npm run e2e      # opens every page of the build in Chromium, on a desktop and a phone screen
 ```
+
+The first `e2e` run needs the browser: `npx playwright install chromium`.
 
 ## Deploy
 
@@ -41,13 +46,18 @@ If Pages was off during a push, the deploy job fails. Turn it on and re-run that
 
 - `src/lessons/path.ts`: the learning path, with every lesson in order
 - `docs/writing-lessons.md`: how to add a lesson
+- `src/components/shell/`: the header, course navigation, search and error page. `searchTerms.ts` holds the technical names people search for
+- `src/components/diagrams/`: the diagrams: step player, moving data, system and sequence diagrams
+- `src/components/lesson/`: the layout of a lesson and its sections
+- `src/shell.css` and `src/styles.css`: the frame of the site, and the colours and parts that lessons share
+- `e2e/`: the browser tests
 - `src/lib/attention.ts`: the attention maths, independent of React
 - `src/lib/progress.ts`: saved progress and its storage backend
 - `src/lessons/attention/`: the lesson, its toy model, figures and questions
 - `src/lessons/rag/`: the six RAG lessons. `examples/` holds the code they show, `engine/` the small search engine behind the figures
 - `src/lessons/llm/`: the foundations lessons, one folder each, with shared figure parts in `ui.tsx`. The `.json` files hold real model output
 - `src/lessons/knowledge/`: the four lessons on building a knowledge base. `engine/` holds the small knowledge base behind the figures, and `examples/` the code they show and run
-- `src/pages/`: the home page, its system map, and `pages.ts`, the list of pages beside the lessons
+- `src/pages/`: the home page and its system map, the list of lessons, the progress page, and `pages.ts`, the list of pages beside the lessons
 - `src/trends/`: the industry trends page. After rereading its sources, update `CHECKED` in `data.ts`
 - `src/lessons/attention/examples/`: the code shown in the lesson (TypeScript is tested in CI, Python is not)
 - `src/exercises/`: the system design exercises. Each file in `content/` is one exercise with its simulator, and `samples/` holds the code it shows

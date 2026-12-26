@@ -7,9 +7,23 @@
     <meta name="description" content="Interactive lessons on how LLMs, RAG and agent harnesses work internally." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>AI Learning</title>
+    <meta property="og:title" content="AI Learning" />
+    <meta property="og:description" content="Interactive lessons on how LLMs, RAG and agents work internally, for software engineers." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://o88p9a.github.io/AI-learning/" />
+    <meta property="og:image" content="https://o88p9a.github.io/AI-learning/social.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Before the first paint, so a chosen theme never flashes. The key is THEME_KEY in lib/theme.ts.
+      try {
+        const theme = localStorage.getItem('ai-learning:theme')
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>This site needs JavaScript, because its lessons are interactive.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

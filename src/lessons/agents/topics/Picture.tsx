@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { ActorKey, SysCanvas, type SysSpec } from '../../../components/diagrams/SystemDiagram'
 import {
   boxOf,
@@ -50,6 +51,7 @@ export function layOut(rows: readonly Row[], back?: string): SysSpec {
       const middle = from.y + boxOf(from).h / 2 + GAP / 2
       edges.push({
         id: `${from.id}-${to.id}`,
+        turn: r,
         from: from.id,
         to: to.id,
         ...(from.x !== to.x && {
@@ -67,6 +69,7 @@ export function layOut(rows: readonly Row[], back?: string): SysSpec {
   if (back !== undefined && first && last) {
     edges.push({
       id: 'back',
+      turn: placed.length - 1,
       from: last.id,
       to: first.id,
       via: [
@@ -89,13 +92,19 @@ export function Picture({
   back?: string
 }) {
   const spec = layOut(rows, back)
+  const [round, setRound] = useState(0)
   const actors = [...new Set(rows.flat().map(([, actor]) => actor))]
   return (
     <figure className="figure picture">
       <h3>{title}</h3>
       <div className="steps-picture">
-        <SysCanvas spec={spec} label={title} topicFor={topicFor} />
-        <ActorKey actors={actors} />
+        <SysCanvas key={round} spec={spec} label={title} topicFor={topicFor} moving />
+        <div className="picture-foot">
+          <ActorKey actors={actors} />
+          <button type="button" className="picture-replay" onClick={() => setRound(round + 1)}>
+            Replay
+          </button>
+        </div>
       </div>
       {back && <figcaption>Around again: {back}</figcaption>}
     </figure>

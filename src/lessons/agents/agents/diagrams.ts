@@ -22,31 +22,80 @@ export const LOOP_STEPS: readonly SysStep[] = [
   {
     title: 'You give it a task, not steps',
     text: '“Order 1042 arrived broken. Sort it out.” Nobody has written down what to do next.',
+    facts: {
+      in: 'Plain words from a person',
+      out: 'The first message of the conversation',
+      risk: 'the task does not say what “done” looks like',
+    },
     on: ['person', 'task', 'code'],
   },
   {
     title: 'Your code sends everything to the model',
     text: 'The model gets the task and a list of tools it may ask for, such as get_order and refund.',
+    facts: {
+      in: 'Instructions, tools and all messages so far',
+      out: 'One request over HTTP',
+      cost: 'Every token in it, on every turn',
+      risk: 'a tool description is vague, so the model picks the wrong tool',
+    },
+    code: `{
+  "system": "You help customers with orders.",
+  "tools": ["get_order", "refund"],
+  "messages": [
+    { "role": "user",
+      "content": "Order 1042 arrived broken." }
+  ]
+}`,
     on: ['code', 'context', 'model'],
   },
   {
     title: 'The model asks for a tool',
     text: 'It cannot run anything. It writes a request: “call get_order with 1042”.',
+    facts: {
+      in: 'The whole conversation',
+      out: 'A tool name and its input, as JSON',
+      risk: 'it invents an order number instead of asking for one',
+    },
+    code: `{ "type": "tool_use",
+  "name": "get_order",
+  "input": { "order_id": "1042" } }`,
     on: ['model', 'request', 'code'],
   },
   {
     title: 'Your code runs the tool',
     text: 'An ordinary function call or API request. The result, “delivered yesterday, 49 euros”, comes back as text.',
+    facts: {
+      in: 'The name and input that the model wrote',
+      out: 'A result as text, or an error as text',
+      risk: 'you trust the input. Check it as you would check a web form',
+    },
+    code: `get_order({ order_id: "1042" })
+"delivered yesterday, 49 euros"`,
     on: ['code', 'call', 'tool', 'result'],
   },
   {
     title: 'Around again',
     text: 'The result joins the conversation and the model decides again. Now it can ask for a refund, because it knows the order.',
+    facts: {
+      in: 'Everything from before, plus the new result',
+      out: 'The next request',
+      cost: 'More than the last turn, because the conversation has grown',
+      risk: 'the same call fails again and again and nothing stops it',
+    },
+    code: `user       Order 1042 arrived broken.
+assistant  get_order 1042
+tool       delivered yesterday, 49 euros
+assistant  refund 1042, 49 euros`,
     on: ['code', 'context', 'model', 'request'],
   },
   {
     title: 'No tool request means it is done',
     text: 'When the model answers in plain text, your code ends the loop and shows you the answer.',
+    facts: {
+      in: 'A reply without a tool request',
+      out: 'The answer',
+      risk: 'the model says “refunded” but never made the call',
+    },
     on: ['code', 'answer', 'person'],
   },
 ]

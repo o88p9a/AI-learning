@@ -57,16 +57,33 @@ export const FIT_STEPS: readonly SysStep[] = [
   {
     title: 'Most turns need nothing',
     text: 'Count the tokens and carry on. Leave some room, because the reply has to fit in the window too.',
+    facts: {
+      in: 'The token count of the conversation',
+      out: 'The same conversation',
+      risk: 'you count only the messages and forget the tool descriptions',
+    },
     on: ['turn', 'a', 'full', 'n1', 'model'],
   },
   {
     title: 'First, drop what was already used',
     text: 'A file the agent read 20 turns ago is usually dead weight. Clear the content but keep the note that it was read, so the agent can open it again.',
+    facts: {
+      in: 'Old tool results',
+      out: 'Short notes, such as “read config.ts”',
+      cost: 'The provider’s prompt cache has to be filled again',
+      risk: 'the agent still needed the file and reads it once more',
+    },
     on: ['full', 'b', 'clear', 'c', 'enough', 'n2', 'model'],
   },
   {
     title: 'Then summarise',
     text: 'A model writes down the goal, decisions, open problems and changed files. The conversation continues from that summary. This is called compaction.',
+    facts: {
+      in: 'The whole conversation',
+      out: 'A page of goals, decisions and open problems',
+      cost: 'One extra model call',
+      risk: 'a rule the person gave early on is missing from the summary',
+    },
     on: ['enough', 'd', 'compact', 'n3', 'model'],
   },
 ]

@@ -66,7 +66,6 @@ export default function AgentSafety() {
         tldr="Put several defences behind each other. Some reduce how often an attack works, and others limit what it can do. You need both."
         example="A bank has alert staff, but also a vault. The vault works on days when the staff is tired."
         figures={<AttackLab />}
-        wide
       >
         <p>
           In an exercise at Anthropic, an employee was tricked into starting Claude Code with a

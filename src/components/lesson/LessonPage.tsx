@@ -1,9 +1,9 @@
-import { createContext, useContext, useEffect, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, type ReactNode } from 'react'
+import { useSectionSpy } from '../../lib/currentSection'
 import { useHashRoute } from '../../lib/useHashRoute'
-import { PATH, PATH_LESSONS } from '../../lessons/path'
+import { PATH } from '../../lessons/path'
 import { findLesson, LESSONS, QUIZ_SECTION, type Lesson } from '../../lessons/registry'
 import { useProgressStore } from '../ProgressContext'
-import { SectionList } from '../SectionList'
 import { Quiz, type QuizQuestion } from '../Quiz'
 import { Tldr } from '../Tldr'
 
@@ -31,9 +31,11 @@ export function LessonPage({ id, hero, tldr, example, bar, questions, children }
   const store = useProgressStore()
   const lesson = findLesson(id)
   if (!lesson) throw new Error(`Lesson "${id}" is not registered`)
-  useReadingProgress(lesson)
+  const ids = useMemo(() => lesson.sections.map((section) => section.id), [lesson])
+  const visit = useCallback((section: string) => store.visitSection(id, section), [store, id])
+  useSectionSpy(ids, visit)
   useSectionScroll()
-  const number = PATH_LESSONS.findIndex((entry) => entry.id === id) + 1
+  const number = LESSONS.indexOf(lesson) + 1
   const stage = PATH.find(({ lessons }) => lessons.some((entry) => entry.id === id))
 
   return (
@@ -41,10 +43,10 @@ export function LessonPage({ id, hero, tldr, example, bar, questions, children }
       <article>
         <div className="hero">
           <div className="page">
-            <h1>{lesson.title}</h1>
             <p className="lesson-place">
-              Lesson {number} of {PATH_LESSONS.length}, in “{stage?.title}”
+              <a href={`#/path/${stage?.id}`}>{stage?.title}</a>, lesson {number} of {LESSONS.length}
             </p>
+            <h1>{lesson.title}</h1>
             {hero}
           </div>
         </div>
@@ -52,15 +54,11 @@ export function LessonPage({ id, hero, tldr, example, bar, questions, children }
         <div className="page">
           <div className="intro">
             <Tldr example={example}>{tldr}</Tldr>
-            <details className="outline">
-              <summary>In this lesson: {lesson.sections.length} sections</summary>
-              <SectionList lesson={lesson} />
-            </details>
           </div>
           {children}
           <section className="lesson-section" id={QUIZ_SECTION.id}>
+            <h2>{QUIZ_SECTION.title}</h2>
             <div className="prose">
-              <h2>{QUIZ_SECTION.title}</h2>
               <p>
                 These questions ask you to apply the ideas. Your first answer counts, and your score
                 is saved when you finish.
@@ -92,19 +90,23 @@ function LessonLinks({ id }: { id: string }) {
   const next = LESSONS[index + 1]
   return (
     <nav className="lesson-links" aria-label="Lessons before and after">
-      {next && (
-        <a className="button" href={`#/${next.id}`}>
-          Next: {next.title}
-        </a>
-      )}
       {previous && (
-        <a className="button quiet" href={`#/${previous.id}`}>
-          Previous: {previous.title}
+        <a href={`#/${previous.id}`}>
+          <span>Previous lesson</span>
+          <strong>{previous.title}</strong>
         </a>
       )}
-      <a className="button quiet" href="#/">
-        See the whole path
-      </a>
+      {next ? (
+        <a className="next" href={`#/${next.id}`}>
+          <span>Next lesson</span>
+          <strong>{next.title}</strong>
+        </a>
+      ) : (
+        <a className="next" href="#/design">
+          <span>You reached the last lesson</span>
+          <strong>Put it to use in a design exercise</strong>
+        </a>
+      )}
     </nav>
   )
 }
@@ -115,23 +117,19 @@ interface SectionProps {
   tldr: ReactNode
   example: ReactNode
   figures?: ReactNode
-  /** Puts the figures below the text at full width, for diagrams that need the room. */
-  wide?: boolean
   /** The explanation, kept short. */
   children: ReactNode
 }
 
-/** One concept: TL;DR and example first, then a short explanation beside its figures. */
-export function Section({ id, tldr, example, figures, wide = false, children }: SectionProps) {
+/** One concept: TL;DR and example first, then a short explanation, then its figures at full width. */
+export function Section({ id, tldr, example, figures, children }: SectionProps) {
   const lesson = useContext(LessonContext)
   if (!lesson) throw new Error('Section needs a LessonPage around it')
   return (
-    <section className={`lesson-section ${wide ? 'wide' : ''}`} id={id}>
-      <div className="prose">
-        <h2>{sectionTitle(lesson, id)}</h2>
-        <Tldr example={example}>{tldr}</Tldr>
-        {children}
-      </div>
+    <section className="lesson-section" id={id}>
+      <h2>{sectionTitle(lesson, id)}</h2>
+      <Tldr example={example}>{tldr}</Tldr>
+      <div className="prose">{children}</div>
       {figures && <div className="figures">{figures}</div>}
     </section>
   )
@@ -141,26 +139,6 @@ function sectionTitle(lesson: Lesson, id: string): string {
   const section = lesson.sections.find((s) => s.id === id)
   if (!section) throw new Error(`Section "${id}" is missing from ${lesson.id}/meta.ts`)
   return section.title
-}
-
-/** Marks a section as read once it crosses the middle of the screen. */
-function useReadingProgress(lesson: Lesson) {
-  const store = useProgressStore()
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) store.visitSection(lesson.id, entry.target.id)
-        }
-      },
-      { rootMargin: '-50% 0px -49% 0px' },
-    )
-    for (const { id } of lesson.sections) {
-      const element = document.getElementById(id)
-      if (element) observer.observe(element)
-    }
-    return () => observer.disconnect()
-  }, [store, lesson])
 }
 
 function useSectionScroll() {

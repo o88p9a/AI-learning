@@ -85,7 +85,7 @@ function Question({ question, onSolved }: { question: SizingQuestion; onSolved()
       </form>
       <div role="status">
         {verdict && (
-          <p className={`verdict ${verdict === 'right' ? 'right' : 'wrong'}`}>{VERDICTS[verdict]}</p>
+          <p className={`design-verdict ${verdict === 'right' ? 'right' : 'wrong'}`}>{VERDICTS[verdict]}</p>
         )}
         {(verdict === 'right' || revealed) && <p>{question.working}</p>}
       </div>

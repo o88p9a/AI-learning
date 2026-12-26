@@ -43,7 +43,6 @@ export default function WhatIsAnLlm() {
     >
       <Section
         id="next-token"
-        wide
         tldr={
           <>
             The model outputs a list of probabilities, not a sentence. A small piece of ordinary code
@@ -67,6 +66,11 @@ export default function WhatIsAnLlm() {
                   The model rereads all of it for each new token. In practice, servers keep earlier calculations so that only
                   the new token costs work. <LessonLink id="attention" section="cache">See how that cache works.</LessonLink>
                 </p>,
+                {
+                  in: 'Prompt and reply up to now',
+                  out: 'The same text, one token longer each round',
+                  risk: 'the text is longer than the context window',
+                },
               ],
               [
                 'Split into tokens',
@@ -75,6 +79,10 @@ export default function WhatIsAnLlm() {
                   “Kubernetes” becomes “K” and “ubernetes”, while “ server” is a single token.{' '}
                   <LessonLink id="tokens">Split a few texts yourself.</LessonLink>
                 </p>,
+                {
+                  in: 'Text',
+                  out: 'Token numbers',
+                },
               ],
               [
                 'Run the model',
@@ -92,11 +100,21 @@ export default function WhatIsAnLlm() {
                   />
                   <p><LessonLink id="transformer">Go through the layers with real numbers.</LessonLink></p>
                 </>,
+                {
+                  in: 'Token numbers',
+                  out: 'One score for every token in the vocabulary',
+                  cost: 'One full pass for each new token',
+                },
               ],
               [
                 'Probabilities',
                 'One number for every token in the vocabulary. GPT-2 knows 50,257 tokens, and newer models know 100,000 or more.',
                 'Most of them are close to zero, and all of them add up to 100%. A flat list means that many continuations fit. One high value means that the model expects a particular token, not that it is true.',
+                {
+                  in: 'Scores',
+                  out: 'Percentages that add up to 100',
+                  risk: 'you read a high value as “true”. It only means “likely here”',
+                },
               ],
               [
                 'Pick one',
@@ -105,6 +123,11 @@ export default function WhatIsAnLlm() {
                   Settings such as temperature make the choice stricter or looser.{' '}
                   <LessonLink id="sampling">Try the settings on real scores.</LessonLink>
                 </p>,
+                {
+                  in: 'Percentages',
+                  out: 'One token',
+                  risk: 'a rare token is drawn and the rest of the reply follows it',
+                },
               ],
             ]}
             loop={{ from: 4, to: 0, label: 'add the token and repeat until an end token is picked' }}
@@ -153,7 +176,6 @@ export default function WhatIsAnLlm() {
 
       <Section
         id="learned"
-        wide
         tldr={
           <>
             You do not program an LLM’s behaviour with if-statements. A training process adjusts its
@@ -235,7 +257,6 @@ export default function WhatIsAnLlm() {
 
       <Section
         id="system"
-        wide
         tldr={
           <>
             The model only turns text into text. Memory, files, web search, buttons and safety checks
@@ -256,6 +277,11 @@ export default function WhatIsAnLlm() {
                   'App',
                   'Shows the chat and sends your message to its own server.',
                   'It also handles what surrounds the model: showing text as it arrives, a stop button, retrying after a lost connection, and rendering Markdown safely.',
+                  {
+                    in: 'What you typed',
+                    out: 'A request to its own server',
+                    risk: 'the connection drops halfway through the reply',
+                  },
                 ],
                 [
                   'Your backend',
@@ -271,11 +297,22 @@ export default function WhatIsAnLlm() {
                       ['Send', 'With a timeout, and a plan for errors.'],
                     ]}
                   />,
+                  {
+                    in: 'A message and a signed-in user',
+                    out: 'The full request to the model',
+                    risk: 'the API key ends up in the browser, where anyone can copy it',
+                  },
                 ],
                 [
                   'Model API',
                   'Checks limits, then turns the messages into one token sequence. Requests are independent: it keeps no conversation unless you use a feature that stores one.',
                   'Limits are usually counted in requests and tokens per minute. If you go over, the API answers with status 429. Wait, then try again with growing pauses.',
+                  {
+                    in: 'Instructions and all messages',
+                    out: 'A place in the queue',
+                    cost: 'Usually priced per token, in and out',
+                    risk: 'too many requests at once get status 429',
+                  },
                 ],
                 [
                   'Model on GPUs',
@@ -290,11 +327,21 @@ export default function WhatIsAnLlm() {
                     />
                     <p>A long prompt therefore delays the start, and a long answer the end.</p>
                   </>,
+                  {
+                    in: 'One token sequence',
+                    out: 'New tokens, one at a time',
+                    cost: 'Reading costs once per prompt, writing once per token',
+                  },
                 ],
                 [
                   'Reply streams back',
                   'Tokens are sent as they are made, which is why replies appear word by word. Your backend saves the finished reply for the next turn.',
                   'Most APIs stream with server-sent events: one long HTTP response with many small “data:” lines. The last one says why the model stopped, for example because it finished or reached the length limit. Check it before you use the answer.',
+                  {
+                    in: 'Tokens as they are made',
+                    out: 'Text on the screen and a saved message',
+                    risk: 'the reply hit its length limit and nobody checked',
+                  },
                 ],
               ]}
             />

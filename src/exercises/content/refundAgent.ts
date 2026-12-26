@@ -1,3 +1,4 @@
+import { SUMMARIES } from '../summaries'
 import source from '../samples/refundTool.ts?raw'
 import { callCost, count, dollars, duration, percent } from '../numbers'
 import { insideRefundAgent } from './inside/refundAgent'
@@ -7,10 +8,7 @@ const LARGEST_ORDER = 2_000
 const AVERAGE_REFUND = 45
 
 export const refundAgent: Exercise = {
-  id: 'refund-agent',
-  level: 'Medium',
-  title: 'Refund agent that moves money',
-  summary: 'Let an agent look up orders and pay refunds, while assuming that some customers will try to trick it.',
+  ...SUMMARIES['refund-agent'],
   tldr: 'An agent is a model in a loop that can call your code. Once a call moves money, treat the model as an untrusted caller: it may ask for anything, and ordinary code decides what happens.',
   example:
     '“My kettle arrived broken.” The model looks up the order, asks for a $32 refund, your rules approve it, and the payment runs once.',

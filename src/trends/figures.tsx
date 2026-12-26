@@ -77,7 +77,7 @@ export function RunFigure() {
         </thead>
         <tbody>
           {results.map(({ steps, chance }) => (
-            <tr key={steps} className="opens">
+            <tr key={steps} className="part-opens">
               <th scope="row">
                 <Part topic={runTopic(steps, step / 100, CAUGHT[check])}>{steps}</Part>
               </th>
@@ -180,7 +180,7 @@ const tokenCount = (tokens: number) =>
 
 function LayerGrid({ kind, index }: { kind: LayerKind; index: number }) {
   return (
-    <div className="opens">
+    <div className="part-opens">
       <svg viewBox={`0 0 ${GRID} ${GRID}`} role="img" aria-label={kind === 'full' ? 'Full attention' : 'Windowed attention'} className="layer-grid">
         {Array.from({ length: GRID }, (_, row) =>
           Array.from({ length: row + 1 }, (_, column) => {
@@ -262,7 +262,7 @@ export function OpenFigure() {
           </thead>
           <tbody>
             {OPEN_LAGS.map(({ name, from, to }, i) => (
-              <tr key={name} className="opens">
+              <tr key={name} className="part-opens">
                 <th scope="row">
                   <Part topic={lagTopic(name, i, to)}>{name}</Part>
                 </th>
@@ -320,7 +320,7 @@ export function SearchFigure() {
           const grep = x.grep[delivery]
           const vector = x.vector[delivery]
           return (
-            <li key={`${x.model} ${x.harness}`} className="opens">
+            <li key={`${x.model} ${x.harness}`} className="part-opens">
               <Part topic={searchTopic(x)}>
                 {x.model} <span className="soft">in {x.harness}</span>
               </Part>
@@ -388,7 +388,7 @@ export function ProtocolFigure() {
         }}
       />
       <div className="protocol">
-        <div className="protocol-box opens">
+        <div className="protocol-box part-opens">
           <h3>
             <Part topic={agentTopic(stateful)}>Agent</Part>
           </h3>
@@ -397,14 +397,14 @@ export function ProtocolFigure() {
             {stateful ? (sent === 1 ? 'initialize' : 'Carries a session id') : 'Carries version, client and capabilities'}
           </p>
         </div>
-        <div className="protocol-link opens">
+        <div className="protocol-link part-opens">
           <Part topic={BALANCER}>load balancer</Part>
         </div>
         <ul>
           {SERVERS.map((name, i) => {
             const state = i !== target ? '' : accepted ? 'accepted' : 'refused'
             return (
-              <li key={name} className={`protocol-box opens ${state}`}>
+              <li key={name} className={`protocol-box part-opens ${state}`}>
                 <h3>
                   <Part topic={SERVER}>{name}</Part>
                 </h3>
@@ -479,7 +479,7 @@ export function InjectionFigure() {
       </label>
       <ol className="attack">
         {RISKS.map(({ id, part }) => (
-          <li key={id} className={`opens ${has(id) ? 'open' : ''}`}>
+          <li key={id} className={`part-opens ${has(id) ? 'open' : ''}`}>
             <Part topic={RISK_TOPICS[id]}>{part}</Part>
             {!has(id) && <span className="soft">Removed</span>}
             {id === 'sink' && has(id) && approval && <span className="soft">Waits for approval</span>}
@@ -534,7 +534,7 @@ export function PipelineFigure() {
         <caption>Changes each stage can handle per week</caption>
         <tbody>
           {stages.map((stage) => (
-            <tr key={stage.name} className={`opens ${stage === slowest ? 'slowest' : ''}`}>
+            <tr key={stage.name} className={`part-opens ${stage === slowest ? 'slowest' : ''}`}>
               <th scope="row">
                 <Part topic={stageTopic(stage.name)}>{stage.name}</Part>
               </th>
@@ -570,7 +570,7 @@ export function RulesFigure() {
         {EU_DATES.map(({ date, duty, kind, systems }) => {
           const applies = systems.includes(system)
           return (
-            <li key={duty} className={`opens ${applies ? 'applies' : ''}`}>
+            <li key={duty} className={`part-opens ${applies ? 'applies' : ''}`}>
               <p>
                 <Part topic={dutyTopic(date, duty, kind)}>{longDate(date)}</Part>{' '}
                 <span className="soft">{date <= today ? 'In force' : 'Upcoming'}</span>

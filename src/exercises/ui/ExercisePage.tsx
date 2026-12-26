@@ -14,8 +14,8 @@ import { Workbench } from './Workbench'
 
 function Step({ id, intro, children }: { id: StepId; intro: string; children: ReactNode }) {
   return (
-    <section className="step" id={id}>
-      <div className="step-head">
+    <section className="exercise-step" id={id}>
+      <div className="exercise-step-head">
         <h2>{stepTitle(id)}</h2>
         <p>{intro}</p>
       </div>
@@ -82,7 +82,7 @@ export function ExercisePage({ exercise, step }: { exercise: Exercise; step: str
         </p>
       </div>
 
-      <nav className="steps" aria-label="Steps of this exercise">
+      <nav className="exercise-steps" aria-label="Steps of this exercise">
         <ol className="page">
           {STEPS.map(({ id: stepId, title }) => {
             const done = reached.some((goal) => goal === stepId)

@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render as renderPlain, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ReactNode } from 'react'
-import { afterEach, beforeAll, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { DrillDownProvider } from '../components/drill/DrillDown'
 import { InjectionFigure, ProtocolFigure, SearchFigure } from './figures'
 import {
@@ -17,16 +17,6 @@ import { AREAS, TRENDS } from './sections'
 import { TrendsPage } from './TrendsPage'
 
 afterEach(cleanup)
-
-beforeAll(() => {
-  // jsdom does not implement modal dialogs.
-  HTMLDialogElement.prototype.showModal = function () {
-    this.open = true
-  }
-  HTMLDialogElement.prototype.close = function () {
-    this.open = false
-  }
-})
 
 const render = (ui: ReactNode) => renderPlain(<DrillDownProvider>{ui}</DrillDownProvider>)
 

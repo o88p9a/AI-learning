@@ -67,31 +67,63 @@ export const PARTS_STEPS: readonly SysStep[] = [
   {
     title: 'A task',
     text: 'The prompt plus a clear definition of success. Two experts who read it should agree on whether a result passes.',
+    facts: {
+      in: 'A real case',
+      out: 'A prompt and a definition of success',
+      risk: 'the goal can be read in two ways, so the score measures luck',
+    },
     on: ['task'],
   },
   {
     title: 'A fresh world',
     text: 'A new database, folder or test account for each run. Leftovers from the last run would help or harm the next one.',
+    facts: {
+      in: 'A snapshot of the data',
+      out: 'A clean copy for one run',
+      risk: 'leftovers from the last run make a broken agent pass',
+    },
     on: ['task', 'a', 'env'],
   },
   {
     title: 'One trial',
     text: 'The real agent runs, with its real harness. You are testing the model and the harness together.',
+    facts: {
+      in: 'The task and the copy',
+      out: 'A finished or stopped run',
+      cost: 'As much as a real run',
+      risk: 'the test harness differs from the one in production',
+    },
     on: ['env', 'b', 'agent'],
   },
   {
     title: 'Two kinds of evidence',
     text: 'The transcript shows every message and tool call. The outcome is the state of the world at the end.',
+    facts: {
+      in: 'The run',
+      out: 'What it said, and what really changed',
+      risk: 'you read only what the agent claims it did',
+    },
     on: ['agent', 'c', 'transcript', 'd', 'outcome'],
   },
   {
     title: 'Graders decide',
     text: 'Each one checks a single thing, such as “the refund exists” or “no other order was touched”.',
+    facts: {
+      in: 'Transcript and outcome',
+      out: 'Pass or fail for each check',
+      risk: 'you demand one exact path, and a better one fails',
+    },
     on: ['transcript', 'e', 'outcome', 'f', 'grader'],
   },
   {
     title: 'Run it again',
     text: 'The model is not the same twice, so one trial says little. Repeat it and count how often it passes.',
+    facts: {
+      in: 'The same task',
+      out: 'A rate, such as 8 of 10',
+      cost: 'Every repeat costs a full run',
+      risk: 'you compare two prompts after a single run of each',
+    },
     on: ['grader', 'g', 'score', 'h', 'env'],
   },
 ]
@@ -332,26 +364,51 @@ export const SUITE_STEPS: readonly SysStep[] = [
   {
     title: 'Start with what went wrong',
     text: 'Support tickets, bug reports, and the things you test by hand before a release. Twenty to fifty tasks are enough to begin.',
+    facts: {
+      in: 'Tickets, bug reports, checks done by hand',
+      out: '20 to 50 tasks',
+      risk: 'you wait for a perfect set and never start',
+    },
     on: ['failure', 'a', 'write'],
   },
   {
     title: 'A set that is hard',
     text: 'Capability tasks ask “what can it learn to do?” A low score is good news, because there is room to improve.',
+    facts: {
+      in: 'Tasks the agent often fails',
+      out: 'A low score with room to grow',
+      risk: 'some tasks cannot be solved by anyone',
+    },
     on: ['write', 'b', 'capability'],
   },
   {
     title: 'Change one thing, measure',
     text: 'Now you can compare prompts, tools and models with a number instead of a feeling.',
+    facts: {
+      in: 'One change',
+      out: 'A new score to compare',
+      cost: 'A full run of the set, several times',
+      risk: 'you change two things and cannot say which one helped',
+    },
     on: ['capability', 'c', 'improve', 'd'],
   },
   {
     title: 'A set that must not break',
     text: 'Tasks that pass reliably move over. They ask “can it still do this?” and any drop is an alarm.',
+    facts: {
+      in: 'Tasks that pass reliably',
+      out: 'An alarm when one stops passing',
+    },
     on: ['capability', 'e', 'regression'],
   },
   {
     title: 'Release and keep looking',
     text: 'Users will find cases you did not think of. Each one is the next task.',
+    facts: {
+      in: 'Real use',
+      out: 'The next tasks',
+      risk: 'you stop reading transcripts because the score is high',
+    },
     on: ['regression', 'f', 'ship', 'g', 'failure'],
   },
 ]

@@ -78,7 +78,6 @@ export default function ContextWindow() {
 
       <Section
         id="full"
-        wide
         tldr={
           <>
             You can drop old messages, summarise them, store facts separately, or search the history. Each keeps

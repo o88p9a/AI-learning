@@ -31,26 +31,51 @@ export const GATE_STEPS: readonly SysStep[] = [
   {
     title: 'Cheap checks first',
     text: 'Missing owner, a password in the text, a dead link. Rules find these in milliseconds, before anything is indexed.',
+    facts: {
+      in: 'A changed page',
+      out: 'Passed, or a list of problems',
+      cost: 'Next to nothing, so run them on every change',
+    },
     on: ['change', 'a', 'checks'],
   },
   {
     title: 'Problems go back',
     text: 'The owner of the page gets the message, not the team that runs the assistant. Only the owner can fix the content.',
+    facts: {
+      in: 'A failed check',
+      out: 'A message to the owner',
+      risk: 'the page has no owner',
+    },
     on: ['checks', 'x', 'owner'],
   },
   {
     title: 'Build beside the live version',
     text: 'Readers notice nothing while the new version is built and tested.',
+    facts: {
+      in: 'All pages that passed',
+      out: 'A second index',
+      cost: 'Room for two versions at once',
+    },
     on: ['b', 'candidate'],
   },
   {
     title: 'Ask the test questions',
     text: 'The same questions go to both versions. What counts is which ones got worse, not the average.',
+    facts: {
+      in: 'The same questions for both versions',
+      out: 'A list of answers that got worse',
+      risk: 'the average goes up and hides one dangerous answer',
+    },
     on: ['c', 'tests', 'y', 'owner'],
   },
   {
     title: 'Switch in one step',
     text: 'If nothing broke, the name “live” moves to the new version. The old one stays for a few days, so that you can go back in seconds.',
+    facts: {
+      in: 'A version that passed',
+      out: 'Readers on the new version',
+      risk: 'the old version was deleted, so there is no way back',
+    },
     on: ['tests', 'd', 'live'],
   },
 ]

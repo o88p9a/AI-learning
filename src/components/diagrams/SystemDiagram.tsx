@@ -1,4 +1,5 @@
-import { useState, type KeyboardEvent, type ReactNode } from 'react'
+import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { ActorIcon } from './ActorIcon'
 import {
   ACTOR_NAMES,
   arrow,
@@ -11,7 +12,11 @@ import {
   type SysEdge,
   type SysNode,
 } from './geometry'
-import { StepDetail, Stepper } from './Stepper'
+import { Packets } from './Packets'
+import { StepDetail, Stepper, type Facts } from './Stepper'
+import { textOf } from './textOf'
+import { useInView } from './useInView'
+import { usePlayer } from './usePlayer'
 import { useDrillDown, type DrillTopic } from '../drill/DrillDown'
 import './diagrams.css'
 
@@ -27,12 +32,16 @@ export interface SysFrame {
 export interface SysStep {
   title: string
   text: ReactNode
-  /** Ids of the boxes and arrows this step lights up. */
+  /** Ids of the boxes and arrows this step lights up. Data travels the arrows in this order. */
   on: readonly string[]
   code?: string
+  /** What goes in, what comes out, and what can go wrong. */
+  facts?: Facts
 }
 
 export interface SysSpec {
+  /** Leave out for the usual 360, which fits a phone. */
+  width?: number
   height: number
   nodes: readonly SysNode[]
   edges: readonly SysEdge[]
@@ -46,6 +55,8 @@ interface CanvasProps {
   label: string
   /** The detail behind each box. Boxes that have one can be opened. */
   topicFor?: TopicFor | undefined
+  /** Shows data moving along the lit arrows, or along all of them if nothing is lit. */
+  moving?: boolean
 }
 
 /** Looks up a topic by the box's `topic`, or by its id. */
@@ -90,15 +101,52 @@ function Lines({ text, x, y }: { text: string; x: number; y: number }) {
   )
 }
 
-export function SysCanvas({ spec, on, label, topicFor }: CanvasProps) {
+/**
+ * When data travels each arrow. One after the other, except that arrows which split from one
+ * box or meet in one box are used at the same time.
+ */
+export function turnsOf(edges: readonly Pick<SysEdge, 'from' | 'to' | 'turn'>[]): number[] {
+  let turn = -1
+  let start = 0
+  return edges.map((edge, i) => {
+    if (edge.turn !== undefined) return edge.turn
+    const group = edges.slice(start, i)
+    const together =
+      group.length > 0 &&
+      (group.every((other) => other.from === edge.from && other.to !== edge.to) ||
+        group.every((other) => other.to === edge.to && other.from !== edge.from))
+    if (!together) {
+      turn += 1
+      start = i
+    }
+    return turn
+  })
+}
+
+export function SysCanvas({ spec, on, label, topicFor, moving = false }: CanvasProps) {
   const open = useDrillDown()
+  const svg = useRef<SVGSVGElement>(null)
+  const inView = useInView(svg)
   const nodes = new Map(spec.nodes.map((node) => [node.id, node]))
   const state = (id: string) => (on ? (on.includes(id) ? ' on' : ' off') : '')
 
+  const lit = on
+    ? on.flatMap((id) => spec.edges.filter((edge) => edge.id === id))
+    : [...spec.edges].sort((a, b) => (a.turn ?? 0) - (b.turn ?? 0))
+  const turns = turnsOf(lit)
+  const packets = lit.flatMap((edge, i) => {
+    const from = nodes.get(edge.from)
+    const to = nodes.get(edge.to)
+    if (!from || !to) return []
+    const { path } = arrow(route(from, to, edge))
+    return { id: edge.id, path, actor: from.actor ?? 'data', turn: turns[i] ?? i }
+  })
+
   return (
     <svg
+      ref={svg}
       className="sys"
-      viewBox={`0 0 ${WIDTH} ${spec.height}`}
+      viewBox={`0 0 ${spec.width ?? WIDTH} ${spec.height}`}
       role={topicFor ? 'group' : 'img'}
       aria-label={label}
     >
@@ -116,7 +164,10 @@ export function SysCanvas({ spec, on, label, topicFor }: CanvasProps) {
         if (!from || !to) return null
         const { path, head } = arrow(route(from, to, edge))
         return (
-          <g key={edge.id} className={`sys-edge${state(edge.id)}${edge.dashed ? ' dashed' : ''}`}>
+          <g
+            key={edge.id}
+            className={`sys-edge actor-${from.actor ?? 'data'}${state(edge.id)}${edge.dashed ? ' dashed' : ''}`}
+          >
             <path className="sys-line" d={path} pathLength={edge.dashed ? undefined : 1} />
             <path className="sys-head" d={head} />
           </g>
@@ -133,10 +184,14 @@ export function SysCanvas({ spec, on, label, topicFor }: CanvasProps) {
           >
             <rect x={box.x - box.w / 2} y={box.y - box.h / 2} width={box.w} height={box.h} rx={8} />
             <Lines text={node.label} x={box.x} y={box.y} />
+            {node.actor && (
+              <ActorIcon actor={node.actor} x={box.x - box.w / 2 + 3} y={box.y - box.h / 2 + 3} />
+            )}
             {topic && <DrillMark x={box.x + box.w / 2 - 3} y={box.y - box.h / 2 + 3} />}
           </g>
         )
       })}
+      {moving && <Packets packets={packets} running={inView} />}
       {spec.edges.map((edge) => {
         const from = nodes.get(edge.from)
         const to = nodes.get(edge.to)
@@ -165,6 +220,9 @@ export function ActorKey({ actors }: { actors: readonly Actor[] }) {
     <ul className="actor-key">
       {actors.map((actor) => (
         <li key={actor} className={`actor-${actor}`}>
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <ActorIcon actor={actor} x={10} y={10} />
+          </svg>
           {ACTOR_NAMES[actor]}
         </li>
       ))}
@@ -192,8 +250,8 @@ interface Props {
  * time, and its boxes open into further detail. For a plain sequence, use FlowDiagram.
  */
 export function SystemDiagram({ title, spec, steps, caption, children, topicFor }: Props) {
-  const [index, setIndex] = useState(0)
-  const step = steps[index] ?? steps[0]
+  const player = usePlayer(steps.map((step) => `${step.title} ${textOf(step.text)}`))
+  const step = steps[player.index]
   if (!step) return null
 
   return (
@@ -201,13 +259,15 @@ export function SystemDiagram({ title, spec, steps, caption, children, topicFor 
       <h3>{title}</h3>
       {children}
       <div className="steps">
-        <div className="steps-picture">
-          <SysCanvas spec={spec} on={step.on} label={title} topicFor={topicFor} />
+        <div className="steps-picture" {...player.pauseOnOpen}>
+          <SysCanvas spec={spec} on={step.on} label={title} topicFor={topicFor} moving />
           <ActorKey actors={actorsIn(spec)} />
         </div>
         <div className="steps-text">
-          {steps.length > 1 && <Stepper index={index} count={steps.length} onChange={setIndex} />}
-          <StepDetail title={step.title} text={step.text} code={step.code} />
+          {steps.length > 1 && (
+            <Stepper player={player} titles={steps.map((each) => each.title)} />
+          )}
+          <StepDetail title={step.title} text={step.text} code={step.code} facts={step.facts} />
         </div>
       </div>
       {caption && <figcaption>{caption}</figcaption>}

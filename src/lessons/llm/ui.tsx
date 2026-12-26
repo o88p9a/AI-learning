@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { Facts } from '../../components/diagrams/Stepper'
 import { DrillButton, type DrillTopic } from '../../components/drill/DrillDown'
 import { FlowDiagram, type FlowNode } from '../../components/FlowDiagram'
 import { findLesson } from '../registry'
@@ -35,8 +36,16 @@ export function Figure({
   )
 }
 
-/** A step for `Flow`: its label, what happens, and optionally what opens when it is clicked. */
-export type FlowStep = readonly [label: string, detail: ReactNode, more?: ReactNode]
+/**
+ * A step for `Flow`: its label, what happens, and optionally what opens when it is clicked and
+ * what goes in, comes out and can go wrong.
+ */
+export type FlowStep = readonly [
+  label: string,
+  detail: ReactNode,
+  more?: ReactNode,
+  facts?: Facts,
+]
 
 const paragraph = (content: ReactNode) => (typeof content === 'string' ? <p>{content}</p> : content)
 
@@ -50,11 +59,12 @@ export function Flow({
   loop?: { from: number; to: number; label: string }
   caption?: ReactNode
 }) {
-  const nodes: FlowNode[] = steps.map(([label, detail, more], i) => ({
+  const nodes: FlowNode[] = steps.map(([label, detail, more, facts], i) => ({
     id: String(i),
     label,
     detail: paragraph(detail),
     more: more && paragraph(more),
+    facts,
   }))
   return <FlowDiagram {...rest} steps={nodes} />
 }

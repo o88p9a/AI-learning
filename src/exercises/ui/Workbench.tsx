@@ -75,7 +75,7 @@ export function Workbench({ exercise, design, selected, broken, onChange, onSele
               </div>
             )}
           </section>
-          <section className="dials" aria-label="Numbers to choose">
+          <section className="design-dials" aria-label="Numbers to choose">
             {dials.map((dial) => (
               <DialControl
                 key={dial.id}

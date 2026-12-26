@@ -1,6 +1,6 @@
 import { cleanup, render, screen } from '@testing-library/react'
 import { Suspense } from 'react'
-import { afterEach, beforeAll, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { DrillDownProvider } from '../components/drill/DrillDown'
 import { ProgressProvider } from '../components/ProgressContext'
 import { ProgressStore } from '../lib/progress'
@@ -8,17 +8,6 @@ import { PATH_LESSONS } from './path'
 import { LESSON_FOLDERS, LESSONS } from './registry'
 
 afterEach(cleanup)
-
-beforeAll(() => {
-  // jsdom has no layout, so these only need to exist.
-  class Observer {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
-  }
-  Object.assign(globalThis, { IntersectionObserver: Observer, ResizeObserver: Observer })
-  Object.defineProperty(document, 'fonts', { value: { ready: Promise.resolve() } })
-})
 
 describe('learning path', () => {
   it('has unique ids and includes every lesson folder', () => {

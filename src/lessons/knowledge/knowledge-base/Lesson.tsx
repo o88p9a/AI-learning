@@ -34,7 +34,6 @@ export default function KnowledgeBase() {
     >
       <Section
         id="what"
-        wide
         tldr="It is a pipeline with people in it. Text flows from the sources to the reader, and questions flow back to the people who can fix the text."
         example="A customer asks where data is stored, and no page says so. The question lands on a list, support writes the page, and the next customer gets an answer."
         figures={<Diagram title="The whole system" spec={SYSTEM} steps={SYSTEM_STEPS} />}
@@ -114,7 +113,6 @@ export default function KnowledgeBase() {
 
       <Section
         id="first"
-        wide
         tldr="Take one group of readers, one source and 30 questions through all the steps by hand. Automate afterwards."
         example="In the first week, you export the help centre, delete a third of it, and answer 21 of 30 questions. Now you know what to fix."
         figures={<FirstVersion />}

@@ -1,3 +1,4 @@
+import { SUMMARIES } from '../summaries'
 import source from '../samples/streamWithFallback.ts?raw'
 import { CACHE_READ, callCost, count, dollars, duration, percent, SPEED } from '../numbers'
 import { insideSupportChat } from './inside/supportChat'
@@ -10,10 +11,7 @@ const PER_TURN = 250
 const OUTPUT = 300
 
 export const supportChat: Exercise = {
-  id: 'support-chat',
-  level: 'Easy',
-  title: 'Support chat assistant',
-  summary: 'Answer product questions in a chat box, fast and within a fixed budget.',
+  ...SUMMARIES['support-chat'],
   tldr: 'A chat assistant is a thin API around a model call. The design work is everything around that call: what you resend each turn, what happens when the provider fails, and who can run up the bill.',
   example:
     '“How do I add a teammate?” goes to your API with the last few turns. The API adds your instructions, calls the model, and passes the words on as they arrive.',

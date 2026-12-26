@@ -100,7 +100,6 @@ export default function KbSources() {
 
       <Section
         id="stages"
-        wide
         tldr="Store the result of each stage. Then a change only repeats the stages after it, and you never have to download everything twice."
         example="A better PDF parser runs over the raw copy in 20 minutes. Downloading 60,000 files again would take a week."
         figures={<Diagram title="What has to run again?" spec={STAGES} steps={STAGES_STEPS} />}
