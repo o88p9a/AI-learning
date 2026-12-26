@@ -6,60 +6,81 @@ site shows no trace of it.
 
 ## Switch it on
 
-About half an hour. Google and Facebook are independent: the site offers only the ones you have
-switched on in Supabase, so you can start with one.
+About ten minutes. Learners then sign in with an email address and a password.
 
-### 1. Create the Supabase project
-
-1. [Create a project](https://supabase.com/dashboard/new) on the Free plan, in a region near your
-   learners.
+1. [Create a Supabase project](https://supabase.com/dashboard/new) on the Free plan, in a region near
+   your learners.
 2. Open **SQL Editor**, paste all of
    [`20261226210000_accounts.sql`](../supabase/migrations/20261226210000_accounts.sql) and run it once.
-3. Open **Authentication > URL Configuration**. Set **Site URL** to
-   `https://o88p9a.github.io/AI-learning/`, and add the same address under **Redirect URLs**.
-4. Open **Authentication > Sign In / Providers** and switch **Email** off, because the site does not
-   use it.
+3. Open **Authentication > Sign In / Providers > Email**. Leave the provider on, switch **Confirm
+   email** off, and set the minimum password length to 8. Confirming needs a mail service, see below.
+4. Open **Connect** and copy the project URL and the publishable key (`sb_publishable_…`). Both are
+   public. Never use the secret key here.
+5. In this repository, open **Settings > Secrets and variables > Actions > Variables** and add
+   `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`.
+6. In **Actions > Deploy to GitHub Pages**, choose **Run workflow**. "Sign in" then appears at the top
+   of the site.
 
-### 2. Google
+To switch accounts off again, delete the two variables and deploy.
+
+## A forgotten password
+
+The site sends no email, so learners cannot reset a password themselves. If someone you can identify
+asks, set a temporary one in the SQL Editor, and tell them to change it on their account page:
+
+```sql
+update auth.users
+set encrypted_password = extensions.crypt('a-temporary-password', extensions.gen_salt('bf'))
+where email = 'learner@example.com';
+```
+
+Supabase's own mail service is no way around this. It delivers only to members of your Supabase team,
+two messages an hour. Sending to learners needs
+[your own mail service](https://supabase.com/docs/guides/auth/auth-smtp). Once you have connected one,
+switch **Confirm email** on and set the **Site URL** and a **Redirect URL** as described below. The site
+notices, and asks new learners to open the link in their email. Resetting a password by email is not
+built yet.
+
+## Add Google, Facebook or GitHub
+
+The site shows a button for each one you switch on in Supabase, so this needs no change to the code.
+
+**Connect a mail service and switch on "Confirm email" first.** Supabase joins accounts that have the
+same email address. Without confirmation, someone could sign up with another person's address and
+later share the account that person opens with Google.
+
+Then open **Authentication > URL Configuration**, set **Site URL** to
+`https://o88p9a.github.io/AI-learning/`, and add the same address under **Redirect URLs**. The callback
+URL that each provider asks for is on its page under **Sign In / Providers**:
+`https://<project>.supabase.co/auth/v1/callback`.
+
+### Google
 
 1. In [Google Auth Platform](https://console.cloud.google.com/auth/overview), create a project and
    fill in **Branding**. The privacy policy is `https://o88p9a.github.io/AI-learning/privacy.html`.
 2. Under **Audience**, choose **External** and publish the app.
-3. Under **Clients**, create a **Web application**. The JavaScript origin is
-   `https://o88p9a.github.io`. The redirect URI is the callback URL that Supabase shows under
-   **Sign In / Providers > Google**, `https://<project>.supabase.co/auth/v1/callback`.
-4. Copy the client ID and secret into that same Supabase page and switch Google on.
+3. Under **Clients**, create a **Web application** with the JavaScript origin
+   `https://o88p9a.github.io` and the callback URL as redirect URI.
+4. Copy the client ID and secret into Supabase and switch Google on.
 
 Learners see `<project>.supabase.co` on Google's page, because the Free plan has no custom domain.
 
-### 3. Facebook
+### Facebook
 
 1. In [Meta for Developers](https://developers.facebook.com/apps/), create an app with the use case
    **Authentication and Account Creation**, and make sure both `public_profile` and `email` are added.
-2. In the Facebook Login settings, add the callback URL from Supabase under
-   **Valid OAuth Redirect URIs**.
+2. In the Facebook Login settings, add the callback URL under **Valid OAuth Redirect URIs**.
 3. Under **Settings > Basic**, add an icon, the privacy policy address above, and
    `https://o88p9a.github.io/AI-learning/privacy.html#delete` for data deletion.
-4. Copy the App ID and App Secret into Supabase under **Sign In / Providers > Facebook** and switch it
-   on. Some people have no email address on Facebook, so allow users without an email there.
+4. Copy the App ID and App Secret into Supabase and switch Facebook on. Some people have no email
+   address on Facebook, so allow users without an email there.
 5. Publish the app. Until it is live, only people with a role in it can sign in. Facebook may review
    it first, which [usually takes one to five working days](https://supabase.com/docs/guides/auth/social-sign-in/auth-facebook).
 
-### 4. GitHub, optional
+### GitHub
 
-Create an [OAuth app](https://github.com/settings/applications/new) with the callback URL from
-Supabase, and copy its ID and secret into **Sign In / Providers > GitHub**. There is no review.
-
-### 5. Connect the site
-
-1. In the Supabase dashboard, open **Connect** and copy the project URL and the publishable key
-   (`sb_publishable_…`). Both are public. Never use the secret key here.
-2. In this repository, open **Settings > Secrets and variables > Actions > Variables** and add
-   `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`.
-3. In **Actions > Deploy to GitHub Pages**, choose **Run workflow**. "Sign in" then appears at the top
-   of the site.
-
-To switch accounts off again, delete the two variables and deploy.
+Create an [OAuth app](https://github.com/settings/applications/new) with the callback URL, and copy its
+ID and secret into Supabase. There is no review.
 
 ## Keep in mind
 

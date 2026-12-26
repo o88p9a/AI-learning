@@ -1,7 +1,7 @@
 import type { Progress } from '../lib/progress'
 import type { StudySession } from './study'
 
-/** In the order the buttons appear. Only those switched on in Supabase are shown. */
+/** Other accounts to sign in with, in the order the buttons appear. Only those switched on in Supabase are shown. */
 export const PROVIDERS = [
   { id: 'google', name: 'Google' },
   { id: 'facebook', name: 'Facebook' },
@@ -15,7 +15,22 @@ export interface Learner {
   id: string
   name: string
   email: string | undefined
+  /** Signs in with an email address and a password, not only through another account. */
+  hasPassword: boolean
 }
+
+/** Which ways to sign in are switched on. */
+export interface SignInOptions {
+  password: boolean
+  /** A new account waits until the learner has opened a link sent to them. */
+  confirmsEmail: boolean
+  providers: Provider[]
+}
+
+export const PASSWORD_LENGTH = 8
+
+/** A refusal that the learner can do something about. The message is written for them. */
+export class AccountError extends Error {}
 
 /**
  * What the site needs from the service behind accounts. Every call can fail, as when the learner
@@ -23,11 +38,14 @@ export interface Learner {
  * rows meant for someone else, which can happen if another tab has just changed accounts.
  */
 export interface AccountApi {
-  /** The ways to sign in that are switched on. */
-  providers(): Promise<Provider[]>
+  options(): Promise<SignInOptions>
+  /** Returns null when the learner first has to open the link in an email. */
+  signUp(email: string, password: string): Promise<Learner | null>
+  signInWithPassword(email: string, password: string): Promise<Learner>
+  changePassword(email: string, current: string, next: string): Promise<void>
   /** Leaves the site for the provider's own page. */
   signIn(provider: Provider): Promise<void>
-  /** Completes a sign-in after the provider has sent the learner back. */
+  /** Completes a sign-in after a provider, or the link in an email, has sent the learner back. */
   finishSignIn(code: string): Promise<Learner>
   /** Who is signed in, or null when the sign-in has run out. */
   learner(): Promise<Learner | null>

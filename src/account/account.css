@@ -70,13 +70,73 @@
   background: var(--sunken);
 }
 
+/* As tall as the form, so the page does not jump when it appears. */
+.account-sign-in {
+  display: grid;
+  gap: 2rem;
+  align-content: start;
+  max-width: 24rem;
+  min-height: 21rem;
+  margin-bottom: 2.5rem;
+}
+
+.account-form,
 .account-buttons {
   display: grid;
-  gap: 0.75rem;
-  max-width: 22rem;
-  min-height: 10.5rem;
-  align-content: start;
-  margin-bottom: 2.5rem;
+  gap: 1rem;
+  width: 100%;
+  max-width: 24rem;
+}
+
+.account-form > .button {
+  justify-self: start;
+}
+
+.account-form label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+.account-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.account-field small {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.account-form input {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--control-line);
+  border-radius: 6px;
+  background: var(--surface);
+  font-weight: 400;
+}
+
+.account-password {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.account-password .chip {
+  flex: none;
+}
+
+.account-problem {
+  color: var(--wrong);
+  font-weight: 600;
+}
+
+.account-form p:empty,
+.account-buttons p:empty {
+  display: none;
 }
 
 .account-provider {
@@ -136,7 +196,7 @@
   margin-bottom: 1.5rem;
 }
 
-.account-delete {
+.account-section {
   display: grid;
   gap: 0.75rem;
   justify-items: start;
@@ -145,7 +205,7 @@
   border-top: 1px solid var(--line);
 }
 
-.account-delete h2 {
+.account-section h2 {
   margin-bottom: 0;
 }
 

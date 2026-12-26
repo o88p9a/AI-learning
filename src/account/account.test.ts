@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { emptyProgress, localStorageBackend, mergeProgress, ProgressStore, type Progress } from '../lib/progress'
 import { Account } from './account'
-import type { AccountApi, Learner } from './api'
+import { AccountError, type AccountApi, type Learner } from './api'
 import { rememberPage, takeRedirect } from './redirect'
 import type { StudySession } from './study'
 
-const DANA: Learner = { id: 'dana', name: 'Dana', email: 'dana@example.com' }
-const SAM: Learner = { id: 'sam', name: 'Sam', email: undefined }
+const DANA: Learner = { id: 'dana', name: 'Dana', email: 'dana@example.com', hasPassword: true }
+const SAM: Learner = { id: 'sam', name: 'Sam', email: undefined, hasPassword: false }
 
 /** The account service, in memory. */
 class FakeService implements AccountApi {
@@ -21,9 +21,19 @@ class FakeService implements AccountApi {
   private reach() {
     if (this.offline) throw new Error('offline')
   }
-  async providers() {
-    return ['google' as const]
+  /** New accounts wait for a link in an email. */
+  confirmsEmail = false
+
+  async options() {
+    return { password: true, confirmsEmail: this.confirmsEmail, providers: [] }
   }
+  async signUp() {
+    return this.confirmsEmail ? null : this.finishSignIn()
+  }
+  async signInWithPassword() {
+    return this.finishSignIn()
+  }
+  async changePassword() {}
   async signIn() {}
   async finishSignIn() {
     if (this.next instanceof Error) throw this.next
@@ -119,6 +129,37 @@ describe('signing in', () => {
     expect(sections()).toEqual(['intro', 'why'])
     expect(service.saved.dana?.lessons.rag?.sections).toEqual(['intro', 'why'])
     expect(localStorage.getItem('ai-learning:progress')).toBeNull()
+  })
+
+  it('works with a password too, for new and existing accounts', async () => {
+    const { store, account } = visit()
+    store.visitSection('rag', 'why')
+    account.start(null)
+    expect(await account.signUp('dana@example.com', 'long enough')).toBe(true)
+    await settle()
+    expect(account.getState()).toMatchObject({ kind: 'member', learner: DANA })
+    expect(service.saved.dana?.lessons.rag?.sections).toEqual(['why'])
+
+    await account.signOut()
+    await account.signInWithPassword('dana@example.com', 'long enough')
+    await settle()
+    expect(store.getSnapshot().progress.lessons.rag?.sections).toEqual(['why'])
+  })
+
+  it('leaves a new account signed out while its email is not confirmed', async () => {
+    service.confirmsEmail = true
+    const { account } = visit()
+    account.start(null)
+    expect(await account.signUp('dana@example.com', 'long enough')).toBe(false)
+    expect(account.getState()).toEqual({ kind: 'guest' })
+  })
+
+  it('stays signed out and passes the reason on when the password is wrong', async () => {
+    service.next = new AccountError('The password is not right.')
+    const { account } = visit()
+    account.start(null)
+    await expect(account.signInWithPassword('dana@example.com', 'wrong')).rejects.toThrow('not right')
+    expect(account.getState()).toEqual({ kind: 'guest' })
   })
 
   it('says so when it was cancelled or failed, and keeps the progress', async () => {

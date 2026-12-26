@@ -21,8 +21,8 @@ Beside them are:
 Every concept opens with a TL;DR and a basic example. Diagrams play step by step, show data moving
 through the system, and open into more detail when you select a part.
 
-Progress and scores are saved in the browser. Learners who want them on every device can sign in with
-Google, Facebook or GitHub, which also records their study sessions. This is off until you
+Progress and scores are saved in the browser. Learners who want them on every device can create an
+account with an email address and a password, which also records their study sessions. This is off until you
 [connect a free Supabase project](docs/accounts.md).
 
 ![The home page: a diagram follows one question from the user through the agent harness to the model, retrieval and tools](docs/screenshots/site-home.png)

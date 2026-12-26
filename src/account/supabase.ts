@@ -1,6 +1,6 @@
-import { createClient, isAuthRetryableFetchError, type User } from '@supabase/supabase-js'
+import { createClient, isAuthRetryableFetchError, type AuthError, type User } from '@supabase/supabase-js'
 import { emptyProgress, type Progress } from '../lib/progress'
-import { PROVIDERS, type AccountApi, type Learner } from './api'
+import { AccountError, PASSWORD_LENGTH, PROVIDERS, type AccountApi, type Learner } from './api'
 import type { AccountConfig } from './config'
 import type { StudySession } from './study'
 
@@ -22,6 +22,25 @@ interface SessionRow {
   last_active_at: string
   active_seconds: number
   pages: string[]
+}
+
+/** The refusals of Supabase that a learner can do something about. */
+const REFUSALS: Record<string, string> = {
+  invalid_credentials: 'The email address or the password is not right.',
+  user_already_exists: 'There is already an account with this email address. Sign in instead.',
+  email_exists: 'There is already an account with this email address. Sign in instead.',
+  email_not_confirmed: 'Open the link in the email we sent you first, then sign in.',
+  email_address_invalid: 'This email address cannot be used. Check it for typing mistakes.',
+  validation_failed: 'This email address cannot be used. Check it for typing mistakes.',
+  weak_password: `This password is too easy to guess. Use at least ${PASSWORD_LENGTH} characters.`,
+  same_password: 'This is already your password. Choose a new one.',
+  signup_disabled: 'New accounts are closed at the moment.',
+  over_request_rate_limit: 'Too many attempts. Wait a few minutes and try again.',
+}
+
+function refusal(error: AuthError): Error {
+  const message = error.code && REFUSALS[error.code]
+  return message ? new AccountError(message) : error
 }
 
 /** Supabase returns at most this many rows per request, unless the project allows more. */
@@ -54,11 +73,44 @@ export function connect({ url, key }: AccountConfig): AccountApi {
   }
 
   return {
-    async providers() {
+    async options() {
       const response = await fetch(`${url}/auth/v1/settings`, { headers: { apikey: key } })
       if (!response.ok) throw new Error(`The account service answered ${response.status}.`)
-      const { external } = (await response.json()) as { external: Record<string, boolean> }
-      return PROVIDERS.map(({ id }) => id).filter((id) => external[id])
+      const { external, mailer_autoconfirm } = (await response.json()) as {
+        external: Record<string, boolean>
+        mailer_autoconfirm: boolean
+      }
+      return {
+        password: external.email ?? false,
+        confirmsEmail: !mailer_autoconfirm,
+        providers: PROVIDERS.map(({ id }) => id).filter((id) => external[id]),
+      }
+    },
+
+    async signUp(email, password) {
+      const { data, error } = await client.auth.signUp({
+        email,
+        password,
+        options: { emailRedirectTo: window.location.origin + window.location.pathname },
+      })
+      if (error) throw refusal(error)
+      return data.session && toLearner(data.session.user)
+    },
+
+    async signInWithPassword(email, password) {
+      const { data, error } = await client.auth.signInWithPassword({ email, password })
+      if (error) throw refusal(error)
+      return toLearner(data.user)
+    },
+
+    async changePassword(email, current, next) {
+      // Supabase itself checks the current password only if the project asks for it.
+      const check = await client.auth.signInWithPassword({ email, password: current })
+      if (check.error?.code === 'invalid_credentials')
+        throw new AccountError('Your current password is not right.')
+      if (check.error) throw refusal(check.error)
+      const { error } = await client.auth.updateUser({ password: next, current_password: current })
+      if (error) throw refusal(error)
     },
 
     async signIn(provider) {
@@ -185,11 +237,12 @@ export function connect({ url, key }: AccountConfig): AccountApi {
   }
 }
 
-function toLearner({ id, email, user_metadata: about }: User): Learner {
+function toLearner({ id, email, user_metadata: about, app_metadata: { providers } }: User): Learner {
   const name = [about.full_name, about.name, about.user_name, email].find(
     (value): value is string => typeof value === 'string' && value !== '',
   )
-  return { id, name: name ?? 'Learner', email: email || undefined }
+  const hasPassword = Array.isArray(providers) && providers.includes('email')
+  return { id, name: name ?? 'Learner', email: email || undefined, hasPassword }
 }
 
 /** Postgres writes times its own way, and the time identifies an attempt. */

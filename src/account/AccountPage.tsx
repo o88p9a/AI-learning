@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import type { Account, AccountState } from './account'
 import { useAccountState } from './AccountContext'
-import { PROVIDERS, type Provider } from './api'
+import { AccountError, PASSWORD_LENGTH, PROVIDERS, type Provider, type SignInOptions } from './api'
 import { ProviderLogo } from './ProviderLogo'
 import { rememberPage } from './redirect'
 
@@ -35,7 +35,7 @@ function Guest({ account, state }: { account: Account; state: AccountState | nul
         {state?.kind === 'guest' && state.notice}
         {state?.kind === 'signing-in' && 'Signing you in…'}
       </p>
-      {state?.kind !== 'signing-in' && <SignInButtons account={account} />}
+      {state?.kind !== 'signing-in' && <SignIn account={account} />}
 
       <h2>With and without an account</h2>
       <div className="scroll">
@@ -68,35 +68,23 @@ function Guest({ account, state }: { account: Account; state: AccountState | nul
   )
 }
 
-function SignInButtons({ account }: { account: Account }) {
-  const [providers, setProviders] = useState<readonly Provider[] | 'loading' | 'failed'>('loading')
+function SignIn({ account }: { account: Account }) {
+  const [options, setOptions] = useState<SignInOptions | 'loading' | 'failed'>('loading')
   const [attempt, setAttempt] = useState(0)
-  const [leaving, setLeaving] = useState<Provider>()
 
   useEffect(() => {
     let current = true
-    account.providers().then(
-      (list) => current && setProviders(list),
-      () => current && setProviders('failed'),
+    account.options().then(
+      (loaded) => current && setOptions(loaded),
+      () => current && setOptions('failed'),
     )
     return () => {
       current = false
     }
   }, [account, attempt])
 
-  const signIn = async (provider: Provider) => {
-    setLeaving(provider)
-    rememberPage()
-    try {
-      await account.signIn(provider)
-    } catch {
-      setProviders('failed')
-    }
-    setLeaving(undefined)
-  }
-
-  if (providers === 'loading') return <p className="account-buttons">Loading the ways to sign in…</p>
-  if (providers === 'failed' || providers.length === 0)
+  if (options === 'loading') return <p className="account-sign-in">Loading…</p>
+  if (options === 'failed' || (!options.password && options.providers.length === 0))
     return (
       <div className="account-notice" role="alert">
         <p>Signing in is not available right now. Everything else works, and your scores are saved in this browser.</p>
@@ -104,7 +92,7 @@ function SignInButtons({ account }: { account: Account }) {
           type="button"
           className="button quiet"
           onClick={() => {
-            setProviders('loading')
+            setOptions('loading')
             setAttempt(attempt + 1)
           }}
         >
@@ -112,6 +100,144 @@ function SignInButtons({ account }: { account: Account }) {
         </button>
       </div>
     )
+  return (
+    <div className="account-sign-in">
+      {options.password && <PasswordForm account={account} confirmsEmail={options.confirmsEmail} />}
+      {options.providers.length > 0 && <ProviderButtons account={account} providers={options.providers} />}
+    </div>
+  )
+}
+
+const UNREACHABLE = 'Your account cannot be reached right now. Check your connection and try again.'
+const explain = (error: unknown) => (error instanceof AccountError ? error.message : UNREACHABLE)
+
+/** The value of a field of a submitted form. */
+const field = (form: HTMLFormElement, name: string) => String(new FormData(form).get(name) ?? '')
+
+function PasswordForm({ account, confirmsEmail }: { account: Account; confirmsEmail: boolean }) {
+  const [creating, setCreating] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [problem, setProblem] = useState('')
+  const [sentTo, setSentTo] = useState('')
+
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const form = event.currentTarget
+    const email = field(form, 'email').trim()
+    const password = field(form, 'password')
+    setBusy(true)
+    setProblem('')
+    try {
+      if (!creating) await account.signInWithPassword(email, password)
+      else if (!(await account.signUp(email, password))) setSentTo(email)
+    } catch (error) {
+      setProblem(explain(error))
+    }
+    setBusy(false)
+  }
+
+  if (sentTo)
+    return (
+      <p className="account-notice" role="status">
+        We sent an email to {sentTo}. Open the link in it to finish creating your account.
+      </p>
+    )
+  return (
+    <form className="account-form" onSubmit={(event) => void submit(event)}>
+      <div className="choice" role="group" aria-label="Sign in or create an account">
+        {[false, true].map((create) => (
+          <button
+            key={String(create)}
+            type="button"
+            aria-pressed={creating === create}
+            onClick={() => {
+              setCreating(create)
+              setProblem('')
+            }}
+          >
+            {create ? 'I am new here' : 'I have an account'}
+          </button>
+        ))}
+      </div>
+      <label>
+        Email
+        <input type="email" name="email" autoComplete="username" required maxLength={254} />
+      </label>
+      <PasswordField
+        label="Password"
+        name="password"
+        isNew={creating}
+        note={
+          creating && !confirmsEmail
+            ? 'Keep it somewhere safe, such as a password manager. A forgotten password cannot be reset by email yet.'
+            : undefined
+        }
+      />
+      <p role="alert" className="account-problem">
+        {problem}
+      </p>
+      <button type="submit" className="button" disabled={busy}>
+        {busy ? 'One moment…' : creating ? 'Create account' : 'Sign in'}
+      </button>
+    </form>
+  )
+}
+
+interface PasswordFieldProps {
+  label: string
+  name: string
+  /** A password being chosen, rather than one that exists. */
+  isNew: boolean
+  note?: string | undefined
+}
+
+function PasswordField({ label, name, isNew, note }: PasswordFieldProps) {
+  const [shown, setShown] = useState(false)
+  const about = `${name}-about`
+  return (
+    <div className="account-field">
+      <label htmlFor={name}>{label}</label>
+      <div className="account-password">
+        <input
+          id={name}
+          type={shown ? 'text' : 'password'}
+          name={name}
+          autoComplete={isNew ? 'new-password' : 'current-password'}
+          required
+          minLength={isNew ? PASSWORD_LENGTH : undefined}
+          // The most that Supabase can store.
+          maxLength={72}
+          aria-describedby={isNew ? about : undefined}
+        />
+        <button type="button" className="chip" aria-pressed={shown} onClick={() => setShown(!shown)}>
+          Show<span className="visually-hidden"> {label.toLowerCase()}</span>
+        </button>
+      </div>
+      {isNew && (
+        <small id={about}>
+          At least {PASSWORD_LENGTH} characters. {note}
+        </small>
+      )}
+    </div>
+  )
+}
+
+function ProviderButtons({ account, providers }: { account: Account; providers: readonly Provider[] }) {
+  const [leaving, setLeaving] = useState<Provider>()
+  const [failed, setFailed] = useState(false)
+
+  const signIn = async (provider: Provider) => {
+    setLeaving(provider)
+    setFailed(false)
+    rememberPage()
+    try {
+      await account.signIn(provider)
+    } catch {
+      setFailed(true)
+    }
+    setLeaving(undefined)
+  }
+
   return (
     <div className="account-buttons">
       {PROVIDERS.filter(({ id }) => providers.includes(id)).map(({ id, name }) => (
@@ -126,6 +252,9 @@ function SignInButtons({ account }: { account: Account }) {
           {leaving === id ? `Opening ${name}…` : `Continue with ${name}`}
         </button>
       ))}
+      <p role="alert" className="account-problem">
+        {failed && UNREACHABLE}
+      </p>
     </div>
   )
 }
@@ -171,8 +300,50 @@ function Member({ account, state }: { account: Account; state: Extract<AccountSt
           {leaving ? 'Signing out…' : 'Sign out'}
         </button>
       </div>
+      {learner.hasPassword && <ChangePassword account={account} email={learner.email} />}
       <DeleteAccount account={account} />
     </>
+  )
+}
+
+function ChangePassword({ account, email }: { account: Account; email: string | undefined }) {
+  const [busy, setBusy] = useState(false)
+  const [problem, setProblem] = useState('')
+  const [changed, setChanged] = useState(false)
+
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const form = event.currentTarget
+    setBusy(true)
+    setProblem('')
+    setChanged(false)
+    try {
+      await account.changePassword(field(form, 'current-password'), field(form, 'new-password'))
+      setChanged(true)
+      form.reset()
+    } catch (error) {
+      setProblem(explain(error))
+    }
+    setBusy(false)
+  }
+
+  return (
+    <section className="account-section">
+      <h2>Change your password</h2>
+      <form className="account-form" onSubmit={(event) => void submit(event)}>
+        {/* Tells password managers which account this is. */}
+        <input type="hidden" name="username" autoComplete="username" value={email ?? ''} />
+        <PasswordField label="Current password" name="current-password" isNew={false} />
+        <PasswordField label="New password" name="new-password" isNew />
+        <p role="alert" className="account-problem">
+          {problem}
+        </p>
+        <button type="submit" className="button quiet" disabled={busy}>
+          {busy ? 'One moment…' : 'Change password'}
+        </button>
+        <p role="status">{changed && 'Your password is changed.'}</p>
+      </form>
+    </section>
   )
 }
 
@@ -190,7 +361,7 @@ function DeleteAccount({ account }: { account: Account }) {
   }
 
   return (
-    <section className="account-delete">
+    <section className="account-section">
       <h2>Delete your account</h2>
       <p>
         This deletes your scores, study sessions and sign-in details. To keep your scores, export them from{' '}
