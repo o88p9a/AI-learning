@@ -1,4 +1,5 @@
-import { Suspense, useEffect, useRef, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useRef, type ReactNode } from 'react'
+import { useAccount } from './account/AccountContext'
 import { DrillDownProvider } from './components/drill/DrillDown'
 import { CourseNav } from './components/shell/CourseNav'
 import { ErrorBoundary } from './components/shell/ErrorBoundary'
@@ -13,10 +14,13 @@ import { PathPage } from './pages/PathPage'
 import { ProgressPage } from './pages/ProgressPage'
 import { PAGES } from './pages/pages'
 
+const AccountPage = lazy(() => import('./account/AccountPage'))
+
 export function App() {
   const [page, section, step] = useHashRoute()
   const lesson = findLesson(page)
   const other = PAGES.find(({ id }) => id === page)
+  const account = useAccount()
   const { title, content } = resolve()
   const main = useRef<HTMLElement>(null)
   const shown = useRef(page)
@@ -28,6 +32,8 @@ export function App() {
     if (page === undefined) return { content: <Home /> }
     if (page === 'path') return { title: 'All lessons', content: <PathPage stage={section} /> }
     if (page === 'progress') return { title: 'Your progress', content: <ProgressPage /> }
+    if (page === 'account' && account)
+      return { title: 'Your account', content: <AccountPage account={account} /> }
     return { title: 'Page not found', content: <NotFound page={page} /> }
   }
 

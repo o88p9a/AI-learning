@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { AccountLink } from '../../account/AccountLink'
 import { useCurrentSection } from '../../lib/currentSection'
 import { lessonProgress } from '../../lib/progress'
 import { setTheme, useTheme } from '../../lib/theme'
@@ -46,6 +47,7 @@ export function SiteHeader({ page, lesson }: Props) {
           ))}
         </nav>
         <Search />
+        <AccountLink current={page === 'account'} />
         <button
           type="button"
           className="icon-button"

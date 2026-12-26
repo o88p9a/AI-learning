@@ -21,6 +21,10 @@ Beside them are:
 Every concept opens with a TL;DR and a basic example. Diagrams play step by step, show data moving
 through the system, and open into more detail when you select a part.
 
+Progress and scores are saved in the browser. Learners who want them on every device can sign in with
+Google, Facebook or GitHub, which also records their study sessions. This is off until you
+[connect a free Supabase project](docs/accounts.md).
+
 ![The home page: a diagram follows one question from the user through the agent harness to the model, retrieval and tools](docs/screenshots/site-home.png)
 
 ## Develop
@@ -66,5 +70,9 @@ If Pages was off during a push, the deploy job fails. Turn it on and re-run that
 - `src/lessons/attention/examples/`: the code shown in the lesson (TypeScript is tested in CI, Python is not)
 - `src/exercises/`: the system design exercises. Each file in `content/` is one exercise with its simulator, and `samples/` holds the code it shows
 - `src/interview/`: the interview questions. `list.ts` holds the questions, `answers/` their model answers, and `voice/` speech recognition and reading aloud, both done by the browser
+- `src/account/`: optional accounts. `account.ts` decides whose progress is on screen, `sync.ts` keeps the browser and the account the same, `study.ts` records study sessions, and `supabase.ts` is the only file that knows the service
+- `supabase/migrations/`: the database tables and their access rules, tested in `src/account/schema.test.ts`
+- `public/privacy.html`: what is saved and where. Keep it true when that changes
 - `src/components/Quiz.tsx`: the quiz, reusable by later lessons
-- `docs/persistence.md`: the options compared for saving progress
+- `docs/persistence.md`: how progress is saved, and the options compared
+- `docs/accounts.md`: how to switch on accounts, and how they work

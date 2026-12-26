@@ -944,6 +944,21 @@ main:focus {
   gap: 0.7rem;
 }
 
+@media (max-width: 72rem) {
+  .search-button {
+    min-width: 8rem;
+  }
+
+  .site-links a {
+    padding-inline: 0.5rem;
+    white-space: nowrap;
+  }
+
+  .site-name {
+    margin-right: 0.5rem;
+  }
+}
+
 @media (max-width: 56rem) {
   .site-links {
     display: none;

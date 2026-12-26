@@ -84,7 +84,11 @@ export function parseProgress(serialized: string): Progress {
     ) {
       throw new Error(`The progress for lesson "${id}" is damaged.`)
     }
-    lessons[id] = { sections: lesson.sections, attempts: lesson.attempts }
+    lessons[id] = {
+      sections: lesson.sections,
+      // One spelling per moment, because the time also identifies the attempt.
+      attempts: lesson.attempts.map((attempt) => ({ ...attempt, at: new Date(attempt.at).toISOString() })),
+    }
   }
   return { version: 1, lessons }
 }
@@ -104,6 +108,21 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
   return { version: 1, lessons }
 }
 
+/** The part of `progress` that `other` does not have yet. Lessons with nothing new are left out. */
+export function missingFrom(other: Progress, progress: Progress): Progress {
+  const lessons: Record<string, LessonProgress> = {}
+  for (const [id, lesson] of Object.entries(progress.lessons)) {
+    const there = lessonProgress(other, id)
+    const times = new Set(there.attempts.map(({ at }) => at))
+    const sections = lesson.sections.filter((section) => !there.sections.includes(section))
+    const attempts = lesson.attempts.filter(({ at }) => !times.has(at))
+    if (sections.length + attempts.length > 0) lessons[id] = { sections, attempts }
+  }
+  return { version: 1, lessons }
+}
+
+export const isEmpty = (progress: Progress): boolean => Object.keys(progress.lessons).length === 0
+
 export function bestAttempt(lesson: LessonProgress): QuizAttempt | undefined {
   return lesson.attempts.reduce<QuizAttempt | undefined>(
     (best, x) => (!best || x.score / x.total > best.score / best.total ? x : best),
@@ -118,13 +137,20 @@ export function lessonProgress(progress: Progress, id: string): LessonProgress {
 export class ProgressStore {
   private snapshot: ProgressSnapshot
   private readonly listeners = new Set<() => void>()
+  private unwatch: (() => void) | undefined
 
-  constructor(private readonly backend: ProgressBackend) {
+  constructor(private backend: ProgressBackend) {
     this.snapshot = this.load()
-    backend.watch?.(() => {
-      this.snapshot = this.load()
-      this.notify()
-    })
+    this.watch()
+  }
+
+  /** Shows and saves the document of another backend, as when a learner signs in or out. */
+  switchTo(backend: ProgressBackend): void {
+    this.unwatch?.()
+    this.backend = backend
+    this.snapshot = this.load()
+    this.watch()
+    this.notify()
   }
 
   getSnapshot = (): ProgressSnapshot => this.snapshot
@@ -137,15 +163,15 @@ export class ProgressStore {
   visitSection(lessonId: string, sectionId: string): void {
     const lesson = lessonProgress(this.snapshot.progress, lessonId)
     if (lesson.sections.includes(sectionId)) return
-    this.merge({ [lessonId]: { sections: [sectionId], attempts: [] } })
+    this.add({ [lessonId]: { sections: [sectionId], attempts: [] } })
   }
 
   recordAttempt(lessonId: string, attempt: QuizAttempt): void {
-    this.merge({ [lessonId]: { sections: [], attempts: [attempt] } })
+    this.add({ [lessonId]: { sections: [], attempts: [attempt] } })
   }
 
   import(serialized: string): void {
-    this.merge(parseProgress(serialized).lessons)
+    this.merge(parseProgress(serialized))
   }
 
   export(): string {
@@ -156,8 +182,20 @@ export class ProgressStore {
     this.save(emptyProgress())
   }
 
-  private merge(lessons: Progress['lessons']): void {
-    this.save(mergeProgress(this.snapshot.progress, { version: 1, lessons }))
+  merge(progress: Progress): void {
+    if (isEmpty(missingFrom(this.snapshot.progress, progress))) return
+    this.save(mergeProgress(this.snapshot.progress, progress))
+  }
+
+  private add(lessons: Progress['lessons']): void {
+    this.merge({ version: 1, lessons })
+  }
+
+  private watch(): void {
+    this.unwatch = this.backend.watch?.(() => {
+      this.snapshot = this.load()
+      this.notify()
+    })
   }
 
   private load(): ProgressSnapshot {
@@ -193,15 +231,15 @@ export class ProgressStore {
 }
 
 /** Every project site under <user>.github.io shares one origin, so the key is namespaced. */
-const STORAGE_KEY = 'ai-learning:progress'
+export const PROGRESS_KEY = 'ai-learning:progress'
 
-export function localStorageBackend(): ProgressBackend {
+export function localStorageBackend(key = PROGRESS_KEY): ProgressBackend {
   return {
-    read: () => localStorage.getItem(STORAGE_KEY),
-    write: (serialized) => localStorage.setItem(STORAGE_KEY, serialized),
+    read: () => localStorage.getItem(key),
+    write: (serialized) => localStorage.setItem(key, serialized),
     watch: (onChange) => {
       const listener = (event: StorageEvent) => {
-        if (event.key === STORAGE_KEY || event.key === null) onChange()
+        if (event.key === key || event.key === null) onChange()
       }
       window.addEventListener('storage', listener)
       return () => window.removeEventListener('storage', listener)
