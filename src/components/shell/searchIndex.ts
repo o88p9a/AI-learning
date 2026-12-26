@@ -1,4 +1,5 @@
 import { EXERCISE_LIST } from '../../exercises/summaries'
+import { QUESTION_LIST, topicOf } from '../../interview/list'
 import { PATH } from '../../lessons/path'
 import { findLesson, QUIZ_SECTION } from '../../lessons/registry'
 import { PAGES } from '../../pages/pages'
@@ -42,6 +43,13 @@ const PLACES: readonly SearchEntry[] = [
     place: `Design exercise, ${level.toLowerCase()}`,
     more: summary,
     whole: true,
+  })),
+  ...QUESTION_LIST.map((question) => ({
+    href: `#/interview/${question.id}`,
+    title: question.question,
+    place: `Interview question, ${question.level.toLowerCase()}`,
+    more: topicOf(question).title,
+    whole: false,
   })),
   ...TREND_LIST.map(({ id, title }) => ({
     href: `#/trends/${id}`,

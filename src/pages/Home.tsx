@@ -1,6 +1,8 @@
 import { ProgressRing } from '../components/shell/ProgressRing'
 import { useProgress } from '../components/ProgressContext'
 import { EXERCISE_LIST } from '../exercises/summaries'
+import { QUESTION_LIST, TOPICS } from '../interview/list'
+import { practised } from '../interview/practice'
 import { lessonStatus } from '../lib/lessonStatus'
 import { PATH } from '../lessons/path'
 import { findLesson, LESSONS } from '../lessons/registry'
@@ -87,6 +89,35 @@ export function Home() {
                 </a>
               </li>
             ))}
+          </ul>
+        </section>
+
+        <section className="home-section" aria-labelledby="interview-title">
+          <div className="home-head">
+            <h2 id="interview-title">Practise for the interview</h2>
+            <p>
+              {QUESTION_LIST.length} open questions with model answers. Answer aloud, read what you said, and see
+              which points you missed.
+            </p>
+            <p>
+              <a className="button" href="#/interview">
+                Practise a question
+              </a>
+            </p>
+          </div>
+          <ul className="topic-row">
+            {TOPICS.map((topic) => {
+              const questions = QUESTION_LIST.filter((question) => question.topic === topic.id)
+              const done = practised(progress, questions)
+              return (
+                <li key={topic.id}>
+                  <strong>{topic.title}</strong>
+                  <span className="lesson-status">
+                    {done ? `${done} of ${questions.length} practised` : `${questions.length} questions`}
+                  </span>
+                </li>
+              )
+            })}
           </ul>
         </section>
 
