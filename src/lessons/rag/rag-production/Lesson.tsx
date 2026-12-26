@@ -105,7 +105,6 @@ export default function RagProduction() {
 
       <Section
         id="patterns"
-        wide
         tldr="Most questions need one good search. Some need several, some need a summary of everything, and some need a database instead."
         example="“How do I cancel?” takes one search. “Compare our refund rules with last year’s” takes at least two."
         figures={<PatternsFigure />}

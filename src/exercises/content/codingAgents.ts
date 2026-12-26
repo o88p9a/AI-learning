@@ -1,3 +1,4 @@
+import { SUMMARIES } from '../summaries'
 import source from '../samples/runAgent.ts?raw'
 import { CACHE_READ, CACHE_WRITE, count, dollars, duration, percent, PRICES } from '../numbers'
 import { insideCodingAgents } from './inside/codingAgents'
@@ -45,10 +46,7 @@ export function poissonAtMost(limit: number, mean: number): number {
 }
 
 export const codingAgents: Exercise = {
-  id: 'coding-agents',
-  level: 'Hard',
-  title: 'Coding agent platform',
-  summary: 'Give an agent an issue and get back a tested pull request, for many customers at once.',
+  ...SUMMARIES['coding-agents'],
   tldr: 'A coding agent runs for many minutes and executes code that nobody has read. You need a safe place to run it, a record that survives crashes, and a way to keep the context small enough to afford.',
   example:
     '“Fix the login redirect.” The agent gets a fresh virtual machine with the repository, edits, runs the tests, reads the failure, edits again, and opens a pull request.',

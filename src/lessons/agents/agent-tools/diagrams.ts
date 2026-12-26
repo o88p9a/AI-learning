@@ -14,6 +14,12 @@ export const CALL: readonly Message[] = [
     label: 'question + tools',
     title: 'Send the question and the tool list',
     text: 'Each tool is a name, a description and a JSON Schema for its input. The model never sees your implementation.',
+    facts: {
+      in: 'Messages, plus a description of each tool',
+      out: 'A request to the model',
+      cost: 'Tool descriptions are read, and paid for, on every call',
+      risk: 'two tools sound alike, so the model mixes them up',
+    },
     code: `{
   "tools": [{
     "name": "get_order",
@@ -33,6 +39,11 @@ export const CALL: readonly Message[] = [
     label: 'tool_use',
     title: 'The model writes a request',
     text: 'The reply stops with the reason tool_use. It names a tool and fills in the input. The id connects the coming result to this request.',
+    facts: {
+      in: 'Everything above',
+      out: 'A tool name, input and id',
+      risk: 'a required value is missing and the model fills in a guess',
+    },
     code: `{
   "stop_reason": "tool_use",
   "content": [{
@@ -49,6 +60,11 @@ export const CALL: readonly Message[] = [
     label: 'check it',
     title: 'Your code checks the request',
     text: 'Does the tool exist? Does the input match the schema? May this user see this order? Treat the input like a form submitted by a stranger.',
+    facts: {
+      in: 'JSON written by the model',
+      out: 'A valid call, or an error message to send back',
+      risk: 'you check the format but not who is allowed to see the order',
+    },
   },
   {
     from: 'code',
@@ -56,6 +72,11 @@ export const CALL: readonly Message[] = [
     label: 'GET /orders/1042',
     title: 'Your code makes the call',
     text: 'With your credentials, your timeout and your logging. The model never holds the API key.',
+    facts: {
+      in: 'Checked input and your credentials',
+      out: 'An HTTP request',
+      risk: 'there is no timeout, so one slow service blocks the whole run',
+    },
   },
   {
     from: 'api',
@@ -63,6 +84,11 @@ export const CALL: readonly Message[] = [
     label: '200, 4 KB of JSON',
     title: 'The answer comes back',
     text: 'It is made for programs: forty fields, internal ids, nested objects. Most of it would waste the model’s attention.',
+    facts: {
+      in: 'The request',
+      out: 'A status and a body',
+      risk: 'the service returns 200 with an error inside',
+    },
     reply: true,
   },
   {
@@ -71,6 +97,12 @@ export const CALL: readonly Message[] = [
     label: 'tool_result',
     title: 'Return only what matters',
     text: 'A new request holds the conversation so far, the model’s request, and the result with the same id.',
+    facts: {
+      in: 'Forty fields',
+      out: 'The four that answer the question',
+      cost: 'Fewer tokens now and on every later turn',
+      risk: 'you cut the field the model needs next, and it calls again',
+    },
     code: `{
   "role": "user",
   "content": [{
@@ -86,6 +118,11 @@ export const CALL: readonly Message[] = [
     label: 'final text',
     title: 'The model answers',
     text: '“Your order is on its way and arrives on 6 May.” The stop reason is now end_turn, so the loop ends.',
+    facts: {
+      in: 'The conversation with the result',
+      out: 'Text for the person',
+      risk: 'the result was empty and the model fills the gap',
+    },
     reply: true,
   },
 ]

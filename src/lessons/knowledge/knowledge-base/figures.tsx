@@ -477,6 +477,11 @@ export const FirstVersion = () => (
         'One group of readers',
         'For example the support team, not “the company”. You can sit next to them.',
         'Pick a group that asks the same kinds of question often, can judge the answers, and is not harmed by a wrong one. Colleagues are better first readers than customers.',
+        {
+          in: 'A company with many questions',
+          out: 'One team that will use it',
+          risk: 'you start with “everyone”, so nobody is happy',
+        },
       ],
       [
         '30 questions',
@@ -485,11 +490,21 @@ export const FirstVersion = () => (
           They tell you which source comes first and later prove that it works.{' '}
           <a href="#/knowledge-base/questions">Plan the sources</a>
         </p>,
+        {
+          in: 'Tickets, chats, conversations',
+          out: 'Questions with their answers',
+          cost: 'An afternoon with the team',
+          risk: 'you invent the questions yourself',
+        },
       ],
       [
         'One source, by hand',
         'Export it once. No connector yet.',
         'A file export takes an hour. A connector with permissions and deletions takes weeks. You will learn from the export whether the content is worth connecting.',
+        {
+          in: 'A file export',
+          out: 'Raw pages',
+        },
       ],
       [
         'Read 20 pages',
@@ -504,6 +519,11 @@ export const FirstVersion = () => (
             ['Empty pages', 'A title, a picture and no text.'],
           ]}
         />,
+        {
+          in: 'Extracted text',
+          out: 'A list of things to fix',
+          risk: 'you skip it and blame the model later',
+        },
       ],
       [
         'Search and test',
@@ -514,11 +534,20 @@ export const FirstVersion = () => (
             Find the step that failed.
           </LessonLink>
         </p>,
+        {
+          in: 'Pages and 30 questions',
+          out: 'A score to improve',
+        },
       ],
       [
         'Give it to five people',
         'Read every question they ask in the first week.',
         'Their questions will differ from your 30. Add the ones that fail to the list. Five people who use it daily teach you more than a launch.',
+        {
+          in: 'A version that is good enough',
+          out: 'Questions you did not think of',
+          risk: 'nobody reads what they asked',
+        },
       ],
       [
         'Automate, then widen',

@@ -6,6 +6,11 @@ export const INDEX_STEPS: readonly FlowNode[] = [
   {
     id: 'extract',
     label: 'Extract text',
+    facts: {
+      in: 'PDFs, web pages, tickets',
+      out: 'Text with its headings and tables',
+      risk: 'a table turns into a line of loose numbers',
+    },
     detail: (
       <p>
         Turn PDFs, web pages and tickets into clean text, and keep headings and tables. Files go in,
@@ -34,6 +39,11 @@ export const INDEX_STEPS: readonly FlowNode[] = [
   {
     id: 'chunk',
     label: 'Split into chunks',
+    facts: {
+      in: 'One long text',
+      out: 'Passages, each with its title and heading',
+      risk: 'a rule and its exception end up in different chunks',
+    },
     detail: (
       <p>
         Cut long documents into passages of a few hundred tokens. A chunk is what search returns, so
@@ -58,6 +68,12 @@ export const INDEX_STEPS: readonly FlowNode[] = [
   {
     id: 'embed',
     label: 'Embed',
+    facts: {
+      in: 'A passage',
+      out: 'A list of numbers that stands for its meaning',
+      cost: 'Every passage once, and all of them again when you change the model',
+      risk: 'questions and passages go through different models',
+    },
     detail: (
       <p>
         A small model turns each chunk into a vector, a list of about 1,000 numbers that places it by
@@ -86,6 +102,12 @@ export const INDEX_STEPS: readonly FlowNode[] = [
   {
     id: 'store',
     label: 'Store and index',
+    facts: {
+      in: 'Vectors, text, source, date, who may read it',
+      out: 'A search that answers in milliseconds',
+      cost: 'Memory, above all for the vectors',
+      risk: 'a deleted document stays in the index',
+    },
     detail: (
       <p>
         Save the text, the vector, a word index and details such as who may read it. An index makes
@@ -122,6 +144,11 @@ export const QUERY_STEPS: readonly FlowNode[] = [
   {
     id: 'question',
     label: 'Question',
+    facts: {
+      in: 'The last message and who sent it',
+      out: 'A question that stands alone',
+      risk: '“and for monthly plans?” is searched word for word',
+    },
     detail: <p>Often rewritten first. “And for monthly plans?” means nothing without the conversation before it.</p>,
     more: (
       <>
@@ -140,6 +167,11 @@ export const QUERY_STEPS: readonly FlowNode[] = [
   {
     id: 'search',
     label: 'Search',
+    facts: {
+      in: 'The question and the user’s groups',
+      out: 'About 100 candidates',
+      risk: 'the right passage is not in the list. No later step can bring it back',
+    },
     detail: <p>Look the question up by words and by meaning, limited to documents this user may read. Keep about 100 candidates.</p>,
     more: (
       <>
@@ -161,6 +193,12 @@ export const QUERY_STEPS: readonly FlowNode[] = [
   {
     id: 'rerank',
     label: 'Rerank',
+    facts: {
+      in: 'Question and candidates',
+      out: 'The best 5 to 20',
+      cost: 'Often the slowest step before the answer',
+      risk: 'it gets too few candidates to choose from',
+    },
     detail: <p>A slower, more accurate model scores each candidate against the question. Keep the best 5 to 20.</p>,
     more: (
       <>
@@ -179,6 +217,12 @@ export const QUERY_STEPS: readonly FlowNode[] = [
   {
     id: 'prompt',
     label: 'Build the prompt',
+    facts: {
+      in: 'Passages with their ids',
+      out: 'One prompt',
+      cost: 'Every passage adds input tokens',
+      risk: 'text inside a passage is taken for an instruction',
+    },
     detail: <p>Instructions, the chosen passages with their ids, then the question.</p>,
     more: (
       <>
@@ -197,6 +241,12 @@ export const QUERY_STEPS: readonly FlowNode[] = [
   {
     id: 'answer',
     label: 'Answer and cite',
+    facts: {
+      in: 'The prompt',
+      out: 'An answer with source ids',
+      cost: 'Most of the price of a question',
+      risk: 'it cites a passage that does not say this',
+    },
     detail: <p>The model answers from the passages and names the ones it used, so a reader can check.</p>,
     more: (
       <>

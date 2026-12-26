@@ -10,11 +10,20 @@ export const INSIDE: Record<'user' | 'harness' | 'model' | 'retrieval' | 'tools'
         {
           id: 'ask',
           label: 'You ask',
+          facts: {
+            in: 'A goal in your own words',
+            out: 'A message',
+            risk: 'the goal leaves out something only you know',
+          },
           detail: <p>“Why is checkout slow today?” You give a goal, not a list of steps.</p>,
         },
         {
           id: 'prompt',
           label: 'The request becomes a prompt',
+          facts: {
+            in: 'Your words',
+            out: 'One long text for the model',
+          },
           detail: (
             <p>
               The harness puts your words next to its own instructions, the earlier messages and the
@@ -26,16 +35,30 @@ export const INSIDE: Record<'user' | 'harness' | 'model' | 'retrieval' | 'tools'
         {
           id: 'work',
           label: 'The system works',
+          facts: {
+            in: 'The prompt',
+            out: 'Findings, step by step',
+            cost: 'Each round is another call to the model',
+          },
           detail: <p>The model may ask for a search or a tool several times before it answers.</p>,
         },
         {
           id: 'answer',
           label: 'You get an answer',
+          facts: {
+            in: 'Everything found on the way',
+            out: 'A short explanation',
+          },
           detail: <p>“A deploy at 14:02 doubled the number of database queries per order.”</p>,
         },
         {
           id: 'check',
           label: 'You check it',
+          facts: {
+            in: 'The answer and its sources',
+            out: 'A decision, made by you',
+            risk: 'it sounds certain, so nobody checks',
+          },
           detail: (
             <p>
               The model can be wrong and still sound certain. Good systems show sources and ask
@@ -54,17 +77,30 @@ export const INSIDE: Record<'user' | 'harness' | 'model' | 'retrieval' | 'tools'
         {
           id: 'build',
           label: 'Build the prompt',
+          facts: {
+            in: 'Instructions, conversation, tools',
+            out: 'One request',
+          },
           detail: <p>Collect the instructions, the conversation and the tool descriptions.</p>,
           more: <PromptParts />,
         },
         {
           id: 'call',
           label: 'Call the model',
+          facts: {
+            in: 'The request',
+            out: 'A reply that arrives in pieces',
+            cost: 'Nearly all of the price of a turn',
+          },
           detail: <p>Send the whole prompt over HTTP and stream the reply back.</p>,
         },
         {
           id: 'read',
           label: 'Read the reply',
+          facts: {
+            in: 'The reply',
+            out: 'An answer or a tool call',
+          },
           detail: (
             <p>
               Plain text means the task is finished. A tool call means the model wants something
@@ -75,12 +111,22 @@ export const INSIDE: Record<'user' | 'harness' | 'model' | 'retrieval' | 'tools'
         {
           id: 'run',
           label: 'Check and run the tool',
+          facts: {
+            in: 'A tool call',
+            out: 'A result, or an error to learn from',
+            risk: 'the call runs without a check',
+          },
           detail: <p>The model only asks. Your code decides, and your code runs it.</p>,
           more: <ToolCallFlow />,
         },
         {
           id: 'append',
           label: 'Add the result',
+          facts: {
+            in: 'The result',
+            out: 'A longer conversation',
+            cost: 'The model reads all of it again next time',
+          },
           detail: (
             <p>
               The result joins the conversation, so the model sees it on the next turn. The prompt
@@ -99,22 +145,39 @@ export const INSIDE: Record<'user' | 'harness' | 'model' | 'retrieval' | 'tools'
         {
           id: 'tokens',
           label: 'Split into tokens',
+          facts: {
+            in: 'Text',
+            out: 'Numbers',
+          },
           detail: <p>The text becomes a list of numbered pieces, often shorter than a word.</p>,
         },
         {
           id: 'embed',
           label: 'Look up embeddings',
+          facts: {
+            in: 'Numbers',
+            out: 'One vector per token',
+          },
           detail: <p>Each token number selects a vector of thousands of learned numbers.</p>,
         },
         {
           id: 'layers',
           label: 'Run the layers',
+          facts: {
+            in: 'Vectors',
+            out: 'Vectors that know their context',
+            cost: 'Almost all of the computing time',
+          },
           detail: <p>Dozens of identical layers, each with its own weights, refine the vectors.</p>,
           more: <LayerFlow />,
         },
         {
           id: 'scores',
           label: 'Score every token',
+          facts: {
+            in: 'The last vector',
+            out: 'One score per known token',
+          },
           detail: (
             <p>
               The last vector gives one score for each token the model knows, often over 100,000.
@@ -124,6 +187,11 @@ export const INSIDE: Record<'user' | 'harness' | 'model' | 'retrieval' | 'tools'
         {
           id: 'pick',
           label: 'Pick one',
+          facts: {
+            in: 'Scores',
+            out: 'One token',
+            risk: 'an unlikely token is drawn early, and the text follows it',
+          },
           detail: <p>Softmax turns the scores into probabilities, and one token is drawn.</p>,
         },
       ]}
@@ -137,16 +205,30 @@ export const INSIDE: Record<'user' | 'harness' | 'model' | 'retrieval' | 'tools'
           {
             id: 'load',
             label: 'Load documents',
+            facts: {
+              in: 'Pages, PDFs, tickets',
+              out: 'Clean text',
+              risk: 'tables and headings get lost',
+            },
             detail: <p>Extract clean text from pages, PDFs and tickets.</p>,
           },
           {
             id: 'chunk',
             label: 'Split into chunks',
+            facts: {
+              in: 'Text',
+              out: 'Passages',
+            },
             detail: <p>Cut the text into passages small enough to be about one thing.</p>,
           },
           {
             id: 'embed',
             label: 'Embed each chunk',
+            facts: {
+              in: 'A passage',
+              out: 'A vector',
+              cost: 'One call per passage',
+            },
             detail: (
               <p>
                 An embedding model turns a passage into a vector. Passages with a similar meaning
@@ -157,6 +239,10 @@ export const INSIDE: Record<'user' | 'harness' | 'model' | 'retrieval' | 'tools'
           {
             id: 'store',
             label: 'Store in an index',
+            facts: {
+              in: 'Vector, text and source',
+              out: 'Something you can search',
+            },
             detail: <p>Keep the vector, the text and its source together, ready to search.</p>,
           },
         ]}
@@ -167,22 +253,39 @@ export const INSIDE: Record<'user' | 'harness' | 'model' | 'retrieval' | 'tools'
           {
             id: 'query',
             label: 'Embed the question',
+            facts: {
+              in: 'The question',
+              out: 'A vector from the same model',
+            },
             detail: <p>Use the same embedding model, so the vectors can be compared.</p>,
           },
           {
             id: 'search',
             label: 'Find candidates',
+            facts: {
+              in: 'Vector and words',
+              out: 'A few dozen passages',
+              risk: 'the right passage is missing from the list',
+            },
             detail: <p>Two searches side by side catch what either one alone would miss.</p>,
             more: <HybridSearch />,
           },
           {
             id: 'rerank',
             label: 'Rerank',
+            facts: {
+              in: 'Candidates',
+              out: 'The best few, in order',
+            },
             detail: <p>A slower, more accurate model reorders the best few dozen.</p>,
           },
           {
             id: 'prompt',
             label: 'Add to the prompt',
+            facts: {
+              in: 'Passages and their sources',
+              out: 'A prompt the model can answer from',
+            },
             detail: (
               <p>
                 The top passages go into the prompt with their sources, so the answer can cite them.

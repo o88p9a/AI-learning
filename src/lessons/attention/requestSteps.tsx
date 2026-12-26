@@ -4,6 +4,11 @@ export const REQUEST_STEPS: readonly FlowNode[] = [
   {
     id: 'tokenize',
     label: 'Split into tokens',
+    facts: {
+      in: 'Text',
+      out: 'A list of numbers',
+      risk: 'the tokenizer does not belong to the model',
+    },
     detail: <p>The prompt becomes a list of token ids. This runs on the CPU and is almost free.</p>,
     more: (
       <>
@@ -53,6 +58,12 @@ export const REQUEST_STEPS: readonly FlowNode[] = [
   {
     id: 'prefill',
     label: 'Prefill',
+    facts: {
+      in: 'All prompt tokens at once',
+      out: 'A filled cache and the first new token',
+      cost: 'Computing power: this is most of the wait before the first word',
+      risk: 'a long prompt holds up everyone else’s next token',
+    },
     detail: (
       <p>
         All prompt tokens go through the model together. This fills the KV cache and gives the first
@@ -107,6 +118,12 @@ export const REQUEST_STEPS: readonly FlowNode[] = [
   {
     id: 'decode',
     label: 'Decode one token',
+    facts: {
+      in: 'One token and the cache',
+      out: 'One new token',
+      cost: 'Memory traffic: all weights are read for every pass',
+      risk: 'the cache fills the GPU and requests have to queue',
+    },
     detail: (
       <p>
         The newest token goes through the model and reads the whole cache. Memory speed, not
@@ -165,6 +182,11 @@ export const REQUEST_STEPS: readonly FlowNode[] = [
   {
     id: 'append',
     label: 'Append and stream',
+    facts: {
+      in: 'A token number',
+      out: 'A piece of text for the user',
+      risk: 'an emoji is cut in half because its bytes span two tokens',
+    },
     detail: (
       <p>
         The token is sent to the user and its key and value join the cache. The loop goes on until
@@ -175,6 +197,11 @@ export const REQUEST_STEPS: readonly FlowNode[] = [
   {
     id: 'free',
     label: 'Free the cache',
+    facts: {
+      in: 'A finished request',
+      out: 'Room for the next one',
+      risk: 'the user closed the page but the server keeps writing',
+    },
     detail: (
       <p>
         The memory goes to the next request. With prompt caching, the server keeps the start of the

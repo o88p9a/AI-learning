@@ -49,31 +49,72 @@ export const SYSTEM_STEPS: readonly SysStep[] = [
   {
     title: 'Knowledge starts somewhere else',
     text: 'People write in wikis, tickets, chats and files. Those places stay the original. You copy from them and never edit the copy.',
+    facts: {
+      in: 'What people write every day',
+      out: 'Pages, tickets, files',
+      risk: 'someone edits the copy, and the next sync overwrites it',
+    },
     on: ['sources'],
   },
   {
     title: 'Connectors copy it',
     text: 'One small program per source collects new, changed and deleted documents, along with who may read them. The originals are kept in a raw copy.',
+    facts: {
+      in: 'A list of changes since the last run',
+      out: 'Raw documents and who may read them',
+      risk: 'deletions are not reported, so removed pages live on',
+    },
     on: ['a', 'connector', 'b', 'raw'],
   },
   {
     title: 'Curation makes it knowledge',
     text: 'Clean text, no copies, one current version for each topic, an owner and dates. Skip this, and you have a pile of files with a search box.',
+    facts: {
+      in: 'Raw documents',
+      out: 'One current page per topic, with an owner',
+      cost: 'The largest share of the work, much of it by people',
+      risk: 'two pages disagree and nobody decides',
+    },
+    code: `title:    Return policy
+owner:    Support team
+checked:  2 May
+replaces: "Returns 2023", "Returns FAQ"
+readers:  everyone`,
     on: ['c', 'curate', 'd', 'pages'],
   },
   {
     title: 'The index makes it findable',
     text: 'It is made from the pages and can be rebuilt at any time. Most articles about RAG begin here.',
+    facts: {
+      in: 'Curated pages',
+      out: 'Passages, ready to search',
+      cost: 'One embedding call per changed passage',
+      risk: 'the index and the pages drift apart',
+    },
     on: ['e', 'index', 'f', 'searchtool'],
   },
   {
     title: 'An assistant answers from it',
     text: 'So can a search page, a support tool or another agent. They all use the same search tool.',
+    facts: {
+      in: 'A question and the best passages',
+      out: 'An answer with sources',
+      cost: 'One model call per question',
+      risk: 'the right page was found, but an outdated copy ranked above it',
+    },
+    code: `Q  How long can I return a plan?
+A  Within 30 days of buying it. [1]
+   [1] Return policy, checked 2 May`,
     on: ['g', 'assistant'],
   },
   {
     title: 'Questions show what is missing',
     text: 'Unanswered questions go to the people who own the subject. They fix the original, and the next sync carries it through.',
+    facts: {
+      in: 'Unanswered questions',
+      out: 'A task for the owner of the topic',
+      risk: 'the list has no owner, so it only grows',
+    },
     on: ['h', 'gaps', 'i', 'owner', 'j', 'sources'],
   },
 ]

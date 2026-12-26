@@ -1,3 +1,4 @@
+import { SUMMARIES } from '../summaries'
 import source from '../samples/processInvoice.ts?raw'
 import { callCost, count, dollars, duration, percent, SPEED } from '../numbers'
 import { insideInvoicePipeline } from './inside/invoicePipeline'
@@ -13,10 +14,7 @@ const CAUGHT = 0.8
 const FALSE_ALARMS = 0.02
 
 export const invoicePipeline: Exercise = {
-  id: 'invoice-pipeline',
-  level: 'Easy',
-  title: 'Invoice reading pipeline',
-  summary: 'Turn 400,000 invoices a month into accounting entries, without paying anyone twice.',
+  ...SUMMARIES['invoice-pipeline'],
   tldr: 'With no one waiting for the answer, speed matters less than never losing a document, never posting it twice, and knowing which results to doubt.',
   example:
     'A PDF comes in. A model reads the vendor, lines and total. Code checks that the lines add up. If they don’t, a person looks at it before the accounting system does.',

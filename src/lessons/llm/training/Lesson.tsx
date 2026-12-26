@@ -11,12 +11,12 @@ const STAGES = (
   <Flow
     title="From random numbers to an assistant"
     steps={[
-      ['Random model', 'All parameters start as random numbers. It writes noise.', 'Random, but not careless: the size of the starting numbers is chosen so that signals neither explode nor vanish on their way through the layers. The architecture and the tokenizer are fixed before this point.'],
-      ['Pretraining', 'Predict the next token over trillions of tokens. This is where language, facts and code come from, and nearly all of the cost.', <p key="a">The result is a base model: it continues text but does not follow instructions.</p>],
-      ['Instruction tuning', 'Examples of good conversations teach it to answer.', <p key="b">Also called supervised fine-tuning, or SFT. Thousands to millions of examples, compared with trillions of tokens before.</p>],
-      ['Preference tuning', 'Comparisons between answers teach it which ones people prefer.', <p key="c">RLHF and DPO are the common methods. Tone, helpfulness and refusals are shaped here.</p>],
-      ['Reinforcement learning', 'Practice on problems with checkable answers teaches it to reason and use tools.', <p key="d">This stage has grown the most since 2024. It is the main difference between older chat models and today’s reasoning models.</p>],
-      ['Assistant', 'The weights are frozen and served to everyone.', <p key="e">Before release, the model is tested for ability and safety. Problems found there send it back to earlier stages.</p>],
+      ['Random model', 'All parameters start as random numbers. It writes noise.', 'Random, but not careless: the size of the starting numbers is chosen so that signals neither explode nor vanish on their way through the layers. The architecture and the tokenizer are fixed before this point.', { in: 'An architecture and a tokenizer', out: 'Noise' }],
+      ['Pretraining', 'Predict the next token over trillions of tokens. This is where language, facts and code come from, and nearly all of the cost.', <p key="a">The result is a base model: it continues text but does not follow instructions.</p>, { in: 'Trillions of tokens of text', out: 'A base model that continues any text', cost: 'Nearly all of the computing time', risk: 'the data is full of copies, spam or the test questions' }],
+      ['Instruction tuning', 'Examples of good conversations teach it to answer.', <p key="b">Also called supervised fine-tuning, or SFT. Thousands to millions of examples, compared with trillions of tokens before.</p>, { in: 'Example conversations', out: 'A model that answers', risk: 'wrong examples teach it to sound sure when it does not know' }],
+      ['Preference tuning', 'Comparisons between answers teach it which ones people prefer.', <p key="c">RLHF and DPO are the common methods. Tone, helpfulness and refusals are shaped here.</p>, { in: 'Pairs of answers and which one was better', out: 'A model with better manners', cost: 'People’s time, or another model’s', risk: 'people prefer flattery, so the model learns to flatter' }],
+      ['Reinforcement learning', 'Practice on problems with checkable answers teaches it to reason and use tools.', <p key="d">This stage has grown the most since 2024. It is the main difference between older chat models and today’s reasoning models.</p>, { in: 'Problems with a check', out: 'Better habits for long problems', cost: 'Many attempts for each problem', risk: 'it finds a way to pass the check without solving the problem' }],
+      ['Assistant', 'The weights are frozen and served to everyone.', <p key="e">Before release, the model is tested for ability and safety. Problems found there send it back to earlier stages.</p>, { in: 'Finished weights', out: 'Replies to everyone', cost: 'Computing time for every reply, for as long as it is in use', risk: 'the world changes and the weights do not' }],
     ]}
   />
 )
@@ -51,7 +51,6 @@ export default function Training() {
     >
       <Section
         id="loss"
-        wide
         tldr={
           <>
             The loss measures how surprised the model was by the real next token. Low probability means high
@@ -74,7 +73,6 @@ export default function Training() {
 
       <Section
         id="descent"
-        wide
         tldr={
           <>
             For every weight, work out whether raising it would raise or lower the loss. Then move it slightly
@@ -103,7 +101,6 @@ export default function Training() {
 
       <Section
         id="pretraining"
-        wide
         tldr={
           <>
             The model reads an enormous, filtered collection of web pages, books and code. This costs the most

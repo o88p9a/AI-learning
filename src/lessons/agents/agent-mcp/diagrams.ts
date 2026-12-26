@@ -90,6 +90,11 @@ export const WIRE: readonly Message[] = [
     label: 'server/discover',
     title: 'What can you do?',
     text: 'Optional. The server answers with the protocol versions and features it supports. A client may skip this and just start.',
+    facts: {
+      in: 'Nothing but an address',
+      out: 'Versions and features',
+      cost: 'One extra round trip, once',
+    },
     code: `{
   "jsonrpc": "2.0", "id": 1,
   "method": "server/discover",
@@ -102,6 +107,11 @@ export const WIRE: readonly Message[] = [
     label: 'tools/list',
     title: 'Which tools do you have?',
     text: 'The answer holds names, descriptions and input schemas. It also says how long it may be cached, here five minutes.',
+    facts: {
+      in: 'A question to the server',
+      out: 'Names, descriptions and input schemas',
+      risk: 'the list has a hundred tools and fills the model’s window',
+    },
     code: `{
   "resultType": "complete",
   "tools": [{
@@ -119,6 +129,11 @@ export const WIRE: readonly Message[] = [
     label: 'tool list',
     title: 'The host shows them to the model',
     text: 'Now it is normal tool calling. MCP plays no part between the host and the model.',
+    facts: {
+      in: 'MCP tools and the app’s own tools',
+      out: 'One list',
+      risk: 'two servers both offer a tool called “search”',
+    },
   },
   {
     from: 'model',
@@ -126,6 +141,11 @@ export const WIRE: readonly Message[] = [
     label: 'get_order',
     title: 'The model picks one',
     text: 'The host sees that this tool came from a server and passes the request to the right client. This is also the moment to ask for permission.',
+    facts: {
+      in: 'The conversation and the list',
+      out: 'A tool name and input',
+      risk: 'the call goes through without anyone allowing it',
+    },
   },
   {
     from: 'client',
@@ -133,6 +153,11 @@ export const WIRE: readonly Message[] = [
     label: 'tools/call',
     title: 'Run it',
     text: 'The method and tool name are repeated in headers, so a gateway can route or limit calls without reading the body. If they do not match, the server must refuse.',
+    facts: {
+      in: 'Name and arguments',
+      out: 'A request that carries everything the server needs',
+      risk: 'headers and body disagree. The server must refuse',
+    },
     code: `POST /mcp HTTP/1.1
 MCP-Protocol-Version: 2026-07-28
 Mcp-Method: tools/call
@@ -157,6 +182,11 @@ Mcp-Name: get_order
     label: 'result',
     title: 'The result',
     text: 'Text or data for the model. If the tool failed, isError is true and the text should say how to fix it. Broken requests use a JSON-RPC error instead.',
+    facts: {
+      in: 'Whatever the server found',
+      out: 'Text or data, and whether it failed',
+      risk: 'the text was written by a stranger and contains orders',
+    },
     code: `{
   "jsonrpc": "2.0", "id": 2,
   "result": {
@@ -173,6 +203,11 @@ Mcp-Name: get_order
     label: 'result',
     title: 'Back into the conversation',
     text: 'The host adds it as a tool result, and the agent loop continues.',
+    facts: {
+      in: 'The result',
+      out: 'A longer conversation',
+      cost: 'Its tokens are read again on every later turn',
+    },
   },
 ]
 

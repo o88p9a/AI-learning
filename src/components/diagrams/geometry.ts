@@ -40,6 +40,8 @@ export interface SysEdge {
   /** Where the label goes, when the default place is taken. */
   at?: Point
   dashed?: boolean
+  /** When data travels here, counted from 0. By default, in the order of the lit arrows. */
+  turn?: number
 }
 
 interface Box {

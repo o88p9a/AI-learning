@@ -1,155 +1,112 @@
-import { useState, type ChangeEvent } from 'react'
-import { useProgress, useProgressStore } from '../components/ProgressContext'
-import { PATH, PATH_LESSONS } from '../lessons/path'
-import { findLesson, LESSONS, type Lesson } from '../lessons/registry'
-import { bestAttempt, lessonProgress, type Progress } from '../lib/progress'
-import { PAGES } from './pages'
+import { ProgressRing } from '../components/shell/ProgressRing'
+import { useProgress } from '../components/ProgressContext'
+import { EXERCISE_LIST } from '../exercises/summaries'
+import { lessonStatus } from '../lib/lessonStatus'
+import { PATH } from '../lessons/path'
+import { findLesson, LESSONS } from '../lessons/registry'
+import { TREND_LIST } from '../trends/summaries'
 import { SystemMap } from './SystemMap'
 
 export function Home() {
   const { progress } = useProgress()
-  const started = LESSONS.some((lesson) => lessonProgress(progress, lesson.id).sections.length > 0)
-  const next = LESSONS.find((lesson) => readCount(progress, lesson) < lesson.sections.length)
+  const statuses = LESSONS.map((lesson) => ({ lesson, ...lessonStatus(progress, lesson) }))
+  const finished = statuses.filter(({ done }) => done).length
+  const started = statuses.some(({ read }) => read > 0)
+  // The lesson someone is in the middle of, before the first one they have not opened.
+  const next = statuses.find(({ read, done }) => read > 0 && !done) ?? statuses.find((s) => !s.done)
 
   return (
-    <div className="page">
-      <h1 className="home-title">Learn how AI systems work, from zero</h1>
-      <p className="home-intro">
-        {PATH_LESSONS.length} interactive lessons for software engineers, from “What is an LLM?” to
-        agents in production. Each concept starts with a TL;DR and an example, then lets you try it.
-      </p>
-      {next && (
-        <a className="button home-next" href={`#/${next.id}`}>
-          {started ? 'Continue with' : 'Start with'} “{next.title}”
-        </a>
-      )}
-      <SystemMap />
-      <LearningPath />
-      <MorePages />
-      <SavedProgress />
-    </div>
-  )
-}
-
-const readCount = (progress: Progress, lesson: Lesson): number => {
-  const read = lessonProgress(progress, lesson.id).sections
-  return lesson.sections.filter((section) => read.includes(section.id)).length
-}
-
-function LearningPath() {
-  return (
-    <section className="path-list" aria-labelledby="path-title">
-      <h2 id="path-title">The learning path</h2>
-      {PATH.map((stage) => (
-        <section key={stage.id} className="stage">
-          <div>
-            <h3>{stage.title}</h3>
-            <p>{stage.summary}</p>
+    <>
+      <div className="hero home-hero">
+        <div className="page">
+          <div className="home-intro">
+            <h1>Learn how AI systems work, from zero</h1>
+            <p>
+              For software engineers. {LESSONS.length} interactive lessons take you from “What is an
+              LLM?” to running agents in production, with diagrams you can play and take apart.
+            </p>
+            <div className="row">
+              {next && (
+                <a className="button" href={`#/${next.lesson.id}`}>
+                  {started ? 'Continue with' : 'Start with'} “{next.lesson.title}”
+                </a>
+              )}
+              <a className="button quiet" href="#/path">
+                See all lessons
+              </a>
+            </div>
+            {started && (
+              <p className="home-progress">
+                {finished} of {LESSONS.length} lessons finished.{' '}
+                <a href="#/progress">See your progress</a>
+              </p>
+            )}
           </div>
-          <ol>
-            {stage.lessons.map((entry) => {
-              const lesson = findLesson(entry.id)
+          <SystemMap />
+        </div>
+      </div>
+
+      <div className="page">
+        <section className="home-section" aria-labelledby="stages-title">
+          <h2 id="stages-title">Five stages, from the first idea to production</h2>
+          <ol className="stage-row">
+            {PATH.map((stage) => {
+              const lessons = stage.lessons.flatMap(({ id }) => findLesson(id) ?? [])
+              const done = lessons.filter((lesson) => lessonStatus(progress, lesson).done).length
               return (
-                <li key={entry.id} className={lesson ? undefined : 'planned'}>
-                  <span className="lesson-number">{PATH_LESSONS.indexOf(entry) + 1}</span>
-                  <div>
-                    {lesson ? (
-                      <a href={`#/${entry.id}`}>{entry.title}</a>
-                    ) : (
-                      <span>{entry.title}</span>
-                    )}
-                    <p>{entry.summary}</p>
-                    <p className="lesson-status">
-                      {lesson ? <Status lesson={lesson} /> : 'Planned'}
-                    </p>
-                  </div>
+                <li key={stage.id}>
+                  <a href={`#/path/${stage.id}`}>
+                    <ProgressRing share={done / lessons.length} />
+                    <strong>{stage.title}</strong>
+                    <span>{stage.summary}</span>
+                    <span className="lesson-status">
+                      {done ? `${done} of ${lessons.length} lessons finished` : `${lessons.length} lessons`}
+                    </span>
+                  </a>
                 </li>
               )
             })}
           </ol>
         </section>
-      ))}
-    </section>
-  )
-}
 
-function MorePages() {
-  return PAGES.map((page) => (
-    <section key={page.id} className="status">
-      <div>
-        <h2>{page.title}</h2>
-        <p>{page.summary}</p>
+        <section className="home-section" aria-labelledby="design-title">
+          <div className="home-head">
+            <h2 id="design-title">Design a system, then break it</h2>
+            <p>
+              Put the parts on a live board, meet the targets for speed, cost and quality, and see
+              what survives when something fails.
+            </p>
+          </div>
+          <ul className="exercise-row">
+            {EXERCISE_LIST.map(({ id, title, level, summary }) => (
+              <li key={id}>
+                <a href={`#/design/${id}`}>
+                  <span className={`level-tag level-${level.toLowerCase()}`}>{level}</span>
+                  <strong>{title}</strong>
+                  <span>{summary}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="home-section" aria-labelledby="trends-title">
+          <div className="home-head">
+            <h2 id="trends-title">Where AI is going</h2>
+            <p>
+              Nine trends that change how these systems are built. Each one says what to do about it
+              and how sure it is, with its sources.
+            </p>
+          </div>
+          <ul className="trend-row">
+            {TREND_LIST.map(({ id, title }) => (
+              <li key={id}>
+                <a href={`#/trends/${id}`}>{title}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
-      <p>
-        <a className="button quiet" href={`#/${page.id}`}>
-          Open “{page.title}”
-        </a>
-      </p>
-    </section>
-  ))
-}
-
-function Status({ lesson }: { lesson: Lesson }) {
-  const { progress } = useProgress()
-  const read = readCount(progress, lesson)
-  const total = lesson.sections.length
-  const best = bestAttempt(lessonProgress(progress, lesson.id))
-  if (read === 0 && !best) return `${total} sections, not started`
-  return (
-    <>
-      <meter min={0} max={total} value={read} aria-label="Sections read" />
-      {read} of {total} sections read
-      {best && `, best quiz score ${best.score} of ${best.total}`}
     </>
-  )
-}
-
-function SavedProgress() {
-  const store = useProgressStore()
-  const { status } = useProgress()
-  const [message, setMessage] = useState('')
-
-  const exportFile = () => {
-    const url = URL.createObjectURL(new Blob([store.export()], { type: 'application/json' }))
-    const link = document.createElement('a')
-    link.href = url
-    link.download = `ai-learning-progress-${new Date().toISOString().slice(0, 10)}.json`
-    link.click()
-    URL.revokeObjectURL(url)
-    setMessage('Progress exported.')
-  }
-
-  const importFile = async (event: ChangeEvent<HTMLInputElement>) => {
-    const input = event.currentTarget
-    const file = input.files?.[0]
-    if (!file) return
-    try {
-      store.import(await file.text())
-      setMessage('Progress imported and combined with what was here.')
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'This file could not be read.')
-    }
-    input.value = ''
-  }
-
-  return (
-    <section className="saved">
-      <h2>Your saved progress</h2>
-      <p>
-        {status === 'saved'
-          ? 'Progress and quiz scores are saved in this browser only. Export a file to back them up or move them to another device.'
-          : 'This browser is blocking storage, so progress will be lost when you close the tab. Export a file to keep it.'}
-      </p>
-      <div className="row">
-        <button type="button" className="button quiet" onClick={exportFile}>
-          Export progress
-        </button>
-        <label className="button quiet file">
-          Import progress
-          <input type="file" accept="application/json,.json" onChange={importFile} />
-        </label>
-      </div>
-      <p role="status">{message}</p>
-    </section>
   )
 }

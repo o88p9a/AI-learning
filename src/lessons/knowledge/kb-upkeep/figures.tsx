@@ -372,21 +372,40 @@ export const GapLoop = () => (
         'Collect the misses',
         'Nothing found, a weak match, a thumbs down, a handover to a person.',
         'Log for each question: its text, the pages found, their scores, and what the reader did next. Asking the same thing again in other words is a sign too.',
+        {
+          in: 'Every question of the week',
+          out: 'The ones that went badly',
+          risk: 'you count only complaints. Most people just leave',
+        },
       ],
       [
         'Group them',
         'By meaning, not by wording. Count each group.',
         'Embed the questions and group those that are close, or let a model name the topics. Remove personal data first. Twenty groups are enough to see where the problem is.',
+        {
+          in: 'Single questions',
+          out: 'Topics with a count',
+        },
       ],
       [
         'Pick the top three',
         'How often it comes up, times what a wrong answer costs.',
         'Ten questions about a legal deadline can matter more than a hundred about dark mode. Let the people who answer for the topic decide.',
+        {
+          in: 'Topics',
+          out: 'A list short enough to finish',
+          risk: 'the loudest topic wins over the most harmful one',
+        },
       ],
       [
         'Get the answer',
         'From someone who knows, in five minutes.',
         'Ask one precise question: “A customer wants to change the region of a workspace. Is that possible?” That is easier to answer than “please improve the documentation”.',
+        {
+          in: 'One precise question',
+          out: 'A few sentences from someone who knows',
+          cost: 'Five minutes of an expert’s time',
+        },
       ],
       [
         'Publish and test',
@@ -395,6 +414,11 @@ export const GapLoop = () => (
           Then they cannot break again without anyone noticing.{' '}
           <a href="#/kb-upkeep/gate">See the gate</a>
         </p>,
+        {
+          in: 'An answer',
+          out: 'A page and a new test question',
+          risk: 'it is added as a second page next to the old, wrong one',
+        },
       ],
     ]}
     loop={{ from: 4, to: 0, label: 'next week' }}

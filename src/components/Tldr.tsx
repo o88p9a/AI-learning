@@ -4,12 +4,14 @@ import type { ReactNode } from 'react'
 export function Tldr({ children, example }: { children: ReactNode; example: ReactNode }) {
   return (
     <div className="tldr">
-      <p>
-        <strong>TL;DR</strong> {children}
-      </p>
-      <p>
-        <strong>Example</strong> {example}
-      </p>
+      <div>
+        <strong>TL;DR</strong>
+        <p>{children}</p>
+      </div>
+      <div className="tldr-example">
+        <strong>Example</strong>
+        <p>{example}</p>
+      </div>
     </div>
   )
 }

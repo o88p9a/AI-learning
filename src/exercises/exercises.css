@@ -52,17 +52,17 @@
 
 /* Steps */
 
-.steps {
+.exercise-steps {
   position: sticky;
-  top: 0;
-  z-index: 2;
+  top: var(--header-height);
+  z-index: 1;
   overflow-x: auto;
   border-block: 1px solid var(--line);
   background: var(--surface);
   scrollbar-width: none;
 }
 
-.steps ol {
+.exercise-steps ol {
   display: flex;
   align-items: center;
   gap: 1.75rem;
@@ -71,25 +71,25 @@
   white-space: nowrap;
 }
 
-.steps li.done::after {
+.exercise-steps li.done::after {
   content: '✓' / '';
   margin-left: 0.35rem;
   color: var(--right);
   font-weight: 700;
 }
 
-.step {
+.exercise-step {
   display: grid;
   gap: 2rem;
   padding-block: 3.5rem 1rem;
-  scroll-margin-top: calc(var(--bar-height) - 2rem);
+  scroll-margin-top: var(--bar-height);
 }
 
-.step > * {
+.exercise-step > * {
   min-width: 0;
 }
 
-.step-head {
+.exercise-step-head {
   display: grid;
   gap: 0.6rem;
   max-width: 44rem;
@@ -122,12 +122,12 @@
   padding-block: 3rem 5rem;
 }
 
-.verdict.right {
+.design-verdict.right {
   color: var(--right);
   font-weight: 650;
 }
 
-.verdict.wrong {
+.design-verdict.wrong {
   color: var(--wrong);
   font-weight: 650;
 }
@@ -360,12 +360,12 @@
 }
 
 .tray,
-.dials {
+.design-dials {
   display: grid;
   gap: 0.75rem;
 }
 
-.dials {
+.design-dials {
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
   gap: 1rem 2rem;
 }
@@ -597,7 +597,7 @@
   }
 
   .tray,
-  .dials {
+  .design-dials {
     order: 1;
   }
 }

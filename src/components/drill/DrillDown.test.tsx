@@ -1,20 +1,10 @@
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, beforeAll, expect, it } from 'vitest'
+import { afterEach, expect, it } from 'vitest'
 import { FlowDiagram } from '../FlowDiagram'
 import { DrillDownProvider } from './DrillDown'
 
 afterEach(cleanup)
-
-beforeAll(() => {
-  // jsdom does not implement modal dialogs.
-  HTMLDialogElement.prototype.showModal = function () {
-    this.open = true
-  }
-  HTMLDialogElement.prototype.close = function () {
-    this.open = false
-  }
-})
 
 it('opens a diagram inside a diagram, and goes back one level at a time', async () => {
   const user = userEvent.setup()

@@ -159,41 +159,92 @@ export const TURN_STEPS: readonly SysStep[] = [
   {
     title: 'Fit the window',
     text: 'Count tokens, clear or summarise if needed, and add anything new, such as a message the user typed meanwhile.',
+    facts: {
+      in: 'The saved conversation',
+      out: 'A version that leaves room for the reply',
+      risk: 'a summary drops the one detail that mattered',
+    },
     on: ['fit'],
   },
   {
     title: 'Call the model',
     text: 'Stream the reply so people see progress. Retry when the API is busy, with a longer pause each time.',
+    facts: {
+      in: 'Instructions, tools and messages',
+      out: 'Text, tool requests, or both',
+      cost: 'Nearly all of the price of a turn',
+      risk: 'the API is busy and every client retries at the same moment',
+    },
     on: ['fit', 'a', 'call'],
   },
   {
     title: 'Read the reply',
     text: 'Text goes to the screen. Tool requests go on. If there are none, run the final check and end.',
+    facts: {
+      in: 'A stream of small pieces',
+      out: 'Complete tool requests',
+      risk: 'you parse half a request because the reply hit its length limit',
+    },
     on: ['call', 'b', 'read'],
   },
   {
     title: 'Ask the permission rules',
     text: 'Allow, deny, or stop and ask a person. A refusal becomes a tool result, so the model can adapt.',
+    facts: {
+      in: 'Tool name and input',
+      out: 'Allow, deny or ask',
+      risk: 'people get asked so often that they approve without reading',
+    },
+    code: `npm test          allow
+git push          ask
+rm -rf /          deny`,
     on: ['read', 'c', 'gate'],
   },
   {
     title: 'Run the tool',
     text: 'In the sandbox, with a time limit. This is the only step that touches the outside world.',
+    facts: {
+      in: 'An approved request',
+      out: 'Output and an exit code',
+      cost: 'Usually the slowest step after the model',
+      risk: 'a command waits for input that never comes',
+    },
     on: ['gate', 'd', 'run'],
   },
   {
     title: 'Trim the result',
     text: 'A 2 MB log would fill the window. Keep the start and the end, save the rest to a file, and say where it is.',
+    facts: {
+      in: 'The full output',
+      out: 'A part that fits, and the path to the rest',
+      risk: 'the error was in the middle, which was cut',
+    },
+    code: `> npm test
+… 41,208 lines left out, see /tmp/out-17.log
+FAIL cart.test.ts
+Expected 49, received 0`,
     on: ['run', 'e', 'trim'],
   },
   {
     title: 'Run hooks',
     text: 'Format the changed file, run the linter, and add any complaint to the result while the change is fresh.',
+    facts: {
+      in: 'The change that was just made',
+      out: 'Complaints, added to the result',
+      risk: 'a slow hook runs after every edit',
+    },
+    code: `cart.ts:12  'total' is never used
+Fix this before you continue.`,
     on: ['trim', 'f', 'hook'],
   },
   {
     title: 'Save and log',
     text: 'Now a crash costs one turn at most. Then the loop starts again.',
+    facts: {
+      in: 'The new messages',
+      out: 'A checkpoint you can resume from',
+      risk: 'secrets from a tool result end up in the log',
+    },
     on: ['hook', 'g', 'save', 'h', 'fit'],
   },
 ]

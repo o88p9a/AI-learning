@@ -57,7 +57,10 @@ export default function WhatIsAnLlm() {
 }
 ```
 
-Every section needs a TL;DR and an example. Add `wide` to give its figures the full width.
+Every section needs a TL;DR and an example. Figures use the full width of the page, below the text.
+
+Search finds sections by title. If a section explains something under a plainer name than people know
+it by, add that name to `src/components/shell/searchTerms.ts`.
 
 A question names the section to review after a wrong answer:
 
@@ -88,6 +91,41 @@ export const QUESTIONS: readonly LessonQuestion[] = [
 | `CodeExample` | Code with language tabs and a copy button |
 | `Video` | YouTube, loaded only when played |
 | `.figure`, `.panels`, `.bars`, `.slider`, `.chip`, `.row` | Classes for your own figures |
+
+## Diagrams that explain themselves
+
+`FlowDiagram`, `SystemDiagram` and `SequenceDiagram` have a play button and show one step at a time.
+Dots travel along the arrows of the current step, in the order in which `on` lists them. Arrows that
+split from one box or meet in one box are used at the same time.
+
+A step can carry more than its text. Give what helps, and leave out what would be a guess:
+
+```tsx
+{
+  title: 'The model asks for a tool',
+  text: 'It cannot run anything. It writes a request.',
+  on: ['model', 'request', 'code'],
+  code: '{ "name": "get_order" }',      // what really travels
+  facts: {
+    in: 'The whole conversation',        // Goes in
+    out: 'A tool name and its input',    // Comes out
+    cost: 'One model call',              // Costs
+    risk: 'it invents an order number',  // Goes wrong when
+  },
+}
+```
+
+For steps in your own figure, `usePlayer` holds the position and the timer, and `Stepper` draws the
+controls. Motion stops after a few rounds, waits while the diagram is off screen, and is off for readers
+who ask their system for less of it. Keep to that in your own figures.
+
+## Styles
+
+The whole site is one stylesheet, so a class in one lesson's CSS file reaches every page. Give a class
+a name that no other file uses, starting with the lesson's name if it is a common word. A test fails when two
+files define the same class.
+
+Write colours as `light-dark(…)` or use the variables in `styles.css`, which cover both themes.
 
 ## Diagrams that open
 
@@ -133,9 +171,10 @@ Check every figure at 360 px wide. Stack or turn a diagram instead of shrinking 
 only the table scrolls.
 
 `npm run check` renders every lesson and fails if a listed section is missing or has no TL;DR.
+`npm run e2e` opens every page in a real browser and fails if one is wider than the screen or logs an error.
 
 ## Pages beside the lessons
 
 The trends page and similar pages are listed in `src/pages/pages.ts`. Add an entry with an id, a
-title, a summary and a lazy component, and it gets its address (`#/id`), a place in the menu and a
-section on the home page.
+title, a summary and a lazy component, and it gets its address (`#/id`), a place in the
+navigation and in search.

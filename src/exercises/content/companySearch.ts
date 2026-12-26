@@ -1,3 +1,4 @@
+import { SUMMARIES } from '../summaries'
 import source from '../samples/searchPassages.ts?raw'
 import { callCost, count, dollars, duration, percent, SPEED } from '../numbers'
 import { insideCompanySearch } from './inside/companySearch'
@@ -9,10 +10,7 @@ const PROMPT = 800
 const OUTPUT = 350
 
 export const companySearch: Exercise = {
-  id: 'company-search',
-  level: 'Medium',
-  title: 'Company search with permissions',
-  summary: 'Answer questions from two million internal documents, showing each person only what they may read.',
+  ...SUMMARIES['company-search'],
   tldr: 'RAG means search first, then let the model answer from what was found. Most bad answers are search failures. In a company, showing the wrong person a true answer is a failure too.',
   example:
     '“How much parental leave do I get in Germany?” Search finds the German policy among 20 million passages, the model answers from it, and the reader gets a link to check.',

@@ -1,8 +1,13 @@
-import { useState, type ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
+import { ActorIcon } from './ActorIcon'
 import { arrow, WIDTH, type Actor } from './geometry'
 import { useDrillDown } from '../drill/DrillDown'
 import { DrillMark, drillProps, type TopicFor } from './SystemDiagram'
-import { StepDetail, Stepper } from './Stepper'
+import { Packets } from './Packets'
+import { FactList, StepDetail, Stepper, type Facts } from './Stepper'
+import { textOf } from './textOf'
+import { useInView } from './useInView'
+import { usePlayer } from './usePlayer'
 import './diagrams.css'
 
 export interface Lane {
@@ -21,6 +26,8 @@ export interface Message {
   title: string
   text: ReactNode
   code?: string
+  /** What goes in, what comes out, and what can go wrong. */
+  facts?: Facts
   reply?: boolean
   /** Shown under the explanation when the message is opened, for example another diagram. */
   more?: ReactNode
@@ -34,6 +41,7 @@ function MessageTopic({ message }: { message: Message }) {
     <>
       <p>{message.text}</p>
       {message.code && <pre className="payload">{message.code}</pre>}
+      <FactList facts={message.facts} />
       {message.more}
     </>
   )
@@ -57,27 +65,58 @@ export function SequenceDiagram({
   topicFor?: TopicFor
 }) {
   const open = useDrillDown()
-  const [index, setIndex] = useState(0)
-  const message = messages[index] ?? messages[0]
+  const svg = useRef<SVGSVGElement>(null)
+  const inView = useInView(svg)
+  const player = usePlayer(messages.map((m) => `${m.title} ${textOf(m.text)}`))
+  const { index } = player
+  const message = messages[index]
   if (!message) return null
 
   const height = TOP + messages.length * ROW + 14
   const gap = WIDTH / lanes.length
   const center = (id: string) => gap * (lanes.findIndex((lane) => lane.id === id) + 0.5)
+  const actorOf = (id: string): Actor => lanes.find((lane) => lane.id === id)?.actor ?? 'data'
+  const draw = (m: Message, i: number) => {
+    const y = TOP + i * ROW + 26
+    const x1 = center(m.from)
+    const x2 = center(m.to)
+    const self = m.from === m.to
+    const back = x1 > WIDTH / 2 ? -1 : 1
+    const line = self
+      ? arrow([
+          [x1, y - 6],
+          [x1 + 24 * back, y - 6],
+          [x1 + 24 * back, y + 8],
+          [x1, y + 8],
+        ])
+      : arrow([
+          [x1, y],
+          [x2, y],
+        ])
+    return { ...line, x1, x2, y, self, back }
+  }
 
   return (
     <figure className="figure steps-box">
       <h3>{title}</h3>
       {children}
       <div className="steps">
-        <div className="steps-picture">
-          <svg className="sys" viewBox={`0 0 ${WIDTH} ${height}`} role="group" aria-label={title}>
+        <div className="steps-picture" {...player.pauseOnOpen}>
+          <svg
+            ref={svg}
+            className="sys"
+            viewBox={`0 0 ${WIDTH} ${height}`}
+            role="group"
+            aria-label={title}
+          >
             {lanes.map((lane) => {
               const topic = topicFor?.(lane.topic ?? lane.id)
               return (
                 <g
                   key={lane.id}
-                  className={`lane actor-${lane.actor}${topic ? ' opens' : ''}`}
+                  className={`lane actor-${lane.actor}${
+                    lane.id === message.from || lane.id === message.to ? ' on' : ''
+                  }${topic ? ' opens' : ''}`}
                   {...drillProps(topic, open)}
                 >
                   <line x1={center(lane.id)} x2={center(lane.id)} y1={32} y2={height} />
@@ -91,37 +130,29 @@ export function SequenceDiagram({
                   <text x={center(lane.id)} y={22} textAnchor="middle">
                     {lane.label}
                   </text>
+                  <ActorIcon actor={lane.actor} x={center(lane.id) - gap / 2 + 8} y={5} />
                   {topic && <DrillMark x={center(lane.id) + gap / 2 - 8} y={5} />}
                 </g>
               )
             })}
             {messages.map((m, i) => {
-              const y = TOP + i * ROW + 26
-              const x1 = center(m.from)
-              const x2 = center(m.to)
-              const self = m.from === m.to
-              const back = x1 > WIDTH / 2 ? -1 : 1
-              const { path, head } = self
-                ? arrow([
-                    [x1, y - 6],
-                    [x1 + 24 * back, y - 6],
-                    [x1 + 24 * back, y + 8],
-                    [x1, y + 8],
-                  ])
-                : arrow([
-                    [x1, y],
-                    [x2, y],
-                  ])
-              const state = i === index ? ' on' : i > index ? ' later' : ''
+              const { path, head, x1, x2, y, self, back } = draw(m, i)
+              const state = i === index ? ' on' : i > index ? ' later' : ' past'
               return (
                 <g
                   key={i}
-                  className={`sys-edge message opens${state}${m.reply ? ' dashed' : ''}`}
+                  className={`sys-edge message opens actor-${actorOf(m.from)}${state}${m.reply ? ' dashed' : ''}`}
                   {...drillProps({ title: m.title, content: <MessageTopic message={m} /> }, open)}
                 >
                   <rect className="hit" x={0} y={y - 24} width={WIDTH} height={ROW - 2} />
                   <path className="sys-line" d={path} />
                   <path className="sys-head" d={head} />
+                  <g className="message-number" aria-hidden="true">
+                    <circle cx={x1} cy={self ? y - 6 : y} r={9} />
+                    <text x={x1} y={(self ? y - 6 : y) + 4.5} textAnchor="middle">
+                      {i + 1}
+                    </text>
+                  </g>
                   <text
                     className="sys-label"
                     x={self ? x1 + 32 * back : (x1 + x2) / 2}
@@ -133,11 +164,22 @@ export function SequenceDiagram({
                 </g>
               )
             })}
+            <Packets
+              packets={[
+                { id: String(index), path: draw(message, index).path, actor: actorOf(message.from), turn: 0 },
+              ]}
+              running={inView}
+            />
           </svg>
         </div>
         <div className="steps-text">
-          <Stepper index={index} count={messages.length} onChange={setIndex} />
-          <StepDetail title={message.title} text={message.text} code={message.code} />
+          <Stepper player={player} titles={messages.map((m) => m.title)} />
+          <StepDetail
+            title={message.title}
+            text={message.text}
+            code={message.code}
+            facts={message.facts}
+          />
         </div>
       </div>
       {caption && <figcaption>{caption}</figcaption>}

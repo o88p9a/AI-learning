@@ -62,7 +62,6 @@ export default function Prompting() {
 
       <Section
         id="examples"
-        wide
         tldr={
           <>A few input and output pairs fix the format, tone and level of detail better than a long description.</>
         }
@@ -101,7 +100,6 @@ export default function Prompting() {
 
       <Section
         id="structure"
-        wide
         tldr={
           <>
             When code reads the output, use the API’s structured output feature with a schema. Then validate the content
@@ -135,7 +133,6 @@ export default function Prompting() {
 
       <Section
         id="testing"
-        wide
         tldr={
           <>
             Keep a set of example inputs with a check for each. Run it whenever you change the prompt or the model.

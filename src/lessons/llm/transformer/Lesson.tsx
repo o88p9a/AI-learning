@@ -44,7 +44,6 @@ export default function Transformer() {
     >
       <Section
         id="path"
-        wide
         tldr={
           <>
             Six steps: split into tokens, look up their vectors, run the layers, take the last vector,
@@ -101,7 +100,6 @@ export default function Transformer() {
 
       <Section
         id="layer"
-        wide
         tldr={
           <>
             Attention is the only step where tokens exchange information. The feed-forward part then works

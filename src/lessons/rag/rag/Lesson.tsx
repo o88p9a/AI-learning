@@ -52,7 +52,6 @@ export default function Rag() {
 
       <Section
         id="idea"
-        wide
         tldr="Find passages that may hold the answer, add them to the prompt, and ask the model to answer from them."
         example="“How do I get my money back?” finds the page called Refunds. The model reads it and answers with your 30-day rule."
         figures={
@@ -70,7 +69,6 @@ export default function Rag() {
 
       <Section
         id="pipelines"
-        wide
         tldr="Preparing documents is slow and happens in advance. Answering is fast and happens for each question. They meet at the index."
         example="A library catalogues its books once. Each visitor then finds one in a minute."
         figures={<PipelinesFigure />}

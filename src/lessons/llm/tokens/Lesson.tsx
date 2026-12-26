@@ -39,7 +39,6 @@ export default function Tokens() {
     >
       <Section
         id="split"
-        wide
         tldr={
           <>
             The tokenizer turns text into token numbers before the model runs, and turns numbers back
@@ -56,12 +55,12 @@ export default function Tokens() {
           <Flow
             title="There and back"
             steps={[
-              ['“The server”', 'A normal string from your request.', 'Capitals, spaces and line breaks all count. “the server” and “The server” give different numbers.'],
-              ['“The” “ server”', 'Split using a fixed list of learned merge rules. Same input, same tokens, every time.', 'First a pattern cuts the text into words, numbers and punctuation. Then the merge rules join characters inside each piece. A token therefore almost never spans two words.'],
-              ['976, 6017', 'Each piece is replaced by its position in the vocabulary, which has about 200,000 entries here.', 'The vocabulary is a file that ships with the model. The order says little: earlier entries were merged earlier, so they tend to be more frequent.'],
-              ['Model', <p key="d">Uses each number to look up a row of learned values. <LessonLink id="embeddings">That row is the embedding.</LessonLink></p>, <p key="m">From here on, the model works only with those values. <LessonLink id="transformer">Follow them through the layers.</LessonLink></p>],
-              ['Next id', 'The model picks another number from the same list.', <p key="m">It gives every entry a probability, then one is drawn. <LessonLink id="sampling">See how one is chosen.</LessonLink></p>],
-              ['“ is”', 'The tokenizer turns it back into text. An emoji can span several tokens, so when you stream, wait until the bytes form a whole character.', 'In JavaScript, new TextDecoder().decode(bytes, { stream: true }) holds back an incomplete character until the rest arrives. Hosted APIs already do this for you.'],
+              ['“The server”', 'A normal string from your request.', 'Capitals, spaces and line breaks all count. “the server” and “The server” give different numbers.', { in: 'What someone typed', out: 'A string' }],
+              ['“The” “ server”', 'Split using a fixed list of learned merge rules. Same input, same tokens, every time.', 'First a pattern cuts the text into words, numbers and punctuation. Then the merge rules join characters inside each piece. A token therefore almost never spans two words.', { in: 'A string', out: 'Pieces from the vocabulary', risk: 'rare names and other languages break into many small pieces' }],
+              ['976, 6017', 'Each piece is replaced by its position in the vocabulary, which has about 200,000 entries here.', 'The vocabulary is a file that ships with the model. The order says little: earlier entries were merged earlier, so they tend to be more frequent.', { in: 'Pieces', out: 'Their numbers in the list', risk: 'you use the numbers of one model with another' }],
+              ['Model', <p key="d">Uses each number to look up a row of learned values. <LessonLink id="embeddings">That row is the embedding.</LessonLink></p>, <p key="m">From here on, the model works only with those values. <LessonLink id="transformer">Follow them through the layers.</LessonLink></p>, { in: 'Numbers', out: 'A probability for each entry of the list', cost: 'One pass per new token' }],
+              ['Next id', 'The model picks another number from the same list.', <p key="m">It gives every entry a probability, then one is drawn. <LessonLink id="sampling">See how one is chosen.</LessonLink></p>, { in: 'Probabilities', out: 'One number' }],
+              ['“ is”', 'The tokenizer turns it back into text. An emoji can span several tokens, so when you stream, wait until the bytes form a whole character.', 'In JavaScript, new TextDecoder().decode(bytes, { stream: true }) holds back an incomplete character until the rest arrives. Hosted APIs already do this for you.', { in: 'A number', out: 'Text to show', risk: 'half an emoji is shown as �' }],
             ]}
           />
         }
@@ -78,7 +77,6 @@ export default function Tokens() {
 
       <Section
         id="merges"
-        wide
         tldr={
           <>
             Start with single characters. Join the pair that appears together most often. Repeat
@@ -191,7 +189,6 @@ export default function Tokens() {
 
       <Section
         id="cost"
-        wide
         tldr={
           <>
             Input and output tokens have separate prices, and output usually costs several times more.

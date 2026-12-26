@@ -6,11 +6,13 @@ export interface PageProps {
   step: string | undefined
 }
 
-/** A page beside the lessons. Listed on the home page and in the menu. */
+/** A page beside the lessons. Listed in the header, the course navigation and search. */
 export interface SitePage {
   /** The first part of its address: `#/trends`. */
   id: string
   title: string
+  /** For the header, where there is little room. */
+  short: string
   summary: string
   Component: ComponentType<PageProps>
 }
@@ -19,6 +21,7 @@ export const PAGES: readonly SitePage[] = [
   {
     id: 'design',
     title: 'Design AI systems',
+    short: 'Design exercises',
     summary:
       'Six exercises from easy to hard. Build each system on a live board, meet its targets for speed, cost and quality, and then break it.',
     Component: lazy(() => import('../exercises/DesignPages')),
@@ -26,6 +29,7 @@ export const PAGES: readonly SitePage[] = [
   {
     id: 'trends',
     title: 'Where AI is going',
+    short: 'Trends',
     summary: 'Nine trends that change how these systems are built, with sources and diagrams.',
     Component: lazy(() =>
       import('../trends/TrendsPage').then((module) => ({ default: module.TrendsPage })),

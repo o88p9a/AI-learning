@@ -42,7 +42,7 @@ export function Incidents({ exercise, design, tried, onTry, onShow }: Props) {
             {result ? (
               <div className="outcome">
                 <p>
-                  <strong className={`verdict ${result.ok ? 'right' : 'wrong'}`}>
+                  <strong className={`design-verdict ${result.ok ? 'right' : 'wrong'}`}>
                     {result.ok ? 'Handled.' : 'It got through.'}
                   </strong>{' '}
                   {result.text}
