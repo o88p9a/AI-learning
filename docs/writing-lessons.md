@@ -8,6 +8,7 @@ src/lessons/<id>/          or src/lessons/<group>/<id>/
   meta.ts        section ids and titles, in reading order
   Lesson.tsx     the lesson, as the default export
   questions.ts   the quiz
+  cases.ts       a real-world example for each diagram
   lesson.css     only if the lesson needs its own styles
 ```
 
@@ -33,6 +34,7 @@ after release.
 ```tsx
 import { FlowDiagram } from '../../components/FlowDiagram'
 import { LessonPage, Section } from '../../components/lesson/LessonPage'
+import { CASES } from './cases'
 import { QUESTIONS } from './questions'
 
 export default function WhatIsAnLlm() {
@@ -48,7 +50,7 @@ export default function WhatIsAnLlm() {
         id="next-token"
         tldr="The idea in plain words."
         example="A small, concrete case."
-        figures={<FlowDiagram title="…" steps={STEPS} />}
+        figures={<FlowDiagram title="…" example={CASES.nextToken} steps={STEPS} />}
       >
         <p>A short explanation.</p>
       </Section>
@@ -88,9 +90,44 @@ export const QUESTIONS: readonly LessonQuestion[] = [
 | `FlowDiagram` | Any process, with an optional loop. Runs downwards on phones. |
 | `SystemDiagram`, `DiagramVariants` | Diagrams with branches, frames and return paths, explained in steps. Drawn from data, 360 units wide. |
 | `SequenceDiagram` | Who sends what to whom. Each message opens. |
+| `DiagramFigure` | The frame for a figure with its own drawing: title, tabs, and the example as a flow. |
 | `CodeExample` | Code with language tabs and a copy button |
 | `Video` | YouTube, loaded only when played |
-| `.figure`, `.panels`, `.bars`, `.slider`, `.chip`, `.row` | Classes for your own figures |
+| `.panels`, `.bars`, `.slider`, `.chip`, `.row` | Classes for your own figures |
+
+## A real-world example for every diagram
+
+Every diagram has two tabs: “How it works” and “Real-world example”. The second one tells the same
+diagram with one concrete case, so each diagram component requires an `example`:
+
+```ts
+import { cases } from '../../components/diagrams/realCase'
+
+export const CASES = cases({
+  toolCall: {
+    who: 'A gardener asks about the weather',
+    story: 'A landscaping company’s assistant plans the day. “Can we lay the turf on Thursday?”',
+    steps: [
+      ['It wants the forecast', '“Thursday” has become a date.', '{ "day": "2026-05-14" }'],
+      ['Three values are enough', 'Rain, wind and temperature. The rest stays in the code.'],
+    ],
+    names: { api: 'Weather API' },
+    arrows: { 4: 'GET /forecast' },
+  },
+})
+```
+
+- In a diagram with steps, the case has exactly as many: title, text, and optionally what really
+  travels. Boxes that stand side by side in a `FlowDiagram` count one by one. A different number stops the
+  page during development, and fails the tests.
+- `names` gives boxes, lanes and frames new labels, and `arrows` does the same for arrows. In a sequence
+  diagram, arrows are counted from 1. Change every label that would contradict the case.
+- A figure with its own drawing goes into `DiagramFigure`. Its case is a flow of three to five steps.
+- Cases are invented, and the page says so. Make them plausible, check the arithmetic, and use
+  everyday places such as a bakery or a clinic instead of a second software example.
+
+A design exercise has one `walk` for its board: a real request with a stop at every part. The page
+shows only the stops at parts that the learner has placed.
 
 ## Diagrams that explain themselves
 
@@ -140,7 +177,7 @@ In a `FlowDiagram`, give a node `more`. It opens under the node's label, after i
   id: 'search',
   label: 'Search',
   detail: <p>Finds the closest passages.</p>,
-  more: <FlowDiagram title="Inside the search" steps={SEARCH_STEPS} />,
+  more: <FlowDiagram title="Inside the search" example={CASES.search} steps={SEARCH_STEPS} />,
 }
 ```
 

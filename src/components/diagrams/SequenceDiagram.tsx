@@ -93,10 +93,19 @@ function SequenceView({
     ? allLanes.map((lane) => ({ ...lane, label: laneName(lane.id, lane.label) }))
     : allLanes
   const messages: readonly ShownMessage[] = real
-    ? allMessages.map(({ facts: _, code: __, ...message }, i) => {
+    ? allMessages.map(({ from, to, label, reply, more, title: general }, i) => {
         const [title, text, code] = caseStep(example, i, allMessages.length)
-        const label = arrowName(String(i + 1), message.label)
-        return { ...message, label, title, text, general: message.title, ...(code && { code }) }
+        return {
+          from,
+          to,
+          label: arrowName(String(i + 1), label),
+          title,
+          text,
+          general,
+          more,
+          ...(reply && { reply }),
+          ...(code && { code }),
+        }
       })
     : allMessages
   const open = useDrillDown()

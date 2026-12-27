@@ -19,7 +19,8 @@ Beside them are:
 - a page on where the industry is going
 
 Every concept opens with a TL;DR and a basic example. Diagrams play step by step, show data moving
-through the system, and open into more detail when you select a part.
+through the system, and open into more detail when you select a part. Each one has a second tab that tells
+it again with a real-world example.
 
 Progress and scores are saved in the browser. Learners who want them on every device can create an
 account with an email address and a password, which also records their study sessions.

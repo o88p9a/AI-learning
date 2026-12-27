@@ -85,9 +85,11 @@ export function HorizonChart() {
         ))}
       </div>
       <p className="readout" aria-live="polite">
-        <strong>{selected.name}</strong>, released {longDate(selected.released)}, finishes half of
-        the tasks that take an expert <strong>{duration(selected.minutes)}</strong>. METR’s 95%
-        range is {duration(selected.low)} to {duration(selected.high)}.
+        <span>
+          <strong>{selected.name}</strong>, released {longDate(selected.released)}, finishes half of
+          the tasks that take an expert <strong>{duration(selected.minutes)}</strong>. METR’s 95%
+          range is {duration(selected.low)} to {duration(selected.high)}.
+        </span>
       </p>
       <div className="row">
         <Choice

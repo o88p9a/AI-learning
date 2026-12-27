@@ -38,14 +38,14 @@ function FlowView({
   example,
 }: Omit<Props, 'title'> & { view: View }) {
   const general = steps.map((step) => ('id' in step ? [step] : step))
-  const count = general.flat().length
-  let next = 0
+  const flat = general.flat()
+  const count = flat.length
   const columns: readonly (readonly ShownNode[])[] =
     view === 'idea'
       ? general
       : general.map((column) =>
           column.map((node) => {
-            const [label, text, code] = caseStep(example, next++, count)
+            const [label, text, code] = caseStep(example, flat.indexOf(node), count)
             const { id, more } = node
             return { id, more, label, detail: <p>{text}</p>, code, general: node.label }
           }),
