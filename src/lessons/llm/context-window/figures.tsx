@@ -1,7 +1,7 @@
-import { CASES } from './cases'
 import { useState } from 'react'
 import { Bars, compact, Figure, Flow, grouped, LessonLink, percent, Pick, Slider, Toggle } from '../ui'
 import { reusable, tokensPerTurn, type Block } from './cache'
+import { CASES } from './cases'
 
 const PARTS = [
   { id: 'system', label: 'Instructions', className: 'part-a', max: 20_000, step: 500, start: 2000, what: 'The system prompt: who the assistant is, rules, format.' },

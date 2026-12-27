@@ -22,6 +22,7 @@ export const CASES = cases({
     who: 'The same call centre with a table of contents',
     story: '“The red light on my router is blinking.”',
     names: { index: '90 page titles\nin the prompt' },
+    arrows: { b: '“red blinking”', c: '14 lines' },
     steps: [
       ['90 titles, 1,100 tokens', '“Router lights”, “Moving house”, “Bills”…'],
       ['“red blinking” finds 14 lines', 'Red and blinking means no signal. The agent reads one more page, about outages, and checks the customer’s street.'],
@@ -40,7 +41,7 @@ export const CASES = cases({
   memory: {
     who: 'An agent orders for a bakery',
     story: 'It places the bakery’s orders with the mill every week.',
-    names: { learn: 'Learns: no delivery\nbefore 6 am', m2: 'Agent orders\nfor 6:30' },
+    names: { learn: 'Learns: no delivery\nbefore 6 am', m2: 'Agent orders\nfor 6:30', 'Tuesday, a new and empty window': 'A week later, a new and empty window' },
     steps: [
       ['The delivery came at 5', 'Nobody was there, and the flour stood in the rain. The baker complains.'],
       ['One sentence with a date', '“Deliveries not before 6:00, said by the baker on 9 March 2026.”'],

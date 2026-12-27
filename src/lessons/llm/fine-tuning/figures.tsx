@@ -1,6 +1,6 @@
-import { CASES as REAL } from './cases'
 import { useState } from 'react'
 import { Bars, compact, Figure, Flow, LessonLink, percent, Slider, Toggle } from '../ui'
+import { CASES as REAL } from './cases'
 import { adapterSize, fullSize } from './lora'
 
 const QUESTIONS = [

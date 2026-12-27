@@ -26,6 +26,14 @@ async function linkedRoutes(page: Page) {
   })
 }
 
+/** Too wide a page can be dragged sideways on a phone. */
+async function expectToFit(page: Page, what: string) {
+  const spare = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  )
+  expect.soft(spare, `${what} is wider than the screen`).toBeLessThanOrEqual(0)
+}
+
 test('every page opens, fits the screen and logs no error', async ({ page }) => {
   test.setTimeout(120_000)
   const errors = complaints(page)
@@ -38,11 +46,11 @@ test('every page opens, fits the screen and logs no error', async ({ page }) => 
     await page.goto(route)
     await expect(page.locator('h1').first(), route).toBeVisible()
     await expect(page.getByText('There is no page at this address'), route).toHaveCount(0)
-    // Too wide a page can be dragged sideways on a phone.
-    const spare = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    )
-    expect.soft(spare, `${route} is wider than the screen`).toBeLessThanOrEqual(0)
+    await expectToFit(page, route)
+    const examples = page.getByRole('tab', { name: 'Real-world example' })
+    await examples.evaluateAll((tabs) => tabs.forEach((tab) => (tab as HTMLElement).click()))
+    await expect(page.locator('figure:not(:has(.case-intro))'), route).toHaveCount(0)
+    await expectToFit(page, `${route} with its examples`)
     queue.push(...(await linkedRoutes(page)))
   }
 

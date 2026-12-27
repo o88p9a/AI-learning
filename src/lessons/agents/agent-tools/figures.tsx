@@ -1,8 +1,8 @@
-import { CASES } from './cases'
-import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { useEffect, useState } from 'react'
+import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { runTool, type Tool } from '../examples/tools'
 import { Bars, Check, Choice, Slider } from '../ui'
+import { CASES } from './cases'
 
 const FIXES = [
   {

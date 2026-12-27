@@ -78,10 +78,16 @@ describe.each(EXERCISES.map((exercise) => [exercise.id, exercise] as const))('%s
       const labels = inside.steps.map(([label]) => label)
       expect(labels.length, inside.title).toBeGreaterThan(2)
       expect(new Set(labels).size, inside.title).toBe(labels.length)
+      expect(inside.example.steps.length, inside.title).toBe(labels.length)
       if (inside.loop) expect(inside.loop.from).toBeLessThan(labels.length)
       for (const [, , deeper] of inside.steps) if (deeper) visit(deeper)
     }
     Object.values(exercise.inside).forEach(visit)
+  })
+
+  it('has a stop at every part in its real-world example', () => {
+    const stops = new Set(exercise.walk.stops.map(([part]) => part))
+    expect([...stops].sort()).toEqual(parts.map((part) => part.id).sort())
   })
 
   it('places incidents on parts that are on the board', () => {

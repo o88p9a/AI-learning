@@ -1,10 +1,10 @@
-import { CASES } from './cases'
 import { CodeExample } from '../../../components/CodeExample'
 import { LessonPage, Section } from '../../../components/lesson/LessonPage'
 import { Video } from '../../../components/Video'
 import { Flow, LessonLink } from '../ui'
 import bpePy from './bpe.py?raw'
 import bpeTs from './bpe.ts?raw'
+import { CASES } from './cases'
 import {
   CostFigure,
   DigitsFigure,

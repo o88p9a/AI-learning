@@ -1,10 +1,10 @@
-import { CASES as REAL } from './cases'
-import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { useState } from 'react'
+import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { DrillButton } from '../../../components/drill/DrillDown'
 import { passAtK, passHatK } from '../examples/evals'
 import { topicFor } from '../topics'
 import { Bars, Choice, Slider } from '../ui'
+import { CASES as REAL } from './cases'
 
 interface Case {
   id: string

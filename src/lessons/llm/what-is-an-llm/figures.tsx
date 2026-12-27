@@ -1,6 +1,6 @@
-import { CASES } from './cases'
 import { useState } from 'react'
 import { Bars, Figure, Flow, LessonLink, percent, Pick, visible } from '../ui'
+import { CASES } from './cases'
 import tree from './gpt2-tree.json'
 import { learn, score, words, type Message } from './wordScores'
 

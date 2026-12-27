@@ -1,7 +1,7 @@
-import { CASES } from './cases'
 import { useState } from 'react'
 import { Bars, Figure, Flow, grouped, LessonLink, Pick, Slider } from '../ui'
 import { countPairs, encode, merge, train } from './bpe'
+import { CASES } from './cases'
 import data from './tokenized.json'
 
 type Piece = readonly (string | number)[]

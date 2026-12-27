@@ -1,11 +1,11 @@
-import { CASES } from './cases'
-import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { useState, type ReactNode } from 'react'
+import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { DrillButton, useDrillDown } from '../../../components/drill/DrillDown'
 import { FlowDiagram } from '../../../components/FlowDiagram'
 import { passage, QUESTIONS } from '../engine/handbook'
 import { hybridSearch } from '../engine/search'
 import { BarRows, Choice, compact, HitDetail, QuestionPicker, Slider } from '../parts'
+import { CASES } from './cases'
 
 /* Opening */
 

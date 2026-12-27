@@ -1,6 +1,6 @@
-import { CASES } from './cases'
 import { useState } from 'react'
 import { Bars, Figure, Flow, LessonLink, percent, Pick, Slider, Toggle, visible } from '../ui'
+import { CASES } from './cases'
 import capitals from './gpt2-capitals.json'
 
 const TRUTH: Record<string, string> = { Japan: 'Tokyo', Spain: 'Madrid', Germany: 'Berlin', Australia: 'Canberra', Turkey: 'Ankara' }

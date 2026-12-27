@@ -1,5 +1,5 @@
-import { CASES } from './cases/loop'
 import type { Topic } from '.'
+import { CASES } from './cases/loop'
 import { Picture } from './Picture'
 
 export const LOOP: Record<string, Topic> = {

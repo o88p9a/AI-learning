@@ -1,6 +1,6 @@
-import { CASES } from './cases'
 import type { Lane, Message } from '../../../components/diagrams/SequenceDiagram'
 import type { SysSpec, SysStep, Variant } from '../../../components/diagrams/SystemDiagram'
+import { CASES } from './cases'
 
 export const ATTACK_LANES: readonly Lane[] = [
   { id: 'attacker', label: 'Attacker', actor: 'person' },

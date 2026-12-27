@@ -1,6 +1,6 @@
-import { CASES } from './cases'
 import type { Lane, Message } from '../../../components/diagrams/SequenceDiagram'
 import type { SysSpec, SysStep, Variant } from '../../../components/diagrams/SystemDiagram'
+import { CASES } from './cases'
 
 export const PARTS: SysSpec = {
   height: 400,

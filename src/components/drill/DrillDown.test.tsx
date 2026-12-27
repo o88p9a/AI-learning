@@ -1,8 +1,11 @@
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, expect, it } from 'vitest'
+import type { RealCase } from '../diagrams/realCase'
 import { FlowDiagram } from '../FlowDiagram'
 import { DrillDownProvider } from './DrillDown'
+
+const example: RealCase = { who: 'A café', story: 'It opens at eight.', steps: [['Case', 'text']] }
 
 afterEach(cleanup)
 
@@ -11,6 +14,7 @@ it('opens a diagram inside a diagram, and goes back one level at a time', async 
   const inner = (
     <FlowDiagram
       title="Inner"
+      example={example}
       steps={[{ id: 'b', label: 'Inner step', detail: 'inner', more: <p>deepest</p> }]}
     />
   )
@@ -18,6 +22,7 @@ it('opens a diagram inside a diagram, and goes back one level at a time', async 
     <DrillDownProvider>
       <FlowDiagram
         title="Outer"
+        example={example}
         steps={[{ id: 'a', label: 'Outer step', detail: 'outer', more: inner }]}
       />
     </DrillDownProvider>,

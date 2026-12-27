@@ -1,6 +1,6 @@
-import { CASES } from './cases'
 import { useState } from 'react'
 import { useDrillDown } from '../../components/drill/DrillDown'
+import { CASES } from './cases'
 import { build, outcome, search, terms, type Entry, type Hit, type StepId } from './engine/build'
 import { QUESTIONS, type Question } from './engine/corpus'
 import { OUTCOMES, STEPS, type BuildStep } from './steps'

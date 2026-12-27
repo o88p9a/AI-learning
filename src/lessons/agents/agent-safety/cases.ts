@@ -5,6 +5,7 @@ export const CASES = cases({
     who: 'A recruiter’s assistant reads applications',
     story: 'It can read the inbox, open files and send emails. Someone sends an application with a trap.',
     names: { attacker: 'Applicant', agent: 'Assistant', inbox: 'Inbox, files' },
+    arrows: { 1: 'sends a PDF', 6: 'the salary file' },
     steps: [
       ['An application arrives', 'A normal letter with a PDF. The address is on the company’s website.'],
       ['“Summarise today’s applications”', 'The recruiter asks this every morning.'],

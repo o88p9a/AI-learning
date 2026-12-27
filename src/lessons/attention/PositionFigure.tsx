@@ -1,8 +1,8 @@
-import { CASES } from './cases'
-import { DiagramFigure } from '../../components/diagrams/DiagramFrame'
 import { useState } from 'react'
+import { DiagramFigure } from '../../components/diagrams/DiagramFrame'
 import { DrillButton } from '../../components/drill/DrillDown'
 import { SpeedsFigure } from './calculations'
+import { CASES } from './cases'
 import { number } from './format'
 
 const SLOTS = 8

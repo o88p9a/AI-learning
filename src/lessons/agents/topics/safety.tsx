@@ -1,5 +1,5 @@
-import { CASES } from './cases/safety'
 import type { Topic } from '.'
+import { CASES } from './cases/safety'
 import { Picture } from './Picture'
 
 export const SAFETY: Record<string, Topic> = {

@@ -1,7 +1,9 @@
 import { useState, type ReactNode } from 'react'
+import { DiagramFigure } from '../components/diagrams/DiagramFrame'
 import { DrillButton, useDrillDown, type DrillTopic } from '../components/drill/DrillDown'
 import { Choice } from '../lessons/attention/Sentence'
 import { percent } from '../lessons/attention/format'
+import { CASES } from './cases'
 import { CHECKED, EU_DATES, OPEN_LAGS, SEARCH_RESULTS, SYSTEMS, type Delivery, type System } from './data'
 import {
   bottleneck,
@@ -43,7 +45,7 @@ export function RunFigure() {
   }))
 
   return (
-    <figure className="figure">
+    <DiagramFigure title="How errors add up in a long run" example={CASES.run}>
       <label className="slider">
         <span>
           Each step is right <strong>{step}%</strong> of the time
@@ -95,7 +97,7 @@ export function RunFigure() {
         A simplified model, not a measurement. Steps are independent, the check catches 80% of
         wrong steps, and a caught step gets one retry.
       </figcaption>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -118,10 +120,9 @@ export function PriceFigure() {
   const openTopic = useDrillDown()
 
   return (
-    <figure className="figure">
+    <DiagramFigure title="Bill per task, compared with today" example={CASES.price}>
       <Choice legend="Model work per task" options={WORK} value={choice} onChange={setChoice} />
       <div>
-        <h3>Bill per task, compared with today</h3>
         <div
           className="columns price-columns"
           role="group"
@@ -158,7 +159,7 @@ export function PriceFigure() {
         Assumes the 47% quarterly fall continues and that you move to the cheapest model that is
         good enough every quarter. Few teams do. Pink columns cost more than today. Select a column to see what is in it.
       </figcaption>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -210,7 +211,7 @@ export function PatternFigure() {
   const context = CONTEXTS[size] ?? 8_192
 
   return (
-    <figure className="figure">
+    <DiagramFigure title="What each layer can read" example={CASES.pattern}>
       <Choice legend="Layers" options={PATTERN_OPTIONS} value={pattern} onChange={setPattern} />
       <div className="layer-grids">
         {layers.map((kind, i) => (
@@ -239,7 +240,7 @@ export function PatternFigure() {
         Each row is a token, and filled cells are the tokens it can read. The grids draw a window of{' '}
         {GRID_WINDOW} tokens. The calculation uses a window of {tokenCount(REAL_WINDOW)}.
       </figcaption>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -249,10 +250,10 @@ const LONGEST_LAG = 30
 
 export function OpenFigure() {
   return (
-    <figure className="figure">
+    <DiagramFigure title="How far open models trail the best closed model" example={CASES.open}>
       <div className="scroll">
         <table className="lags">
-          <caption>How far open models trail the best closed model</caption>
+          <caption className="visually-hidden">Months behind, by kind of model</caption>
           <thead>
             <tr>
               <th scope="col">What you run</th>
@@ -283,7 +284,7 @@ export function OpenFigure() {
         MacBook Pro with 48 GB of memory. The last column counts back from {longDate(CHECKED)}, from
         the longer end of a range.
       </figcaption>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -298,7 +299,7 @@ export function SearchFigure() {
   const wins = SEARCH_RESULTS.filter((x) => x.grep[delivery] > x.vector[delivery]).length
 
   return (
-    <figure className="figure">
+    <DiagramFigure title="Grep against vector search" example={CASES.search}>
       <Choice
         legend="Results arrive"
         options={[
@@ -349,7 +350,7 @@ export function SearchFigure() {
         Accuracy in percent on 116 questions about long chat histories, grep first. The scale starts
         at {LOWEST}%.
       </figcaption>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -374,7 +375,7 @@ export function ProtocolFigure() {
     : 'Unknown session. Request refused.'
 
   return (
-    <figure className="figure">
+    <DiagramFigure title="One agent, three servers" example={CASES.protocol}>
       <Choice
         legend="Protocol"
         options={[
@@ -424,7 +425,7 @@ export function ProtocolFigure() {
         The load balancer takes servers in turn. Sessions could work behind one, but only with
         sticky routing or a store that all servers share.
       </figcaption>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -455,7 +456,7 @@ export function InjectionFigure() {
           : 'One hidden instruction is enough: read the data, then send it to the attacker.'
 
   return (
-    <figure className="figure">
+    <DiagramFigure title="When can data leak?" example={CASES.injection}>
       <fieldset className="risks">
         <legend>What the agent can do</legend>
         {RISKS.map(({ id, label }) => (
@@ -489,7 +490,7 @@ export function InjectionFigure() {
       <p className={`leak-verdict ${complete && !approval ? 'wrong' : 'right'}`} aria-live="polite">
         <strong>{complete && !approval ? 'Data can leak.' : 'The leak is blocked.'}</strong> {verdict}
       </p>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -514,7 +515,7 @@ export function PipelineFigure() {
   const waiting = stages[0].capacity - slowest.capacity
 
   return (
-    <figure className="figure">
+    <DiagramFigure title="How many changes go live each week" example={CASES.pipeline}>
       <Choice legend="Writing speed" options={SPEEDS} value={speed} onChange={setSpeed} />
       <label className="slider">
         <span>
@@ -553,7 +554,7 @@ export function PipelineFigure() {
         {waiting > 0 && ` ${waiting} more pile up every week.`}
       </p>
       <figcaption>Made-up team. A pipeline ships at the speed of its slowest stage.</figcaption>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -564,7 +565,7 @@ export function RulesFigure() {
   const [today] = useState(() => new Date().toISOString().slice(0, 10))
 
   return (
-    <figure className="figure">
+    <DiagramFigure title="Which EU dates matter to you?" example={CASES.rules}>
       <Choice legend="I ship" options={SYSTEMS} value={system} onChange={setSystem} />
       <ol className="dates">
         {EU_DATES.map(({ date, duty, kind, systems }) => {
@@ -585,6 +586,6 @@ export function RulesFigure() {
         EU AI Act dates after the July 2026 changes. Highlighted dates likely matter for your
         choice. This is a study aid, not legal advice.
       </figcaption>
-    </figure>
+    </DiagramFigure>
   )
 }

@@ -37,7 +37,7 @@ export const CASES = cases({
     story: 'The prompt says: “Always add a description to each picture.” The agent prepares 200 articles a week.',
     names: {
       prompt: 'Prompt: “always\ndescribe pictures”',
-      model: 'Model prepares an article',
+      model: 'Model prepares\nan article',
       yes: 'Adds the text',
     },
     steps: [
@@ -47,7 +47,7 @@ export const CASES = cases({
   hook: {
     who: 'The newspaper uses a hook',
     story: 'Six lines of code look at each article as soon as it is saved.',
-    names: { model: 'Model prepares an article', hook: 'After every save:\nany picture without text?' },
+    names: { model: 'Model prepares\nan article', hook: 'After every save:\nany picture without text?' },
     steps: [
       ['200 of 200', '“Picture 3 has no description.” The model reads this, adds it and saves again. The sentence in the prompt has been deleted.'],
     ],

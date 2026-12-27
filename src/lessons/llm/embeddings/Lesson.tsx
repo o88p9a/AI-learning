@@ -1,7 +1,7 @@
-import { CASES } from './cases'
 import { CodeExample } from '../../../components/CodeExample'
 import { LessonPage, Section } from '../../../components/lesson/LessonPage'
 import { Flow, LessonLink } from '../ui'
+import { CASES } from './cases'
 import { AnalogyFigure, AngleFigure, BankFigure, LookupFigure, SearchFigure, WordMap } from './figures'
 import { QUESTIONS } from './questions'
 import similarityPy from './similarity.py?raw'

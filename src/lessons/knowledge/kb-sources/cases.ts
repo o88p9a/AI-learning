@@ -96,6 +96,7 @@ export const CASES = cases({
     who: 'The tenant portal’s connector at 9:15',
     story: 'One minute ago, somebody at the property manager updated the emergency number and deleted an old notice.',
     names: { connector: 'Portal reader', source: 'Tenant portal', store: 'Raw copy' },
+    arrows: { 2: 'changes since 7204', 3: '1 edit, 1 deletion', 4: 'page 12', 6: 'page + 7206' },
     steps: [
       ['Read the bookmark', 'The last run stopped at change 7,204.', 'cursor("portal")  →  7204'],
       ['What is new?', 'The account can only read. Even a mistake in the connector could not damage the portal.', 'GET /api/changes?after=7204'],

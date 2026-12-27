@@ -1,6 +1,6 @@
-import { CASES } from './cases'
 import type { ReactNode } from 'react'
 import { Flow, LessonLink, Source } from '../llm/ui'
+import { CASES } from './cases'
 
 interface Topic {
   title: string

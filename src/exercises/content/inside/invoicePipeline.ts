@@ -1,3 +1,4 @@
+import { CASES } from './cases/invoicePipeline'
 import { queue } from './shared'
 import type { Inside } from './types'
 
@@ -5,6 +6,7 @@ export const insideInvoicePipeline: Record<string, Inside> = {
   upload: {
     text: 'The upload answers before any reading is done. Its only promise is that the file won’t be lost.',
     title: 'Taking in one file',
+    example: CASES.upload,
     steps: [
       ['Check the file', 'Is it a PDF or an image, and under the size limit? Refuse the rest at once, while the sender can still react.'],
       ['Store it', 'In object storage, under a new id. The original is kept, because auditors ask for it.'],
@@ -15,6 +17,7 @@ export const insideInvoicePipeline: Record<string, Inside> = {
   workers: {
     text: 'A worker spends nearly all its time waiting for the model. That is why one small server can run dozens of them.',
     title: 'One worker, one invoice',
+    example: CASES.workers,
     steps: [
       ['Take a job', 'From the queue, with a lease of a few minutes.'],
       ['Read with the model', 'About 8 seconds of waiting.'],
@@ -25,6 +28,7 @@ export const insideInvoicePipeline: Record<string, Inside> = {
         {
           text: 'If all workers wait for the same time, they all return together and hit the limit again. Randomness spreads them out.',
           title: 'Waiting after a 429',
+          example: CASES.backoff,
           steps: [
             ['First failure', 'Wait a random time between 0 and 1 second.'],
             ['Second failure', 'Between 0 and 2 seconds, then 4, then 8.'],
@@ -39,6 +43,7 @@ export const insideInvoicePipeline: Record<string, Inside> = {
   model: {
     text: 'You ask for data in a fixed shape. The provider makes sure the shape is right, and you have to make sure the content is.',
     title: 'From a page to fields',
+    example: CASES.model,
     steps: [
       ['Send the page', 'As an image plus any text in the PDF. The image keeps the layout, and the text keeps the digits exact.'],
       [
@@ -47,6 +52,7 @@ export const insideInvoicePipeline: Record<string, Inside> = {
         {
           text: 'While the model writes, tokens that would break the schema are ruled out.',
           title: 'How the shape is guaranteed',
+          example: CASES.schema,
           steps: [
             ['Schema becomes a grammar', 'Your JSON schema is turned into rules for what may come next.'],
             ['Mask the tokens', 'After "totalCents": only digits are possible. Every other token gets a probability of zero.'],
@@ -62,6 +68,7 @@ export const insideInvoicePipeline: Record<string, Inside> = {
   erp: {
     text: 'The accounting system is slow and older than you, and it can’t be changed. Protect it, and expect any answer.',
     title: 'What can come back from one call',
+    example: CASES.erp,
     steps: [
       ['201 Created', 'Posted. Record it in the ledger.'],
       ['409 Already exists', 'An earlier attempt worked. Treat it as success.'],
@@ -73,6 +80,7 @@ export const insideInvoicePipeline: Record<string, Inside> = {
   validator: {
     text: 'Each rule compares the model’s answer with something else: with itself, with your own data, or with common sense.',
     title: 'Three kinds of check',
+    example: CASES.validator,
     steps: [
       ['Against itself', 'Lines plus tax equal the total. The due date is after the invoice date.'],
       ['Against your data', 'The vendor exists, the bank account matches the one on record, and the order number is open.'],
@@ -83,6 +91,7 @@ export const insideInvoicePipeline: Record<string, Inside> = {
   review: {
     text: 'The screen decides how fast and how careful a reviewer is. Good ones point at the problem.',
     title: 'One minute of review',
+    example: CASES.review,
     steps: [
       ['Open the next one', 'Oldest first, or closest to its due date.'],
       ['See the doubt', 'The failed check is at the top, and the matching spot on the page is highlighted.'],
@@ -93,6 +102,7 @@ export const insideInvoicePipeline: Record<string, Inside> = {
   dlq: {
     text: 'Some jobs will never work, however often they are tried. This keeps them from blocking the others, and from vanishing.',
     title: 'The way out of the queue',
+    example: CASES.dlq,
     steps: [
       ['Count the attempts', 'The queue tracks how often each message has been handed out.'],
       ['Move it aside', 'After 3 attempts it goes to the second queue, with the last error.'],
@@ -103,6 +113,7 @@ export const insideInvoicePipeline: Record<string, Inside> = {
   ledger: {
     text: 'A key that depends only on the invoice makes every repeat recognisable, by you and by the accounting system.',
     title: 'Posting safely',
+    example: CASES.ledger,
     steps: [
       ['Compute the key', 'The SHA-256 of the file. The same file gives the same key on any server.'],
       ['Look it up', 'Found: stop, it is already done.'],
@@ -113,6 +124,7 @@ export const insideInvoicePipeline: Record<string, Inside> = {
   agent: {
     text: 'In an agent, the model chooses each step. That is worth paying for when the steps can’t be known in advance.',
     title: 'The same invoice as an agent',
+    example: CASES.agent,
     steps: [
       ['Decide what to do', 'A model call to conclude that the page should be read.'],
       ['Read the page', 'The call you needed anyway.'],

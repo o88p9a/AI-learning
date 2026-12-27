@@ -4,7 +4,8 @@ export const CASES = cases({
   call: {
     who: 'A gardener asks about the weather',
     story: 'A landscaping company’s assistant plans the day. “Can we lay the turf at Lake Road on Thursday?”',
-    names: { api: 'Weather\nservice' },
+    names: { api: 'Weather API' },
+    arrows: { 4: 'GET /forecast', 5: '200, 432 values' },
     steps: [
       ['The question and two tools', 'One for the weather, and one for the company’s calendar.', '{ "name": "get_forecast",\n  "description": "Rain and temperature for a place and a day.",\n  "input_schema": { "type": "object",\n    "properties": {\n      "place": { "type": "string" },\n      "day": { "type": "string", "format": "date" } },\n    "required": ["place", "day"] } }'],
       ['It wants the forecast', '“Thursday” has become a date, because today’s date is in the message.', '{ "type": "tool_use", "id": "toolu_7",\n  "name": "get_forecast",\n  "input": { "place": "Lake Road",\n             "day": "2026-05-14" } }'],
@@ -29,6 +30,7 @@ export const CASES = cases({
     who: 'A gym looks for members who have stopped coming',
     story: '“Who has not been here since March?” There are 40 trainers with about 50 members each.',
     names: { tool: 'get_visits\n40 trainers' },
+    arrows: { a: '40 requests' },
     steps: [
       ['2,000 members in the window', 'The model asks 40 times, reads 2,000 lines, and compares dates in its head. It finds 118 members. The right number is 126.'],
     ],
@@ -37,6 +39,7 @@ export const CASES = cases({
     who: 'The same question, answered with a script',
     story: '“Who has not been here since March?”',
     names: { tool: 'get_visits\n40 trainers' },
+    arrows: { b: '126 names' },
     steps: [
       ['12 lines of code', 'The script asks 40 times and compares the dates exactly. The model reads one line: “126 members, list in inactive.csv”.', 'for trainer in trainers:\n    for m in get_visits(trainer):\n        if m.last_visit < "2026-04-01":\n            inactive.append(m)'],
       ['In a locked room', 'The script can call get_visits and nothing else. It has no network, so the list of members cannot leave.'],

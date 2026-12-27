@@ -1,6 +1,6 @@
-import { CASES } from './cases'
 import { useState } from 'react'
 import { Bars, Figure, Flow, LessonLink, Pick, Slider } from '../ui'
+import { CASES } from './cases'
 import bank from './gpt2-bank.json'
 import glove from './glove.json'
 

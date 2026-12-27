@@ -1,7 +1,7 @@
-import { CASES } from './cases'
 import { useEffect, useState } from 'react'
 import { seededRandom } from '../../../lib/attention'
 import { Bars, Figure, Flow, LessonLink, percent, Pick, Slider, visible } from '../ui'
+import { CASES } from './cases'
 import surprise from './gpt2-surprise.json'
 import { examplesFrom, TinyModel } from './tinyModel'
 

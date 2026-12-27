@@ -1,10 +1,10 @@
-import { CASES } from './cases'
-import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { useState } from 'react'
+import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { DrillMark, drillProps } from '../../../components/diagrams/SystemDiagram'
 import { useDrillDown } from '../../../components/drill/DrillDown'
 import { topicFor } from '../topics'
 import { Choice, Slider } from '../ui'
+import { CASES } from './cases'
 
 /** Every app wired to every service, or everything wired to one protocol. */
 export function AdapterFigure() {

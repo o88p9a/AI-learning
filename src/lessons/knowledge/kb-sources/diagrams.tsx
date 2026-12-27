@@ -1,7 +1,7 @@
-import { CASES } from './cases'
 import type { Lane, Message } from '../../../components/diagrams/SequenceDiagram'
 import type { SysSpec, SysStep } from '../../../components/diagrams/SystemDiagram'
 import { Flow } from '../../llm/ui'
+import { CASES } from './cases'
 
 export const LANES: readonly Lane[] = [
   { id: 'connector', label: 'Connector', actor: 'code' },

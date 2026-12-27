@@ -1,11 +1,11 @@
-import { CASES as REAL } from './cases'
-import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { useState, type ReactNode } from 'react'
+import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { DrillButton, useDrillDown } from '../../../components/drill/DrillDown'
 import { FlowDiagram, type FlowNode } from '../../../components/FlowDiagram'
 import { ndcgAt, precisionAt, recallAt, reciprocalRank } from '../examples/metrics'
 import { Choice } from '../parts'
 import { inside } from '../pipelineTopics'
+import { CASES as REAL } from './cases'
 import { LANES, OUTAGES } from './system'
 
 /* Opening: the whole system */

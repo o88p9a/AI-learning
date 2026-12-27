@@ -1,10 +1,10 @@
-import { CASES } from './cases'
-import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { useEffect, useState } from 'react'
+import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { Stepper } from '../../../components/diagrams/Stepper'
 import { usePlayer } from '../../../components/diagrams/usePlayer'
 import { runAgent, type Message, type ToolCall } from '../examples/loop'
 import { Choice, Slider } from '../ui'
+import { CASES } from './cases'
 
 interface Scenario {
   id: string

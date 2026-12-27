@@ -1,6 +1,5 @@
-import { CASES } from './cases'
-import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { useState, type ReactNode } from 'react'
+import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { DrillButton, useDrillDown } from '../../../components/drill/DrillDown'
 import { FlowDiagram } from '../../../components/FlowDiagram'
 import { inside } from '../pipelineTopics'
@@ -8,6 +7,7 @@ import { tokenize } from '../examples/bm25'
 import { HANDBOOK, passage, QUESTIONS, type Question } from '../engine/handbook'
 import { hybridSearch, keywordIndex, keywordSearch, vectorSearch } from '../engine/search'
 import { BarRows, Choice, compact, HitDetail, HitList, PassageText, QuestionPicker, Slider } from '../parts'
+import { CASES } from './cases'
 
 /* Opening */
 

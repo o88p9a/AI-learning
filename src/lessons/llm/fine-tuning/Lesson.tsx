@@ -1,7 +1,7 @@
-import { CASES } from './cases'
 import { CodeExample } from '../../../components/CodeExample'
 import { LessonPage, Section } from '../../../components/lesson/LessonPage'
 import { Flow, LessonLink, Source } from '../ui'
+import { CASES } from './cases'
 import { AdviceFigure, CasesFigure, DataFigure, LoraFigure, OverfitFigure } from './figures'
 import loraPy from './lora.py?raw'
 import loraTs from './lora.ts?raw'

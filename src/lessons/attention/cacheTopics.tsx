@@ -1,8 +1,8 @@
-import { CASES } from './cases'
 import { DiagramFigure } from '../../components/diagrams/DiagramFrame'
 import { FlowDiagram } from '../../components/FlowDiagram'
 import { attend, kvCacheBytes } from '../../lib/attention'
 import { Cells } from './calculations'
+import { CASES } from './cases'
 import { bytes } from './format'
 import { embed, HEADS, sentence } from './toyModel'
 

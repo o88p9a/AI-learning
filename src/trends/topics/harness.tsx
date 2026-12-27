@@ -4,6 +4,7 @@ import { FlowDiagram } from '../../components/FlowDiagram'
 import { percent } from '../../lessons/attention/format'
 import { HORIZONS, type Release } from '../data'
 import { duration, longDate, runSucceeds } from '../model'
+import { CASES } from './cases'
 import { step } from './flow'
 import { FinishFigure, RunStrip } from './widgets'
 
@@ -13,6 +14,7 @@ function MeasuringFlow() {
   return (
     <FlowDiagram
       title="How METR gets one number per model"
+      example={CASES.measuring}
       steps={[
         step('tasks', 'Collect tasks', 'Version 1.1 has 228 tasks with a clear pass or fail, mostly software, machine learning and security.'),
         step(
@@ -76,6 +78,7 @@ const CHECKS = (
     <p>A check should be fast, automatic and hard for the agent to talk its way around.</p>
     <FlowDiagram
       title="From cheap to expensive checks"
+      example={CASES.checks}
       steps={[
         step('types', 'Types and lint', 'Takes seconds. Catches wrong names, missing arguments and broken imports.'),
         step('tests', 'Tests', 'Catch wrong behavior. The agent must not be allowed to weaken them to make them pass.'),
@@ -95,6 +98,7 @@ const SESSIONS = (
     </p>
     <FlowDiagram
       title="One session of a long-running agent"
+      example={CASES.session}
       steps={[
         step('read', 'Read the state', 'The progress log, the git history and the feature list.'),
         step('start', 'Start the app', 'A script made in the first session starts it, and a quick test shows whether it still works.'),
@@ -137,6 +141,7 @@ export function runTopic(steps: number, stepSuccess: number, caught: number): Dr
         <RunStrip steps={steps} stepSuccess={stepSuccess} caught={caught} />
         <FlowDiagram
           title="What a harness adds to each step"
+          example={CASES.harnessAdds}
           steps={[
             step('act', 'Take a step', 'The model picks a tool and the harness runs it.'),
             step('check', 'Check it', 'Something other than the model’s own opinion says whether it worked.', CHECKS),
@@ -159,6 +164,7 @@ const BASKET = (
     </p>
     <FlowDiagram
       title="State that survives without a session"
+      example={CASES.basket}
       steps={[
         step('create', 'create_basket', 'Any server handles the call and stores an empty basket in the shared database.'),
         step('handle', 'Return a handle', 'The result contains basket_id: "b42". It is now part of the conversation.'),
@@ -249,6 +255,7 @@ export const BALANCER: DrillTopic = {
       </p>
       <FlowDiagram
         title="Serving sessions from several servers"
+        example={CASES.sticky}
         steps={[
           step('request', 'Request with a session', 'It must end up somewhere that knows the session.'),
           [
@@ -268,6 +275,7 @@ export const SERVER: DrillTopic = {
     <>
       <FlowDiagram
         title="One request, start to finish"
+        example={CASES.server}
         steps={[
           step('auth', 'Check access', 'Is the token valid, meant for this server, and allowed to use this tool?'),
           step('input', 'Validate input', 'Arguments come from a model, so treat them like input from any user.'),
@@ -319,6 +327,7 @@ export const RISK_TOPICS: Record<'source' | 'data' | 'sink', DrillTopic> = {
         </p>
         <FlowDiagram
           title="How an attack travels"
+          example={CASES.attack}
           steps={[
             step('plant', 'Plant', 'The attacker writes text where an agent will read it: an issue, an email, a web page, a file name.'),
             step('fetch', 'Fetch', 'Your user asks something harmless, and the agent reads the text through a tool.', INJECTION_CODE),
@@ -340,6 +349,7 @@ export const RISK_TOPICS: Record<'source' | 'data' | 'sink', DrillTopic> = {
         <p>A fooled agent can leak only what it can see. So the question is what it needs to see.</p>
         <FlowDiagram
           title="Shrinking what the agent can see"
+          example={CASES.shrink}
           steps={[
             step('user', 'Use the user’s rights', 'The agent gets the access of the person it works for, never a shared admin account.'),
             step('scope', 'Scope to the task', 'A refund agent needs one order, not the whole customer table.'),
@@ -373,6 +383,7 @@ export const RISK_TOPICS: Record<'source' | 'data' | 'sink', DrillTopic> = {
         </ul>
         <FlowDiagram
           title="A gate in front of every way out"
+          example={CASES.gate}
           steps={[
             step('call', 'Agent asks to send', 'The harness sees the call before anything happens.'),
             step('list', 'Known destination?', 'Calls to an approved list go on. Others stop here.'),

@@ -1,9 +1,9 @@
-import { CASES } from './cases'
-import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { useState } from 'react'
+import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { DrillButton } from '../../../components/drill/DrillDown'
 import { topicFor } from '../topics'
 import { Bars, Choice, Slider } from '../ui'
+import { CASES } from './cases'
 
 const PARTS = [
   { topic: 'system-prompt', name: 'System prompt', tokens: 3, actor: 'code' },

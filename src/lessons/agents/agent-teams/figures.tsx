@@ -1,7 +1,7 @@
-import { CASES } from './cases'
-import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { useState } from 'react'
+import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { Bars, Check, Slider } from '../ui'
+import { CASES } from './cases'
 
 /** What the main agent has to carry when it reads itself, or sends a subagent. */
 export function SubagentFigure() {

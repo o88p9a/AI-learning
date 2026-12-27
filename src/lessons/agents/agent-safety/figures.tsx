@@ -1,11 +1,11 @@
-import { CASES } from './cases'
-import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { useState } from 'react'
+import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { DrillButton } from '../../../components/drill/DrillDown'
 import { SessionGuard } from '../examples/guard'
 import { decide, RULES, type Decision } from '../examples/policy'
 import { topicFor } from '../topics'
 import { Check, Choice } from '../ui'
+import { CASES } from './cases'
 
 const ABILITIES = [
   { id: 'untrusted', label: 'Reads text from strangers', hint: 'emails, web pages, issues' },

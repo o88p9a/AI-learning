@@ -1,4 +1,3 @@
-import { CASES } from './cases'
 import { useState, type ReactNode } from 'react'
 import { DrillButton } from '../../../components/drill/DrillDown'
 import { DAY, noticedAfter, rowsToWrite, type Way } from '../engine/changes'
@@ -13,6 +12,7 @@ import {
   Source,
   Toggle,
 } from '../ui'
+import { CASES } from './cases'
 
 /* Opening: one record for every source */
 

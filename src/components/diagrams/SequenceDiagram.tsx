@@ -5,7 +5,7 @@ import { useDrillDown } from '../drill/DrillDown'
 import { DrillMark, drillProps, type TopicFor } from './SystemDiagram'
 import { DiagramFrame, type View } from './DiagramFrame'
 import { Packets } from './Packets'
-import { caseStep, type RealCase } from './realCase'
+import { caseStep, labelsFrom, type RealCase } from './realCase'
 import { FactList, StepDetail, Stepper, type Facts } from './Stepper'
 import { textOf } from './textOf'
 import { useInView } from './useInView'
@@ -57,7 +57,7 @@ interface Props {
   /** Controls that change the diagram, shown under the title. */
   children?: ReactNode
   topicFor?: TopicFor
-  /** The same messages in a real case. Its `names` relabel the lanes. */
+  /** The same messages in a real case. Its labels replace the general ones. */
   example: RealCase
 }
 
@@ -79,7 +79,7 @@ interface ShownMessage extends Message {
 function SequenceView({
   view,
   title,
-  lanes,
+  lanes: allLanes,
   messages: allMessages,
   caption,
   children,
@@ -87,10 +87,16 @@ function SequenceView({
   example,
 }: Props & { view: View }) {
   const real = view === 'case'
+  const laneName = labelsFrom(example.names, allLanes.map(({ id }) => id))
+  const arrowName = labelsFrom(example.arrows, allMessages.map((_, i) => String(i + 1)))
+  const lanes = real
+    ? allLanes.map((lane) => ({ ...lane, label: laneName(lane.id, lane.label) }))
+    : allLanes
   const messages: readonly ShownMessage[] = real
     ? allMessages.map(({ facts: _, code: __, ...message }, i) => {
-        const [name, text, code] = caseStep(example, i, allMessages.length)
-        return { ...message, title: name, text, general: message.title, ...(code && { code }) }
+        const [title, text, code] = caseStep(example, i, allMessages.length)
+        const label = arrowName(String(i + 1), message.label)
+        return { ...message, label, title, text, general: message.title, ...(code && { code }) }
       })
     : allMessages
   const open = useDrillDown()
@@ -156,7 +162,7 @@ function SequenceView({
                     rx={6}
                   />
                   <text x={center(lane.id)} y={22} textAnchor="middle">
-                    {(real && example.names?.[lane.id]) || lane.label}
+                    {lane.label}
                   </text>
                   <ActorIcon actor={lane.actor} x={center(lane.id) - gap / 2 + 8} y={5} />
                   {topic && <DrillMark x={center(lane.id) + gap / 2 - 8} y={5} />}

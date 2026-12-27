@@ -17,6 +17,7 @@ export const CASES = cases({
     who: 'The app books a table',
     story: 'A restaurant has put an MCP server online. “A table for four tonight, please.”',
     names: { client: 'Assistant app', server: 'Restaurant' },
+    arrows: { 4: 'free_tables' },
     steps: [
       ['“Which version do you speak?”', 'The app asks this only once and remembers the answer.', '{ "method": "server/discover", "id": 1 }'],
       ['Two tools', 'The app keeps the list for five minutes.', 'free_tables(day, time, people)\nbook_table(day, time, people, name)'],
@@ -49,6 +50,7 @@ export const CASES = cases({
     who: 'A caretaker orders a repair',
     story: '“Order someone to fix the lift.” The repair company charges extra at the weekend, and today is Saturday.',
     names: { person: 'Caretaker', client: 'Building app', server: 'Repair firm' },
+    arrows: { 4: '“no, Monday”' },
     steps: [
       ['order_repair', 'For the lift in Garden Street 5.'],
       ['“This costs €180 extra today”', 'The company’s server asks whether that is all right, and forgets about the request.', '"message": "Weekend surcharge of EUR 180.\n            Come today anyway?"'],

@@ -1,8 +1,8 @@
-import { CASES } from './cases'
 import { useState } from 'react'
 import { DrillButton } from '../../../components/drill/DrillDown'
 import { connectionOrder, type Source as KbSource } from '../examples/coverage'
 import { Bars, Figure, Flow, grouped, LessonLink, Slider, SortExercise, Source } from '../ui'
+import { CASES } from './cases'
 
 /* 1. Questions decide which sources matter */
 

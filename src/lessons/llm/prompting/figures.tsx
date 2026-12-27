@@ -1,6 +1,6 @@
-import { CASES as REAL } from './cases'
 import { useState } from 'react'
 import { Bars, Figure, Flow, LessonLink, percent, Pick, Slider, Toggle, visible } from '../ui'
+import { CASES as REAL } from './cases'
 import few from './gpt2-few-shot.json'
 
 const PARTS = [

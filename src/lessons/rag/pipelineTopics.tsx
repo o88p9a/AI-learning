@@ -1,5 +1,5 @@
-import { CASES } from './cases'
 import { FlowDiagram, type FlowNode } from '../../components/FlowDiagram'
+import { CASES } from './cases'
 
 /** The two pipelines of a RAG system. Every step opens into its own smaller diagram. */
 

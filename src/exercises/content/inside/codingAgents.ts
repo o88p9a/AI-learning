@@ -1,3 +1,4 @@
+import { CASES } from './cases/codingAgents'
 import { evals, promptCache } from './shared'
 import type { Inside } from './types'
 
@@ -5,6 +6,7 @@ export const insideCodingAgents: Record<string, Inside> = {
   api: {
     text: 'A run lasts longer than any connection, so starting it and watching it are separate.',
     title: 'Starting and watching a run',
+    example: CASES.api,
     steps: [
       ['Create the run', 'POST /runs stores the task and returns an id at once.'],
       ['Follow it', 'The page reads events from the log: commands, results, messages.'],
@@ -15,6 +17,7 @@ export const insideCodingAgents: Record<string, Inside> = {
   orchestrator: {
     text: 'The loop holds the credentials and the control. The sandbox holds the code. Nothing in the sandbox can reach the loop.',
     title: 'One step of the agent',
+    example: CASES.orchestrator,
     steps: [
       ['Read the log', 'It is the complete state of the run.'],
       ['Ask the model', 'With the task, the latest summary and the recent steps.'],
@@ -25,6 +28,7 @@ export const insideCodingAgents: Record<string, Inside> = {
         {
           text: 'The tools shape how well the agent works. A few clear ones do better than many overlapping ones.',
           title: 'The usual tools',
+          example: CASES.tools,
           steps: [
             ['Search', 'Find text in files. Returns paths and lines, not whole files.'],
             ['Read', 'Part of a file, with line numbers.'],
@@ -40,6 +44,7 @@ export const insideCodingAgents: Record<string, Inside> = {
   model: {
     text: 'Each step sends the whole context. Caching keeps that affordable, as long as only the end changes.',
     title: 'What step 50 costs',
+    example: CASES.model,
     steps: [
       ['The context', '12,000 tokens at the start and 49 × 1,500 since: 85,500.'],
       ['Without caching', '85,500 × $3 per million = 26 cents, for one step.'],
@@ -50,6 +55,7 @@ export const insideCodingAgents: Record<string, Inside> = {
   sandbox: {
     text: 'Assume that the code in here is hostile. The question is what it can reach.',
     title: 'Container or virtual machine',
+    example: CASES.sandbox,
     steps: [
       ['The process', 'npm test, running code from hundreds of packages.'],
       ['In a container', 'It talks directly to the host’s kernel, which has hundreds of entry points. One bug in any of them is a way out.'],
@@ -60,6 +66,7 @@ export const insideCodingAgents: Record<string, Inside> = {
   git: {
     text: 'The agent proposes, and people decide. The permissions should say the same.',
     title: 'From a change to a merge',
+    example: CASES.git,
     steps: [
       ['Push a branch', 'Only to agent/run-812. The main branch is protected.'],
       ['Open the pull request', 'With what was done, what was tested, and what is uncertain.'],
@@ -70,6 +77,7 @@ export const insideCodingAgents: Record<string, Inside> = {
   scheduler: {
     text: 'Fairness means taking turns between customers, not between tasks.',
     title: 'Who runs next',
+    example: CASES.scheduler,
     steps: [
       ['A queue for each customer', 'One has 500 tasks waiting, and another has 2.'],
       ['Take turns', 'One from each, round and round. The second customer waits for one turn, not for 500.'],
@@ -80,6 +88,7 @@ export const insideCodingAgents: Record<string, Inside> = {
   proxy: {
     text: 'Stealing data takes two things: something secret, and a way to send it. The proxy removes both.',
     title: 'Two requests from the sandbox',
+    example: CASES.proxy,
     steps: [
       ['To a known host', 'git push to github.com. The host is on the list.'],
       ['Add the token', 'The proxy puts the credential in the request. Inside the sandbox, there is only a placeholder.'],
@@ -90,6 +99,7 @@ export const insideCodingAgents: Record<string, Inside> = {
   log: {
     text: 'The log only grows. Everything else can be rebuilt from it.',
     title: 'A crash at step 73',
+    example: CASES.log,
     steps: [
       ['Request saved', '“Step 73: run the migration” is in the log.'],
       ['The server dies', 'While the command is running.'],
@@ -100,6 +110,7 @@ export const insideCodingAgents: Record<string, Inside> = {
   compaction: {
     text: 'The summary replaces the history, so whatever is missing from it is gone for the agent.',
     title: 'Summarising at 100,000 tokens',
+    example: CASES.compaction,
     steps: [
       ['Notice the limit', 'Count tokens before each call, and leave room for the summary itself.'],
       [
@@ -108,6 +119,7 @@ export const insideCodingAgents: Record<string, Inside> = {
         {
           text: 'A free-form summary tends to describe what happened. The agent needs to know how to go on.',
           title: 'What it must contain',
+          example: CASES.summary,
           steps: [
             ['Goal and limits', 'What was asked, word for word, including what not to touch.'],
             ['State', 'Which files were changed, and which tests pass.'],
@@ -123,6 +135,7 @@ export const insideCodingAgents: Record<string, Inside> = {
   warm: {
     text: 'How many to keep ready depends on the busy minutes, not on the average.',
     title: 'Why eleven are not enough',
+    example: CASES.warm,
     steps: [
       ['One is taken', 'Replacing it takes 90 seconds.'],
       ['Runs keep coming', 'On average, 11 start in those 90 seconds.'],
@@ -133,6 +146,7 @@ export const insideCodingAgents: Record<string, Inside> = {
   tests: {
     text: 'An agent that grades its own work tends to pass. So the grade comes from outside.',
     title: 'From “done” to done',
+    example: CASES.tests,
     steps: [
       ['The agent says done', 'That is a claim, not a result.'],
       ['Run the tests', 'In a clean copy with only the final changes, so that leftovers can’t help.'],
@@ -144,6 +158,7 @@ export const insideCodingAgents: Record<string, Inside> = {
   evals: {
     text: 'Your own closed issues are the best benchmark: real tasks, and tests that say whether they were solved.',
     title: 'Replaying one issue',
+    example: CASES.evals,
     steps: [
       ['Go back in time', 'Check out the commit before the fix. Remove the later history, or the agent will find the answer.'],
       ['Run the agent', 'Several times, because results differ between runs.'],
@@ -154,6 +169,7 @@ export const insideCodingAgents: Record<string, Inside> = {
   subagents: {
     text: 'Sub-agents help when the parts are independent, and the answer is much shorter than the reading.',
     title: 'Reading ten services at once',
+    example: CASES.subagents,
     steps: [
       ['Split', 'The main agent writes ten small tasks. Each must stand alone, because the helper knows nothing else.'],
       ['Work in parallel', 'Each helper fills its own context with one service.'],

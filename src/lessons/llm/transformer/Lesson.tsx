@@ -1,10 +1,10 @@
-import { CASES } from './cases'
 import { CodeExample } from '../../../components/CodeExample'
 import { LessonPage, Section } from '../../../components/lesson/LessonPage'
 import { Video } from '../../../components/Video'
 import { Flow, LessonLink, Source } from '../ui'
 import blockPy from './block.py?raw'
 import blockTs from './block.ts?raw'
+import { CASES } from './cases'
 import {
   ExpertsFigure,
   LayerFigure,

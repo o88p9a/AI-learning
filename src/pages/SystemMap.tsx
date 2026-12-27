@@ -1,9 +1,12 @@
 import { StepDetail, Stepper } from '../components/diagrams/Stepper'
-import { SysCanvas, type TopicFor } from '../components/diagrams/SystemDiagram'
+import { DiagramFrame } from '../components/diagrams/DiagramFrame'
+import { caseStep } from '../components/diagrams/realCase'
+import { relabel, SysCanvas, type TopicFor } from '../components/diagrams/SystemDiagram'
 import { usePlayer } from '../components/diagrams/usePlayer'
 import { useMedia } from '../lib/useMedia'
 import { PATH_LESSONS } from '../lessons/path'
 import { findLesson } from '../lessons/registry'
+import { CASES } from './cases'
 import { INSIDE } from './partTopics'
 import { NARROW, STEPS, WIDE } from './systemMapData'
 
@@ -75,30 +78,54 @@ const calm = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').match
 
 /** One question travelling through a whole AI system. Each part opens and leads to its lessons. */
 export function SystemMap() {
+  return (
+    <DiagramFrame
+      title="One question, from start to finish"
+      example={CASES.map}
+      className="map"
+      heading="h2"
+    >
+      {(view) => <MapView real={view === 'case'} />}
+    </DiagramFrame>
+  )
+}
+
+function MapView({ real }: { real: boolean }) {
   const wide = useMedia('(min-width: 48rem)')
+  const spec = wide ? WIDE : NARROW
+  const steps = STEPS.map((step, i) => {
+    if (!real) return { ...step, general: undefined }
+    const [title, text, code] = caseStep(CASES.map, i, STEPS.length)
+    return { title, text, code, on: step.on, general: step.title }
+  })
   const player = usePlayer(
-    STEPS.map((step) => `${step.title} ${String(step.text)}`),
+    steps.map((step) => `${step.title} ${String(step.text)}`),
     // Plays by itself once, unless the reader has asked for less motion.
     !calm(),
   )
-  const step = STEPS[player.index]
+  const step = steps[player.index]
   if (!step) return null
 
   return (
-    <figure className="figure map">
-      <h2>One question, from start to finish</h2>
+    <>
       <div className="map-picture" {...player.pauseOnOpen}>
         <SysCanvas
-          spec={wide ? WIDE : NARROW}
+          spec={real ? relabel(spec, CASES.map) : spec}
           on={step.on}
           label="The parts of an AI system"
           topicFor={topicFor}
           moving
         />
       </div>
-      <Stepper player={player} titles={STEPS.map(({ title }) => title)} />
-      <StepDetail title={step.title} text={step.text} code={step.code} quiet={player.playing} />
-      <figcaption>Select a part of the picture to look inside it.</figcaption>
-    </figure>
+      <Stepper player={player} titles={steps.map(({ title }) => title)} />
+      <StepDetail
+        title={step.title}
+        text={step.text}
+        code={step.code}
+        general={step.general}
+        quiet={player.playing}
+      />
+      {!real && <figcaption>Select a part of the picture to look inside it.</figcaption>}
+    </>
   )
 }

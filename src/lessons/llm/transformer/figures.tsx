@@ -1,6 +1,6 @@
-import { CASES } from './cases'
 import { useState } from 'react'
 import { Bars, compact, Figure, Flow, grouped, LessonLink, percent, Pick, Slider, Toggle, visible } from '../ui'
+import { CASES } from './cases'
 import lens from './gpt2-layers.json'
 import { countParameters, SHAPES } from './parameters'
 

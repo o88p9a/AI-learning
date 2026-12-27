@@ -11,6 +11,7 @@ function InsideView({ inside }: { inside: Inside }) {
       <p>{inside.text}</p>
       <FlowDiagram
         title={inside.title}
+        example={inside.example}
         steps={inside.steps.map(([label, detail, deeper]) => ({
           id: label,
           label,

@@ -1,4 +1,3 @@
-import { CASES } from './cases'
 import { useState, type ReactNode } from 'react'
 import { DrillButton, useDrillDown } from '../../../components/drill/DrillDown'
 import { build, outcome, search, type Outcome, type StepId } from '../engine/build'
@@ -17,6 +16,7 @@ import {
   Source,
   Toggle,
 } from '../ui'
+import { CASES } from './cases'
 
 const ALL: readonly StepId[] = STEPS.map(({ id }) => id)
 const without = (...left: StepId[]) => new Set(ALL.filter((id) => !left.includes(id)))

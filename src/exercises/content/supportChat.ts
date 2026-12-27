@@ -3,6 +3,7 @@ import source from '../samples/streamWithFallback.ts?raw'
 import { CACHE_READ, callCost, count, dollars, duration, percent, SPEED } from '../numbers'
 import { insideSupportChat } from './inside/supportChat'
 import type { Exercise } from '../types'
+import { WALKS } from './walks'
 
 const REQUESTS = 1_000_000
 const SYSTEM = 1_800
@@ -154,6 +155,7 @@ export const supportChat: Exercise = {
     },
   ],
   inside: insideSupportChat,
+  walk: WALKS.supportChat,
   wires: [
     { from: 'browser', to: 'limiter' },
     { from: 'limiter', to: 'api' },

@@ -1,8 +1,8 @@
-import { CASES } from './cases'
-import { DiagramFigure } from '../../components/diagrams/DiagramFrame'
 import { useEffect, useState } from 'react'
+import { DiagramFigure } from '../../components/diagrams/DiagramFrame'
 import { useDrillDown } from '../../components/drill/DrillDown'
 import { CacheEntry } from './cacheTopics'
+import { CASES } from './cases'
 import { sentence } from './toyModel'
 
 const TOKENS = sentence('overloaded')

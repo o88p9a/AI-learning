@@ -1,7 +1,7 @@
-import { CASES } from './cases'
 import type { ReactNode } from 'react'
 import { FlowDiagram } from '../../../components/FlowDiagram'
 import { INDEX_STEPS, QUERY_STEPS } from '../pipelineTopics'
+import { CASES } from './cases'
 
 interface Part {
   id: string

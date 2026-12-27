@@ -1,6 +1,6 @@
-import { CASES } from './cases'
 import { useEffect, useState } from 'react'
 import { Bars, Figure, Flow, grouped, LessonLink, percent, Pick, Slider, visible } from '../ui'
+import { CASES } from './cases'
 import data from './gpt2-logits.json'
 import { distribution, draw } from './sample'
 

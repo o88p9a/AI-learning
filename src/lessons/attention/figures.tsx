@@ -1,6 +1,5 @@
-import { CASES } from './cases'
-import { DiagramFigure } from '../../components/diagrams/DiagramFrame'
 import { Fragment, useMemo, useState } from 'react'
+import { DiagramFigure } from '../../components/diagrams/DiagramFrame'
 import {
   attend,
   kvCacheBytes,
@@ -20,6 +19,7 @@ import {
   usePairDrill,
 } from './calculations'
 import { CacheBreakdown, LLAMA } from './cacheTopics'
+import { CASES } from './cases'
 import { bytes, isStrong, number, percent } from './format'
 import { Choice, ENDINGS } from './Sentence'
 import { embed, FEATURES, HEAD_DIMS, HEADS, sentence, type HeadId } from './toyModel'

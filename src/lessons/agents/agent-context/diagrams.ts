@@ -1,5 +1,5 @@
-import { CASES } from './cases'
 import type { SysSpec, SysStep, Variant } from '../../../components/diagrams/SystemDiagram'
+import { CASES } from './cases'
 
 export const FIT: SysSpec = {
   height: 414,

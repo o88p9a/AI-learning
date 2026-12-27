@@ -1,7 +1,7 @@
-import { CASES } from './cases'
-import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { useState } from 'react'
+import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { Bars, Check, Slider } from '../ui'
+import { CASES } from './cases'
 
 /** How likely a whole run is right, with and without a check after each step. */
 export function StepsFigure() {

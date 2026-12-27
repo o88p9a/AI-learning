@@ -1,10 +1,10 @@
-import { CASES } from './cases'
 import { CodeExample } from '../../../components/CodeExample'
 import { LessonPage, Section } from '../../../components/lesson/LessonPage'
 import { Video } from '../../../components/Video'
 import { Compare, Diagram, Sequence } from '../diagram'
 import { EXAMPLES } from '../examples'
 import { SortExercise, Sources } from '../ui'
+import { CASES } from './cases'
 import {
   INPUT,
   INPUT_LANES,

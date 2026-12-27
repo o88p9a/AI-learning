@@ -1,3 +1,4 @@
+import { DiagramFrame } from '../../components/diagrams/DiagramFrame'
 import { useDrillDown } from '../../components/drill/DrillDown'
 import { view } from '../engine'
 import type { Design, Dial, Exercise, Metric } from '../types'
@@ -5,6 +6,7 @@ import { Board } from './Board'
 import { partTopic } from './InsideView'
 import { Inspector } from './Inspector'
 import { TraceView, usePlayback } from './Trace'
+import { WalkView } from './WalkView'
 
 interface Props {
   exercise: Exercise
@@ -39,22 +41,43 @@ export function Workbench({ exercise, design, selected, broken, onChange, onSele
 
       <div className="workbench-main">
         <div className="workbench-board">
-          <Board
-            exercise={exercise}
-            design={design}
-            selected={selected}
-            active={playback.step === null ? undefined : trace.spans[playback.step]?.part}
-            broken={broken}
-            onSelect={(id) => {
-              const part = exercise.parts.find((candidate) => candidate.id === id)
-              if (part && id === selected) openTopic(partTopic(exercise, part))
-              else onSelect(id)
-            }}
-          />
-          <p className="note">
-            Select a part to change it, and select it again to look inside. Dashed lines run in the
-            background.
-          </p>
+          <DiagramFrame
+            title="Your design"
+            example={{ ...exercise.walk, steps: [] }}
+            className="board-figure"
+          >
+            {(tab) =>
+              tab === 'case' ? (
+                <WalkView
+                  key={design.parts.join()}
+                  exercise={exercise}
+                  design={design}
+                  broken={broken}
+                />
+              ) : (
+                <>
+                  <Board
+                    exercise={exercise}
+                    design={design}
+                    selected={selected}
+                    active={
+                      playback.step === null ? undefined : trace.spans[playback.step]?.part
+                    }
+                    broken={broken}
+                    onSelect={(id) => {
+                      const part = exercise.parts.find((candidate) => candidate.id === id)
+                      if (part && id === selected) openTopic(partTopic(exercise, part))
+                      else onSelect(id)
+                    }}
+                  />
+                  <p className="note">
+                    Select a part to change it, and select it again to look inside. Dashed lines run
+                    in the background.
+                  </p>
+                </>
+              )
+            }
+          </DiagramFrame>
           <section className="tray" aria-label="Parts you can add">
             <h3>Parts you can add</h3>
             {spares.length === 0 ? (

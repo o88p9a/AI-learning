@@ -1,10 +1,10 @@
-import { CASES } from './cases'
 import { CodeExample } from '../../../components/CodeExample'
 import { LessonPage, Section } from '../../../components/lesson/LessonPage'
 import { Video } from '../../../components/Video'
 import { Builder } from '../Builder'
 import { EXAMPLES } from '../examples'
 import { Diagram, LessonLink, Sources } from '../ui'
+import { CASES } from './cases'
 import { SYSTEM, SYSTEM_STEPS } from './diagrams'
 import {
   BuyFigure,

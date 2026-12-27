@@ -14,7 +14,7 @@ import {
 } from './geometry'
 import { DiagramFrame, type View } from './DiagramFrame'
 import { Packets } from './Packets'
-import { caseStep, type RealCase } from './realCase'
+import { caseStep, labelsFrom, type RealCase } from './realCase'
 import { StepDetail, Stepper, type Facts } from './Stepper'
 import { textOf } from './textOf'
 import { useInView } from './useInView'
@@ -245,16 +245,24 @@ interface Props {
   /** Controls that change the diagram, shown under the title. */
   children?: ReactNode
   topicFor?: TopicFor | undefined
-  /** The same steps with a real case. Its `names` relabel the boxes. */
+  /** The same steps with a real case. Its labels replace the general ones. */
   example: RealCase
   /** Names the drawing where `children` can swap it, so that a new one starts at its first step. */
   drawing?: string
 }
 
-const relabel = (spec: SysSpec, names: RealCase['names'] = {}): SysSpec => ({
-  ...spec,
-  nodes: spec.nodes.map((node) => ({ ...node, label: names[node.id] ?? node.label })),
-})
+/** The same drawing with the labels of a real case. */
+export function relabel(spec: SysSpec, { names, arrows }: RealCase): SysSpec {
+  const { nodes, edges, frames = [] } = spec
+  const nodeName = labelsFrom(names, [...nodes.map(({ id }) => id), ...frames.map(({ label }) => label)])
+  const arrowName = labelsFrom(arrows, edges.map(({ id }) => id))
+  return {
+    ...spec,
+    nodes: nodes.map((node) => ({ ...node, label: nodeName(node.id, node.label) })),
+    edges: edges.map((edge) => (edge.label ? { ...edge, label: arrowName(edge.id, edge.label) } : edge)),
+    frames: frames.map((frame) => ({ ...frame, label: nodeName(frame.label, frame.label) })),
+  }
+}
 
 /**
  * A drawn diagram with branches, loops and return paths. It explains itself one step at a
@@ -295,7 +303,7 @@ function SystemView({
       <div className="steps">
         <div className="steps-picture" {...player.pauseOnOpen}>
           <SysCanvas
-            spec={real ? relabel(spec, example.names) : spec}
+            spec={real ? relabel(spec, example) : spec}
             on={step.on}
             label={title}
             topicFor={topicFor}

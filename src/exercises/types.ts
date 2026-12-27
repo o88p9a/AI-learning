@@ -40,6 +40,13 @@ export interface Part {
   settings?: readonly Setting[]
 }
 
+/** A real request on its way over the board. It skips the parts that the learner has left out. */
+export interface Walk {
+  who: string
+  story: string
+  stops: readonly (readonly [part: string, title: string, text: string])[]
+}
+
 export interface Wire {
   from: string
   to: string
@@ -140,6 +147,7 @@ export interface Exercise {
   parts: readonly Part[]
   /** What opens when a part is clicked, by part id. */
   inside: Readonly<Record<string, Inside>>
+  walk: Walk
   wires: readonly Wire[]
   dials: readonly Dial[]
   evaluate(design: DesignView): Evaluation

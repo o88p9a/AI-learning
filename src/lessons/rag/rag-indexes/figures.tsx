@@ -1,6 +1,5 @@
-import { CASES } from './cases'
-import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { useMemo, useState, type MouseEvent, type ReactNode } from 'react'
+import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { DrillButton, useDrillDown } from '../../../components/drill/DrillDown'
 import { FlowDiagram } from '../../../components/FlowDiagram'
 import { distance, type Point } from '../examples/hnsw'
@@ -8,6 +7,7 @@ import { searchIvf } from '../examples/ivf'
 import { decode, encode } from '../examples/quantize'
 import { exactNearest, random } from '../engine/cloud'
 import { BarRows, Choice, compact, Slider } from '../parts'
+import { CASES } from './cases'
 import { compared, GRAPH, GROUPS, hits, hnswAverage, ivfAverage, POINTS, truth, walk, WANTED } from './data'
 
 const percent = (share: number) => `${Math.round(share * 100)}%`

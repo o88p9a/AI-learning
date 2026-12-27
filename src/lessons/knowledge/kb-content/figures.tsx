@@ -1,4 +1,3 @@
-import { CASES } from './cases'
 import { useState } from 'react'
 import { DrillButton } from '../../../components/drill/DrillDown'
 import { build, search, stripMenus, type StepId } from '../engine/build'
@@ -6,6 +5,7 @@ import { RAW } from '../engine/corpus'
 import { nearCopies, similarity } from '../examples/duplicates'
 import { checkPage } from '../examples/lint'
 import { Bars, Figure, Flow, grouped, LessonLink, percent, Slider, Source, Toggle } from '../ui'
+import { CASES } from './cases'
 
 /* Opening: the text alone does not say which rule is valid */
 

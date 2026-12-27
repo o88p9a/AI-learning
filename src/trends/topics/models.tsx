@@ -3,6 +3,7 @@ import { FlowDiagram } from '../../components/FlowDiagram'
 import { percent } from '../../lessons/attention/format'
 import { CHECKED } from '../data'
 import { monthsBefore, relativeBill, type LayerKind } from '../model'
+import { CASES } from './cases'
 import { step } from './flow'
 import { MemoryFigure, ReaderFigure, TurnFigure } from './widgets'
 
@@ -16,6 +17,7 @@ const CACHING = (
     </p>
     <FlowDiagram
       title="Order the prompt so that the cache survives"
+      example={CASES.cacheOrder}
       steps={[
         step('stable', 'Tools and system prompt', 'Never change during a run, so they come first.'),
         step('history', 'Conversation', 'Only grows at the end. Editing an early message invalidates everything after it.'),
@@ -44,6 +46,7 @@ export function priceTopic(work: number, quarter: number, format: (value: number
         <TurnFigure />
         <FlowDiagram
           title="Where to cut the bill"
+          example={CASES.cut}
           steps={[
             step('cache', 'Cache', 'Keep the start of the prompt unchanged, so that it is not computed again.', CACHING),
             step('trim', 'Trim', 'Return short tool results, and summarize old turns when they no longer matter.'),
@@ -69,6 +72,7 @@ export function priceTopic(work: number, quarter: number, format: (value: number
 const CARRY = (
   <FlowDiagram
     title="How a distant fact still arrives"
+    example={CASES.distant}
     steps={[
       step('full', 'Full layer', '“code” at the end reads “4417” at the start and copies it into its own vector.'),
       step('stream', 'Stream', 'The vector keeps that information for all later layers.'),
@@ -81,6 +85,7 @@ const CARRY = (
 const OTHERS = (
   <FlowDiagram
     title="Three ways to attend to less"
+    example={CASES.waysToAttend}
     steps={[
       [
         step('window', 'Window', 'Read only the most recent tokens. Simple and fast, but blind beyond the edge. Gemma 3 does this in most layers.'),
@@ -115,6 +120,7 @@ export function layerTopic(kind: LayerKind, index: number): DrillTopic {
 const HOSTING = (
   <FlowDiagram
     title="Running an open model yourself"
+    example={CASES.hosting}
     steps={[
       step('choose', 'Choose', 'Compare on your own tasks. Read the license too, because “open” does not always allow commercial use.'),
       step('shrink', 'Quantize', 'Store each weight in fewer bits, so that the model fits.', <MemoryFigure />),
@@ -151,6 +157,7 @@ export function lagTopic(name: string, index: number, months: number): DrillTopi
         <p>{LAG_TEXT[index]}</p>
         <FlowDiagram
           title="Should you run an open model?"
+          example={CASES.shouldYou}
           steps={[
             step('data', 'May the data leave?', 'If not, open weights on your own machines may be the only option.'),
             step('good', 'Is it good enough?', 'Test it on your own examples. If it fails, stop here.'),

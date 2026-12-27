@@ -1,6 +1,6 @@
-import { CASES } from './cases'
 import type { ReactNode } from 'react'
 import { FlowDiagram } from '../../components/FlowDiagram'
+import { CASES } from './cases'
 
 /** What opens behind each part of the transformer diagram. */
 export const BLOCK_TOPICS: Record<'embed' | 'attention' | 'mlp' | 'unembed', ReactNode> = {

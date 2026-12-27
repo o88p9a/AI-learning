@@ -1,6 +1,5 @@
-import { CASES } from './cases'
-import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { useState, type ReactNode } from 'react'
+import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { DrillButton, useDrillDown } from '../../../components/drill/DrillDown'
 import { FlowDiagram } from '../../../components/FlowDiagram'
 import { chunkBySize, chunkRecursive } from '../examples/chunk'
@@ -10,6 +9,7 @@ import { HANDBOOK } from '../engine/handbook'
 import { flatten } from '../engine/project'
 import { embed, passageVectors, vectorSearch } from '../engine/search'
 import { BarRows, Choice, HitDetail, HitList, Slider } from '../parts'
+import { CASES } from './cases'
 
 export const GUIDE = `Refunds
 

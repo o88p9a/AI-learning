@@ -1,5 +1,5 @@
-import { CASES } from './cases'
 import { FlowDiagram, type FlowNode } from '../../components/FlowDiagram'
+import { CASES } from './cases'
 
 export const REQUEST_STEPS: readonly FlowNode[] = [
   {

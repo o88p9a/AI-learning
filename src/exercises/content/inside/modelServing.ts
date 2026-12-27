@@ -1,9 +1,11 @@
+import { CASES } from './cases/modelServing'
 import { evals } from './shared'
 import type { Inside } from './types'
 
 const kvCache: Inside = {
   text: 'For every token, each layer keeps a key and a value. Without them, each new token would mean reading everything again.',
   title: 'How big is it?',
+  example: CASES.kvCache,
   steps: [
     ['One head', '128 numbers for the key and 128 for the value.'],
     ['One layer', '8 such heads: 2,048 numbers.'],
@@ -16,6 +18,7 @@ export const insideModelServing: Record<string, Inside> = {
   clients: {
     text: 'Not every request is in a hurry. If the clients say which ones are, the fleet can use that.',
     title: 'Three kinds of traffic',
+    example: CASES.clients,
     steps: [
       ['Chat', 'Someone is watching. The first token matters most.'],
       ['Agents', 'Many short calls in a row with a growing context. Finding the cache matters most.'],
@@ -25,6 +28,7 @@ export const insideModelServing: Record<string, Inside> = {
   balancer: {
     text: 'Requests differ a lot in size, so counting them says little. A good balancer knows how full each replica is, and which conversations it holds.',
     title: 'Choosing a replica',
+    example: CASES.balancer,
     steps: [
       ['Take the conversation id', 'Requests with the same start should land on the same replica.'],
       [
@@ -33,6 +37,7 @@ export const insideModelServing: Record<string, Inside> = {
         {
           text: 'With “hash modulo 5”, adding a sixth replica would move most conversations, and all of those caches would be lost.',
           title: 'What moves when a replica is added',
+          example: CASES.rehash,
           steps: [
             ['Before', 'Five scores for each conversation. Say replica 3 has the highest.'],
             ['Add replica 6', 'The other scores stay the same, and there is one new one.'],
@@ -47,6 +52,7 @@ export const insideModelServing: Record<string, Inside> = {
   gpus: {
     text: 'A replica repeats one step over and over. Each step makes one token for every request in the batch.',
     title: 'One step of continuous batching',
+    example: CASES.gpus,
     steps: [
       [
         'Let requests in',
@@ -59,6 +65,7 @@ export const insideModelServing: Record<string, Inside> = {
         {
           text: 'Reading keeps the compute units busy, while writing mostly waits for memory. Mixed in one step, they use the GPU better.',
           title: 'A 100,000-token prompt in chunks',
+          example: CASES.chunks,
           steps: [
             ['In one go', 'About 4 seconds. Everyone else in the batch gets no token in that time.'],
             ['In chunks of 512', 'About 195 steps, and each of them also makes a token for everyone else.'],
@@ -74,6 +81,7 @@ export const insideModelServing: Record<string, Inside> = {
   admission: {
     text: 'A queue that is longer than people’s patience only produces answers for people who have left.',
     title: 'Deciding at the door',
+    example: CASES.admission,
     steps: [
       ['Estimate the wait', 'Tokens ahead in the queue ÷ tokens the fleet reads per second.'],
       ['Compare with the promise', 'Chat may wait 2 seconds, batch jobs a minute.'],
@@ -84,6 +92,7 @@ export const insideModelServing: Record<string, Inside> = {
   prefix: {
     text: 'Requests that start with the same tokens can share the same KV cache.',
     title: 'The next turn of a conversation',
+    example: CASES.prefix,
     steps: [
       ['Cut into blocks', 'The prompt is split into blocks of, say, 16 tokens. Each is known by a hash of itself and everything before it.'],
       ['Look them up', 'The first 1,500 tokens were in the last turn. Their blocks are still in memory.'],
@@ -94,6 +103,7 @@ export const insideModelServing: Record<string, Inside> = {
   autoscaler: {
     text: 'Scaling is a race between the load and the start of a new replica. The right signal gives you a head start.',
     title: 'Which signal tells you what',
+    example: CASES.autoscaler,
     steps: [
       ['GPU utilisation', 'The share of time in which anything ran. It reads 100% with a single request.'],
       ['Requests per second', 'Better, but one long prompt weighs as much as fifty short ones.'],
@@ -104,6 +114,7 @@ export const insideModelServing: Record<string, Inside> = {
   warm: {
     text: 'Most of a cold start is moving 70 GB of weights.',
     title: 'Where 12 minutes go',
+    example: CASES.warm,
     steps: [
       ['Get a machine', 'About 2 minutes, if the cloud has GPUs left. At busy times it may not.'],
       ['Pull the image', 'About 2 minutes. The engine and its libraries are several gigabytes.'],
@@ -114,6 +125,7 @@ export const insideModelServing: Record<string, Inside> = {
   canary: {
     text: 'A new build can be faster and worse at the same time, so watch both.',
     title: 'Rolling out a build',
+    example: CASES.canary,
     steps: [
       ['One replica', 'It takes 2% of the traffic.'],
       ['Compare', 'Speed, memory and errors against the old build, over the same hour.'],
@@ -124,6 +136,7 @@ export const insideModelServing: Record<string, Inside> = {
   speculative: {
     text: 'Checking five tokens takes a large model about as long as writing one. So let a small model propose them.',
     title: 'One round of guessing',
+    example: CASES.speculative,
     steps: [
       ['Guess', 'A small model writes 4 tokens quickly.'],
       ['Check', 'The large model reads all 4 in one step and compares them with its own choice.'],
@@ -135,6 +148,7 @@ export const insideModelServing: Record<string, Inside> = {
   cache: {
     text: 'An exact cache works only when the same text comes back.',
     title: 'Why the hit rate is near zero',
+    example: CASES.cache,
     steps: [
       ['Hash the prompt', 'All 2,000 tokens, settings included.'],
       ['Look it up', 'A conversation contains its own history, so hardly any two are the same.'],

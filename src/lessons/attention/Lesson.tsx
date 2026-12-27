@@ -1,9 +1,9 @@
-import { CASES } from './cases'
 import { CodeExample } from '../../components/CodeExample'
 import { LessonPage, Section } from '../../components/lesson/LessonPage'
 import { Video } from '../../components/Video'
 import { DecodeFigure } from './DecodeFigure'
 import { FlowDiagram } from '../../components/FlowDiagram'
+import { CASES } from './cases'
 import { EXAMPLES } from './examples'
 import {
   BlockFigure,

@@ -33,6 +33,7 @@ export const CASES = cases({
     who: 'A letter to 4,000 tenants',
     story: 'One agent writes about the new heating bill. A second one gets the letter and nothing else.',
     names: { maker: 'Writer\ndrafts the letter' },
+    arrows: { a: 'the letter' },
     steps: [
       ['“From when does this apply?”', 'The writer knew the date and had forgotten to mention it. The reviewer does not know it, and so notices at once. In the second round it also finds a wrong phone number.'],
     ],
@@ -48,7 +49,7 @@ export const CASES = cases({
   peers: {
     who: 'Your agent books a train through a railway’s agent',
     story: 'You have to be in Paris on Monday at 10.',
-    names: { theirs: 'Railway’s agent' },
+    names: { theirs: 'Railway’s agent', 'Travel company': 'Railway' },
     steps: [
       ['“Find a seat to Paris, arrival before 9:30”', 'The railway’s card says: “I search and book trains.” Your agent never learns how the railway looks for seats, and the railway does not see your calendar.'],
     ],
