@@ -1,3 +1,4 @@
+import { CASES } from './cases'
 import { useState } from 'react'
 import { DrillButton } from '../../../components/drill/DrillDown'
 import { build, search, stripMenus, type StepId } from '../engine/build'
@@ -37,6 +38,7 @@ export function TrustFigure() {
   return (
     <Figure
       title="How long do customers have to return a plan?"
+      example={CASES.trust}
       caption="Search found all four. Pick the one you would answer with."
     >
       <ul className="cards kb-cards kb-claims">
@@ -107,6 +109,7 @@ const LEAVE_OUT = [
 export const LeaveOutFigure = () => (
   <Figure
     title="Usual candidates"
+    example={CASES.leaveOut}
     caption="Each has a rule that a program can check. Open one for its exceptions."
   >
     <ul className="kb-forms">
@@ -146,6 +149,7 @@ export function CleanFigure() {
   return (
     <Figure
       title={`“${CANCEL}”`}
+      example={CASES.clean}
       caption="Real keyword scores over the 12 pages from the previous lessons."
     >
       <Toggle label="Remove menus and banners first" checked={clean} onChange={setClean} />
@@ -225,6 +229,7 @@ export function DuplicateFigure() {
   return (
     <Figure
       title={`${flagged.length} ${flagged.length === 1 ? 'pair looks' : 'pairs look'} like copies`}
+      example={CASES.duplicate}
       caption="The similarity is computed from the texts: shared runs of three words, divided by all runs."
       drills={[
         {
@@ -246,6 +251,7 @@ export function DuplicateFigure() {
             <>
               <Flow
                 title="Finding copies at scale"
+                example={CASES.scale}
                 steps={[
                   [
                     'Exact copies',
@@ -352,6 +358,7 @@ export function ConflictFigure() {
   return (
     <Figure
       title={`Contradiction ${index + 1} of ${CONFLICTS.length}`}
+      example={CASES.conflict}
       drills={[
         {
           title: 'What an old page does to a model',
@@ -364,6 +371,7 @@ export function ConflictFigure() {
               </p>
               <Figure
                 title="Correct answers that became wrong"
+                example={CASES.oldPage}
                 caption="Two open models. The rate depends strongly on the model and the subject: 17% to 91% across all open models tested."
               >
                 <Bars
@@ -393,6 +401,7 @@ export function ConflictFigure() {
           content: (
             <Flow
               title="Retire, do not erase"
+              example={CASES.retire}
               steps={[
                 [
                   'Set an end date',
@@ -490,6 +499,7 @@ export function WriteFigure() {
   return (
     <Figure
       title={title}
+      example={CASES.write}
       caption="The checks are the code below. The positions come from a real search among the other help pages."
     >
       <p className="llm-paper">{body}</p>
@@ -560,6 +570,7 @@ export function MetadataFigure() {
   return (
     <Figure
       title={`${count} of ${PAGES.length} pages left to search`}
+      example={CASES.metadata}
       caption="A customer asks how large a file can be. The marked square is the page with the answer."
       drills={[
         {
@@ -592,6 +603,7 @@ export function MetadataFigure() {
           content: (
             <Flow
               title="From certain to uncertain"
+              example={CASES.details}
               steps={[
                 [
                   'The source',
@@ -705,6 +717,7 @@ export function MapFigure() {
   return (
     <Figure
       title="You are the agent: “In which region is my data stored?”"
+      example={CASES.map}
       caption={`Reading a folder list costs ${LIST_TOKENS} tokens here and a page ${PAGE_TOKENS}.`}
       drills={[
         {

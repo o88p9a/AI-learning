@@ -1,3 +1,4 @@
+import { CASES } from './cases'
 import type { Lane, Message } from '../../../components/diagrams/SequenceDiagram'
 import type { SysSpec, SysStep } from '../../../components/diagrams/SystemDiagram'
 import { Flow } from '../../llm/ui'
@@ -27,6 +28,7 @@ export const MESSAGES: readonly Message[] = [
     more: (
       <Flow
         title="When the source says “too many requests”"
+        example={CASES.tooMany}
         steps={[
           ['Stop', 'The reply has status 429 and often a header that says how long to wait.'],
           [
@@ -79,6 +81,7 @@ COMMIT;`,
     more: (
       <Flow
         title="Crash in the wrong moment"
+        example={CASES.crash}
         steps={[
           [
             'Saved first: the bookmark',
