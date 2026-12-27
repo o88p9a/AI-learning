@@ -12,6 +12,7 @@ import {
   Source,
   Toggle,
 } from '../ui'
+import { CASES } from './cases'
 
 /* Opening: one record for every source */
 
@@ -152,6 +153,7 @@ export function RecordFigure() {
   return (
     <Figure
       title="Different sources, one record"
+      example={CASES.record}
       caption="Open a field to see what to watch out for."
     >
       <Pick label="Source" options={Object.keys(KINDS)} value={kind} onChange={setKind} />
@@ -237,6 +239,7 @@ export const AuditSort = () => (
 export const AuditFigure = () => (
   <Flow
     title="Five questions for every source"
+    example={CASES.audit}
     steps={[
       [
         'Who owns it?',
@@ -300,6 +303,7 @@ export function ChangesFigure() {
   return (
     <Figure
       title="When does the copy catch up?"
+      example={CASES.changes}
       caption="Events arrive within a minute here. The hourly run is on the hour and the full comparison at 2 at night."
       drills={[
         {
@@ -335,6 +339,7 @@ export function ChangesFigure() {
           content: (
             <Flow
               title="Compare two lists"
+              example={CASES.compare}
               steps={[
                 [
                   'List the source',
@@ -426,6 +431,7 @@ export function WhoCanRead() {
   return (
     <Figure
       title="Who can read “Budget 2027”?"
+      example={CASES.whoCanRead}
       caption="The page is shared with the group Leads. It lies in a folder that is shared with Finance."
     >
       <div>
@@ -468,6 +474,7 @@ export function StoreGroups() {
   return (
     <Figure
       title={`${grouped(rows)} ${rows === 1 ? 'row' : 'rows'} to update`}
+      example={CASES.storeGroups}
       caption={`Finance can read ${grouped(PASSAGES.visibleToGroup)} passages. The folder holds ${grouped(PASSAGES.inFolder)}.`}
       drills={[
         {
@@ -476,6 +483,7 @@ export function StoreGroups() {
             <>
               <Flow
                 title="Two checks"
+                example={CASES.twoChecks}
                 steps={[
                   ['Who is it?', 'The person’s id from the signed-in session.'],
                   ['Which groups?', 'Looked up now, with groups inside groups worked out.'],

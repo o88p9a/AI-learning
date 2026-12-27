@@ -1,4 +1,5 @@
 import type { Topic } from '.'
+import { CASES } from './cases/tools'
 import { Picture } from './Picture'
 
 export const TOOLS: Record<string, Topic> = {
@@ -44,6 +45,7 @@ export const TOOLS: Record<string, Topic> = {
 }`}</pre>
         <Picture
           title="From wish to action"
+          example={CASES.wish}
           rows={[
             [['Tool request', 'model']],
             [['Does the tool exist?', 'code', 'exists']],
@@ -86,6 +88,7 @@ Available: get_order, search_orders, refund_order.`}</pre>
         </p>
         <Picture
           title="Shape first, then meaning"
+          example={CASES.shape}
           rows={[
             [['{ "amount": "49" }', 'data', 'tool-request']],
             [['Shape: is it a number?', 'code', 'tool-definition']],
@@ -107,6 +110,7 @@ Available: get_order, search_orders, refund_order.`}</pre>
         </p>
         <Picture
           title="Three answers"
+          example={CASES.answers}
           rows={[
             [['Tool request', 'data', 'tool-request']],
             [['Compare with the rules', 'code']],
@@ -134,6 +138,7 @@ Available: get_order, search_orders, refund_order.`}</pre>
         </p>
         <Picture
           title="Make a large result small"
+          example={CASES.shrink}
           rows={[
             [['2 MB log file', 'world', 'api']],
             [['Save it as a file', 'code', 'files']],
@@ -155,6 +160,7 @@ Available: get_order, search_orders, refund_order.`}</pre>
         </p>
         <Picture
           title="Two errors, two outcomes"
+          example={CASES.twoErrors}
           rows={[
             [
               ['“Error 400”', 'data', 'api'],
@@ -182,6 +188,7 @@ Available: get_order, search_orders, refund_order.`}</pre>
         </p>
         <Picture
           title="What the tool adds"
+          example={CASES.adds}
           rows={[
             [['Model’s request', 'model', 'tool-request']],
             [['Add the credentials', 'code', 'credentials']],
@@ -211,6 +218,7 @@ Available: get_order, search_orders, refund_order.`}</pre>
         </p>
         <Picture
           title="Inside a host"
+          example={CASES.host}
           rows={[
             [['Agent loop', 'code', 'agent-loop']],
             [
@@ -257,6 +265,7 @@ Available: get_order, search_orders, refund_order.`}</pre>
         </p>
         <Picture
           title="What a server offers"
+          example={CASES.offers}
           rows={[
             [['MCP server', 'world']],
             [
@@ -302,6 +311,7 @@ Available: get_order, search_orders, refund_order.`}</pre>
         </p>
         <Picture
           title="The first connection"
+          example={CASES.login}
           rows={[
             [['Client calls the server', 'code', 'mcp-client']],
             [['401: log in first', 'world', 'mcp-server']],
@@ -339,6 +349,7 @@ Available: get_order, search_orders, refund_order.`}</pre>
         </p>
         <Picture
           title="Any copy will do"
+          example={CASES.copies}
           rows={[
             [
               ['Request 1', 'code', 'mcp-client'],
@@ -382,6 +393,7 @@ checkout("b_19")           → order 1042`}</pre>
         </p>
         <Picture
           title="Files as a second desk"
+          example={CASES.desk}
           rows={[
             [['Agent', 'model', 'model']],
             [

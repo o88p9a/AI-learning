@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Bars, Figure, Flow, LessonLink, percent, Pick, Slider, Toggle, visible } from '../ui'
+import { CASES as REAL } from './cases'
 import few from './gpt2-few-shot.json'
 
 const PARTS = [
@@ -16,6 +17,7 @@ export function BuilderFigure() {
   return (
     <Figure
       title="Build the prompt"
+      example={REAL.buildPrompt}
       caption="Everything you leave out, the model fills in with whatever is typical."
       drills={[
         {
@@ -36,6 +38,7 @@ export function BuilderFigure() {
           content: (
             <Flow
               title="Where each part goes"
+              example={REAL.whereParts}
               steps={[
                 ['System prompt', 'What is always true: role, rules, format, tools. Written by you.'],
                 ['Documents', 'Material for this request, in clearly named tags.'],
@@ -108,6 +111,7 @@ export function FewShotFigure() {
   return (
     <Figure
       title="Teach the format by example"
+      example={REAL.fewShot}
       caption="Real GPT-2 predictions. This small model was never trained to follow instructions, so the examples are all it has to go on."
       drills={[
         {
@@ -120,6 +124,7 @@ export function FewShotFigure() {
               </p>
               <Flow
                 title="Why it works"
+                example={REAL.inContext}
                 steps={[
                   ['Pattern in the prompt', '“Review: … Sentiment: …” appears again and again.'],
                   ['Attention finds it', 'At the last “Sentiment:”, the model looks back at what followed that word before.'],
@@ -178,6 +183,7 @@ export function ChainFigure() {
   return (
     <Figure
       title="One big prompt, or three small ones"
+      example={REAL.chain}
       caption="Splitting costs more requests. Do it when a single prompt is not reliable enough, not by default."
       drills={[
         {
@@ -270,6 +276,7 @@ export function GrammarFigure() {
   return (
     <Figure
       title="How valid JSON is guaranteed"
+      example={REAL.grammar}
       caption="Probabilities are made up. The mechanism is how many structured output features work: tokens that would break the schema cannot be picked."
       drills={[
         {
@@ -277,6 +284,7 @@ export function GrammarFigure() {
           content: (
             <Flow
               title="Constrained decoding"
+              example={REAL.constrained}
               steps={[
                 ['Your schema', 'For example: category is one of three words.'],
                 ['Compile', 'It becomes a state machine that knows what may come next. The first request with a new schema can be slower because of this.'],
@@ -361,6 +369,7 @@ export function EvalFigure() {
   return (
     <Figure
       title="Four versions of one prompt"
+      example={REAL.versions}
       caption="Made-up results that show a typical history. Each case runs five times."
       drills={[
         {
@@ -368,6 +377,7 @@ export function EvalFigure() {
           content: (
             <Flow
               title="Changing a prompt safely"
+              example={REAL.safeChange}
               steps={[
                 ['Collect cases', 'Start with 20 real inputs, including the ones that went wrong.'],
                 ['Define “good”', 'Write down how you would judge each output.'],

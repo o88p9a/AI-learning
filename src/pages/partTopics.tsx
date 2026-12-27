@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react'
 import { FlowDiagram } from '../components/FlowDiagram'
+import { CASES } from './cases'
 
 /** What is inside each part of the system map. Steps with `more` open one level further. */
 export const INSIDE: Record<'user' | 'harness' | 'model' | 'retrieval' | 'tools', ReactNode> = {
   user: (
     <FlowDiagram
       title="From your request to an answer"
+      example={CASES.user}
       steps={[
         {
           id: 'ask',
@@ -72,6 +74,7 @@ export const INSIDE: Record<'user' | 'harness' | 'model' | 'retrieval' | 'tools'
   harness: (
     <FlowDiagram
       title="The agent loop"
+      example={CASES.harness}
       loop={{ from: 4, to: 0, label: 'repeat until there is no tool call' }}
       steps={[
         {
@@ -140,6 +143,7 @@ export const INSIDE: Record<'user' | 'harness' | 'model' | 'retrieval' | 'tools'
   model: (
     <FlowDiagram
       title="How one token is produced"
+      example={CASES.model}
       loop={{ from: 4, to: 0, label: 'add the token and run again' }}
       steps={[
         {
@@ -201,6 +205,7 @@ export const INSIDE: Record<'user' | 'harness' | 'model' | 'retrieval' | 'tools'
     <>
       <FlowDiagram
         title="Ahead of time: build the index"
+        example={CASES.index}
         steps={[
           {
             id: 'load',
@@ -249,6 +254,7 @@ export const INSIDE: Record<'user' | 'harness' | 'model' | 'retrieval' | 'tools'
       />
       <FlowDiagram
         title="On every question: search it"
+        example={CASES.query}
         steps={[
           {
             id: 'query',
@@ -303,6 +309,7 @@ function PromptParts() {
   return (
     <FlowDiagram
       title="What a prompt is made of"
+      example={CASES.prompt}
       steps={[
         {
           id: 'system',
@@ -337,6 +344,7 @@ function ToolCallFlow() {
   return (
     <FlowDiagram
       title="The life of a tool call"
+      example={CASES.toolCall}
       steps={[
         {
           id: 'ask',
@@ -385,6 +393,7 @@ function PermissionFlow() {
   return (
     <FlowDiagram
       title="Three possible decisions"
+      example={CASES.permission}
       steps={[
         {
           id: 'call',
@@ -417,6 +426,7 @@ function LayerFlow() {
   return (
     <FlowDiagram
       title="Inside one layer"
+      example={CASES.layer}
       steps={[
         {
           id: 'attention',
@@ -452,6 +462,7 @@ function HybridSearch() {
   return (
     <FlowDiagram
       title="Two searches, one list"
+      example={CASES.hybrid}
       steps={[
         { id: 'q', label: 'Question', detail: <p>“What does error E4012 mean?”</p> },
         [

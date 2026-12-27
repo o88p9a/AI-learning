@@ -3,6 +3,7 @@ import source from '../samples/runAgent.ts?raw'
 import { CACHE_READ, CACHE_WRITE, count, dollars, duration, percent, PRICES } from '../numbers'
 import { insideCodingAgents } from './inside/codingAgents'
 import type { Exercise } from '../types'
+import { WALKS } from './walks'
 
 const CALLS = 120
 const START = 12_000
@@ -215,6 +216,7 @@ export const codingAgents: Exercise = {
     },
   ],
   inside: insideCodingAgents,
+  walk: WALKS.codingAgents,
   wires: [
     { from: 'api', to: 'scheduler' },
     { from: 'scheduler', to: 'orchestrator' },

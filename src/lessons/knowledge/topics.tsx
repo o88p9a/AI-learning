@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Flow, LessonLink, Source } from '../llm/ui'
+import { CASES } from './cases'
 
 interface Topic {
   title: string
@@ -18,6 +19,7 @@ export const TOPICS: Record<string, Topic> = {
         </p>
         <Flow
           title="Before you connect a source"
+          example={CASES.sources}
           steps={[
             [
               'Find its owner',
@@ -55,6 +57,7 @@ export const TOPICS: Record<string, Topic> = {
         </p>
         <Flow
           title="One run of a connector"
+          example={CASES.connector}
           steps={[
             ['Read the bookmark', 'The position in the change list where the last run stopped.'],
             [
@@ -90,6 +93,7 @@ export const TOPICS: Record<string, Topic> = {
         </p>
         <Flow
           title="Why it pays off"
+          example={CASES.raw}
           steps={[
             ['You find a bug', 'Tables in PDFs lost their columns.'],
             ['You fix the parser', 'A code change, tested on 20 files.'],
@@ -113,6 +117,7 @@ export const TOPICS: Record<string, Topic> = {
         </p>
         <Flow
           title="One tool per kind of file"
+          example={CASES.parse}
           steps={[
             [
               'Web pages',
@@ -154,6 +159,7 @@ export const TOPICS: Record<string, Topic> = {
         </p>
         <Flow
           title="Inside curation"
+          example={CASES.curate}
           steps={[
             ['Leave out', 'Drafts, archived pages, chatter and secrets.'],
             [
@@ -198,6 +204,7 @@ export const TOPICS: Record<string, Topic> = {
         </p>
         <Flow
           title="A report reaches the right person"
+          example={CASES.owner}
           steps={[
             [
               'A reader clicks “wrong”',
@@ -228,6 +235,7 @@ export const TOPICS: Record<string, Topic> = {
         </p>
         <Flow
           title="Three ways it is used"
+          example={CASES.pages}
           steps={[
             ['Search', 'Cut into passages and indexed, for questions that can come from anywhere.'],
             [
@@ -257,6 +265,7 @@ export const TOPICS: Record<string, Topic> = {
         </p>
         <Flow
           title="From page to index"
+          example={CASES.index}
           steps={[
             [
               'Cut into passages',
@@ -305,6 +314,7 @@ export const TOPICS: Record<string, Topic> = {
         </p>
         <Flow
           title="What it does with a question"
+          example={CASES.searchtool}
           steps={[
             [
               'Who is asking?',
@@ -344,6 +354,7 @@ export const TOPICS: Record<string, Topic> = {
         </p>
         <Flow
           title="From question to answer"
+          example={CASES.assistant}
           steps={[
             ['Question', 'Rewritten so that it makes sense alone.'],
             ['Search tool', 'Once for simple questions, several times for hard ones.'],
@@ -367,6 +378,7 @@ export const TOPICS: Record<string, Topic> = {
         </p>
         <Flow
           title="From a miss to a page"
+          example={CASES.gaps}
           steps={[
             ['Collect', 'No passage found, a low score, a thumbs down, or a handover to a person.'],
             ['Group', 'Forty ways to ask about data regions are one gap.'],
@@ -393,6 +405,7 @@ export const TOPICS: Record<string, Topic> = {
         </p>
         <Flow
           title="Skip what is unchanged"
+          example={CASES.passages}
           steps={[
             ['Fingerprint', 'Hash the passage text together with the name of the embedding model.'],
             ['Compare', 'Same fingerprint as last time? Keep the stored vector.'],
@@ -417,6 +430,7 @@ export const TOPICS: Record<string, Topic> = {
         </p>
         <Flow
           title="Two lists to keep up to date"
+          example={CASES.access}
           steps={[
             [
               'Page to groups',
@@ -450,6 +464,7 @@ export const TOPICS: Record<string, Topic> = {
         </p>
         <Flow
           title="Small and large changes"
+          example={CASES.change}
           steps={[
             ['One page', 'Automatic checks, then live within minutes.'],
             [
@@ -475,6 +490,7 @@ export const TOPICS: Record<string, Topic> = {
         </p>
         <Flow
           title="What happens to a problem"
+          example={CASES.checks}
           steps={[
             ['Block', 'A secret, personal data, or a missing audience. The page does not go live.'],
             ['Warn', 'A vague date or a long section. It goes live, and the owner gets a note.'],
@@ -502,6 +518,7 @@ export const TOPICS: Record<string, Topic> = {
         </p>
         <Flow
           title="Two versions, one name"
+          example={CASES.candidate}
           steps={[
             ['Build kb-v42', 'From the curated pages.'],
             ['Test kb-v42', 'With the same questions as kb-v41.'],
@@ -526,6 +543,7 @@ export const TOPICS: Record<string, Topic> = {
         </p>
         <Flow
           title="What to compare"
+          example={CASES.tests}
           steps={[
             [
               'Newly broken',
@@ -553,6 +571,7 @@ export const TOPICS: Record<string, Topic> = {
         </p>
         <Flow
           title="Watch it after the switch"
+          example={CASES.live}
           steps={[
             [
               'Questions without a result',
@@ -601,6 +620,7 @@ export const TOPICS: Record<string, Topic> = {
         </p>
         <Flow
           title="What one new source changes"
+          example={CASES.wiki}
           steps={[
             ['A summary page', 'What the source says, with a link to the original.'],
             [
@@ -633,6 +653,7 @@ export const TOPICS: Record<string, Topic> = {
         </p>
         <Flow
           title="Its three jobs"
+          example={CASES.librarian}
           steps={[
             ['Add', 'Read a new source and work it into the pages.'],
             [
@@ -659,6 +680,7 @@ export const TOPICS: Record<string, Topic> = {
         </p>
         <Flow
           title="Keep the queue short"
+          example={CASES.review}
           steps={[
             ['Accept alone', 'New links, spelling, summaries of a source that is already trusted.'],
             ['Ask the owner', 'Changed numbers, rules and prices, or two sources that disagree.'],

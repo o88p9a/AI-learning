@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useDrillDown } from '../../components/drill/DrillDown'
+import { CASES } from './cases'
 import { build, outcome, search, terms, type Entry, type Hit, type StepId } from './engine/build'
 import { QUESTIONS, type Question } from './engine/corpus'
 import { OUTCOMES, STEPS, type BuildStep } from './steps'
@@ -32,7 +33,7 @@ function QuestionDetail({ question, hits }: { question: Question; hits: readonly
         {result.text}
       </p>
       {top && (
-        <Figure title={`First result: ${top.entry.doc.title} (${top.entry.doc.place})`}>
+        <Figure title={`First result: ${top.entry.doc.title} (${top.entry.doc.place})`} example={CASES.firstResult}>
           <Marked text={top.entry.text} words={top.matched} />
           <p className="llm-soft">Marked words occur in the question.</p>
         </Figure>
@@ -40,6 +41,7 @@ function QuestionDetail({ question, hits }: { question: Question; hits: readonly
       {hits.length > 0 && (
         <Figure
           title="The ranking"
+          example={CASES.ranking}
           caption="Keyword scores (BM25). Rare words count more, and long pages count a little less."
         >
           <Bars
@@ -78,7 +80,7 @@ function StepDetail({ step }: { step: BuildStep }) {
   return (
     <>
       <p>{step.why}</p>
-      <Figure title={`What it changes: ${changes.length} of ${ids.length} pages`}>
+      <Figure title={`What it changes: ${changes.length} of ${ids.length} pages`} example={CASES.stepEffect}>
         <ul className="cards kb-cards">
           {changes.slice(0, 4).map(({ doc, old, now }) => (
             <li key={doc.id} className="card-row">
@@ -130,6 +132,7 @@ export function Builder() {
   return (
     <Figure
       title="Build it step by step"
+      example={CASES.build}
       caption="A real keyword search over 12 made-up pages of a file-sharing company. The reader is a customer."
     >
       <div className="kb-builder">

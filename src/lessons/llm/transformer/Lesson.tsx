@@ -4,6 +4,7 @@ import { Video } from '../../../components/Video'
 import { Flow, LessonLink, Source } from '../ui'
 import blockPy from './block.py?raw'
 import blockTs from './block.ts?raw'
+import { CASES } from './cases'
 import {
   ExpertsFigure,
   LayerFigure,
@@ -59,6 +60,7 @@ export default function Transformer() {
         figures={
           <Flow
             title="GPT-2 small, from start to end"
+            example={CASES.startToEnd}
             steps={[
               ['Tokens', '“The keys to the cabinet” becomes 5 numbers. Shape: 5.', <><p>The tokenizer is separate code with a fixed vocabulary.</p><p><LessonLink id="tokens">Read how text is split.</LessonLink></p></>],
               ['Embeddings', 'Each number selects a row of the table. GPT-2 also adds a vector for the position. Shape: 5 × 768.', <><p>Newer models leave out the position vector and rotate queries and keys inside attention instead (RoPE).</p><p><LessonLink id="embeddings">Read about embeddings.</LessonLink></p></>],
@@ -66,6 +68,7 @@ export default function Transformer() {
                 '12 layers',
                 'Each layer has the same structure and its own numbers. The shape stays 5 × 768.',
                 <Flow
+                  example={CASES.oneLayer}
                   key="layer"
                   title="Inside one layer"
                   steps={[

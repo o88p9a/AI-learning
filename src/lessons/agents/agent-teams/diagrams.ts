@@ -1,9 +1,11 @@
 import type { SysSpec, SysStep, Variant } from '../../../components/diagrams/SystemDiagram'
+import { CASES } from './cases'
 
 export const PLANNING: readonly Variant[] = [
   {
     id: 'react',
     name: 'Step by step',
+    example: CASES.react,
     spec: {
       height: 280,
       nodes: [
@@ -52,6 +54,7 @@ export const PLANNING: readonly Variant[] = [
   {
     id: 'plan',
     name: 'Plan first',
+    example: CASES.plan,
     spec: {
       height: 372,
       nodes: [
@@ -143,6 +146,7 @@ export const SHAPES: readonly Variant[] = [
   {
     id: 'lead',
     name: 'Lead and workers',
+    example: CASES.lead,
     spec: {
       height: 312,
       nodes: [
@@ -225,6 +229,7 @@ export const SHAPES: readonly Variant[] = [
   {
     id: 'reviewer',
     name: 'Maker and reviewer',
+    example: CASES.reviewer,
     spec: {
       height: 250,
       nodes: [
@@ -263,6 +268,7 @@ export const SHAPES: readonly Variant[] = [
   {
     id: 'handoff',
     name: 'Handoff',
+    example: CASES.handoff,
     spec: {
       height: 300,
       nodes: [
@@ -303,6 +309,7 @@ export const SHAPES: readonly Variant[] = [
   {
     id: 'peers',
     name: 'Between companies',
+    example: CASES.peers,
     spec: {
       height: 270,
       frames: [

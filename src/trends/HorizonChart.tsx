@@ -1,6 +1,8 @@
 import { useState } from 'react'
+import { DiagramFigure } from '../components/diagrams/DiagramFrame'
 import { DrillButton, useDrillDown } from '../components/drill/DrillDown'
 import { Choice } from '../lessons/attention/Sentence'
+import { CASES } from './cases'
 import { HORIZONS, RELIABLE_MINUTES } from './data'
 import { duration, longDate } from './model'
 import { modelTopic } from './topics/harness'
@@ -33,7 +35,12 @@ export function HorizonChart() {
   const line = HORIZONS.map((x) => `${across(x.released)},${100 - up(x.minutes, scale)}`).join(' ')
 
   return (
-    <div className="horizon">
+    <DiagramFigure
+      title="The longest task a model finishes half the time"
+      heading="h2"
+      example={CASES.horizon}
+      className="horizon"
+    >
       <div className="horizon-plot" role="group" aria-label="Longest task finished half the time, by model">
         {TICKS[scale].map((tick) => (
           <span key={tick} className="horizon-tick" style={{ bottom: `${up(tick, scale)}%` }}>
@@ -78,9 +85,11 @@ export function HorizonChart() {
         ))}
       </div>
       <p className="readout" aria-live="polite">
-        <strong>{selected.name}</strong>, released {longDate(selected.released)}, finishes half of
-        the tasks that take an expert <strong>{duration(selected.minutes)}</strong>. METR’s 95%
-        range is {duration(selected.low)} to {duration(selected.high)}.
+        <span>
+          <strong>{selected.name}</strong>, released {longDate(selected.released)}, finishes half of
+          the tasks that take an expert <strong>{duration(selected.minutes)}</strong>. METR’s 95%
+          range is {duration(selected.low)} to {duration(selected.high)}.
+        </span>
       </p>
       <div className="row">
         <Choice
@@ -110,6 +119,6 @@ export function HorizonChart() {
         </button>
         <DrillButton topic={modelTopic(selected)}>What this number means</DrillButton>
       </div>
-    </div>
+    </DiagramFigure>
   )
 }

@@ -1,6 +1,8 @@
 import { useState } from 'react'
+import { DiagramFigure } from '../../components/diagrams/DiagramFrame'
 import { DrillButton } from '../../components/drill/DrillDown'
 import { SoftmaxArithmetic } from './calculations'
+import { CASES } from './cases'
 import { softmax } from './examples/softmax'
 import { number, percent } from './format'
 
@@ -12,8 +14,7 @@ export function SoftmaxPlayground() {
   const shares = softmax(scores, temperature)
 
   return (
-    <figure className="figure">
-      <h3>Try your own scores</h3>
+    <DiagramFigure title="Try your own scores" example={CASES.playground}>
       <div className="playground">
         {NAMES.map((name, i) => (
           <label key={name} className="slider">
@@ -84,6 +85,6 @@ export function SoftmaxPlayground() {
         acts on the scores for the next token: low values make the top choice near certain, high
         values even things out.
       </figcaption>
-    </figure>
+    </DiagramFigure>
   )
 }

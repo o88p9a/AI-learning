@@ -4,6 +4,7 @@ import { Video } from '../../../components/Video'
 import { Builder } from '../Builder'
 import { EXAMPLES } from '../examples'
 import { Diagram, LessonLink, Sources } from '../ui'
+import { CASES } from './cases'
 import { SYSTEM, SYSTEM_STEPS } from './diagrams'
 import {
   BuyFigure,
@@ -36,7 +37,7 @@ export default function KnowledgeBase() {
         id="what"
         tldr="It is a pipeline with people in it. Text flows from the sources to the reader, and questions flow back to the people who can fix the text."
         example="A customer asks where data is stored, and no page says so. The question lands on a list, support writes the page, and the next customer gets an answer."
-        figures={<Diagram title="The whole system" spec={SYSTEM} steps={SYSTEM_STEPS} />}
+        figures={<Diagram title="The whole system" spec={SYSTEM} example={CASES.system} steps={SYSTEM_STEPS} />}
       >
         <p>
           <LessonLink id="rag">RAG</LessonLink> is the part that answers a question from documents.

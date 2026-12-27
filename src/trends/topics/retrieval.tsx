@@ -1,12 +1,15 @@
 import type { DrillTopic } from '../../components/drill/DrillDown'
 import { CodeExample } from '../../components/CodeExample'
+import { DiagramFigure } from '../../components/diagrams/DiagramFrame'
 import { FlowDiagram } from '../../components/FlowDiagram'
 import type { SearchResult } from '../data'
+import { CASES } from './cases'
 import { step } from './flow'
 
 const GREP_FLOW = (
   <FlowDiagram
     title="Searching with grep, in a loop"
+    example={CASES.grepLoop}
     steps={[
       step('guess', 'Guess a word', 'The model picks a term that the text probably contains.'),
       step(
@@ -49,6 +52,7 @@ export async function grep(pattern: string, folder: string) {
 const INDEXING = (
   <FlowDiagram
     title="Building the index, ahead of time"
+    example={CASES.indexing}
     steps={[
       step(
         'split',
@@ -69,6 +73,7 @@ const INDEXING = (
 const VECTOR_FLOW = (
   <FlowDiagram
     title="Searching by meaning"
+    example={CASES.vectorSearch}
     steps={[
       step('index', 'Index', 'Built before the first question.', INDEXING),
       step('query', 'Embed the question', 'The question becomes a list of numbers from the same model.'),
@@ -90,7 +95,7 @@ export function searchTopic(result: SearchResult): DrillTopic {
     title: `${result.model} in ${result.harness}`,
     content: (
       <>
-        <figure className="figure">
+        <DiagramFigure title="The same questions, four ways to search" example={CASES.searchCompare}>
           <table className="bars">
             <caption>Questions answered correctly</caption>
             <tbody>
@@ -110,7 +115,7 @@ export function searchTopic(result: SearchResult): DrillTopic {
           <figcaption>
             Same model, same questions. Only the search method and the way results arrive change.
           </figcaption>
-        </figure>
+        </DiagramFigure>
         <p>
           The harness, here {result.harness}, decides which tools the model gets, how they are
           described and how results come back. Open the steps to see how the two methods differ.

@@ -1,6 +1,7 @@
 import { CodeExample } from '../../../components/CodeExample'
 import { LessonPage, Section } from '../../../components/lesson/LessonPage'
 import { Flow, LessonLink, Source } from '../ui'
+import { CASES } from './cases'
 import { AdviceFigure, CasesFigure, DataFigure, LoraFigure, OverfitFigure } from './figures'
 import loraPy from './lora.py?raw'
 import loraTs from './lora.ts?raw'
@@ -67,6 +68,7 @@ export default function FineTuning() {
         figures={
           <Flow
             title="The ladder"
+            example={CASES.ladder}
             steps={[
               ['Test set', '20 to 100 real cases with checks. Without them you cannot tell whether any later step helped.', <p key="a"><LessonLink id="prompting" section="testing">See how to build one.</LessonLink></p>],
               ['Clear prompt', 'Task, reader, reason, format, and what to do when unsure.', <p key="p"><LessonLink id="prompting">See how each part changes the answer.</LessonLink></p>],

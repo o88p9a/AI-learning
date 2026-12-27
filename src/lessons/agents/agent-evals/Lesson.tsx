@@ -4,6 +4,7 @@ import { Video } from '../../../components/Video'
 import { Compare, Diagram } from '../diagram'
 import { EXAMPLES } from '../examples'
 import { SortExercise, Sources } from '../ui'
+import { CASES } from './cases'
 import { GRADERS, PARTS, PARTS_STEPS, SUITE, SUITE_STEPS } from './diagrams'
 import { OutcomeFigure, RepeatFigure, TraceFigure } from './figures'
 import { QUESTIONS } from './questions'
@@ -27,7 +28,7 @@ export default function AgentEvals() {
         tldr="An eval has a task, a fresh world, a trial, evidence and graders. Everything else is built from these."
         example="A driving test works like this: a route, a car, one drive, and an examiner with a list."
         figures={
-          <Diagram title="One task, from prompt to pass rate" spec={PARTS} steps={PARTS_STEPS} />
+          <Diagram title="One task, from prompt to pass rate" example={CASES.parts} spec={PARTS} steps={PARTS_STEPS} />
         }
       >
         <p>
@@ -126,7 +127,7 @@ export default function AgentEvals() {
         example="A customer received a refund twice. Fix it, and add “do not refund twice” to the tasks, so that it stays fixed."
         figures={
           <>
-            <Diagram title="How a set of evals grows" spec={SUITE} steps={SUITE_STEPS} />
+            <Diagram title="How a set of evals grows" example={CASES.suite} spec={SUITE} steps={SUITE_STEPS} />
             <Video
               id="Xfl50508LZM"
               title="Ship Real Agents: Hands-On Evals for Agentic Applications"

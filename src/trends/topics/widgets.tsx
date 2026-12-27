@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { DiagramFigure } from '../../components/diagrams/DiagramFrame'
 import { percent } from '../../lessons/attention/format'
 import {
   duration,
@@ -10,14 +11,14 @@ import {
   weightMemory,
   type LayerKind,
 } from '../model'
+import { CASES } from './cases'
 
 const TASKS = [5, 15, 60, 240, 480, 960, 1920, 3840]
 
 /** What a 50% horizon means for shorter and longer tasks. */
 export function FinishFigure({ name, horizon }: { name: string; horizon: number }) {
   return (
-    <figure className="figure">
-      <h3>Chance that {name} finishes a task</h3>
+    <DiagramFigure title={`Chance that ${name} finishes a task`} example={CASES.finish}>
       <table className="bars">
         <thead>
           <tr>
@@ -45,7 +46,7 @@ export function FinishFigure({ name, horizon }: { name: string; horizon: number 
       <figcaption>
         An illustrative curve through the measured 50% point. The real curve differs per model.
       </figcaption>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -53,8 +54,7 @@ export function FinishFigure({ name, horizon }: { name: string; horizon: number 
 export function RunStrip({ steps, stepSuccess, caught }: { steps: number; stepSuccess: number; caught: number }) {
   const halfway = halfwayStep(stepSuccess, caught)
   return (
-    <figure className="figure">
-      <h3>The run, step by step</h3>
+    <DiagramFigure title="The run, step by step" example={CASES.runStrip}>
       <div className="run-strip" role="img" aria-label={`${steps} steps, fading from right to wrong`}>
         {Array.from({ length: steps }, (_, i) => {
           const chance = runSucceeds(stepSuccess, i + 1, caught)
@@ -74,7 +74,7 @@ export function RunStrip({ steps, stepSuccess, caught }: { steps: number; stepSu
           : `The run is still more likely right than wrong at the end. That would change at step ${halfway}.`}
       </p>
       <figcaption>The stronger the color, the higher the chance that everything so far is right.</figcaption>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -90,8 +90,7 @@ export function TurnFigure() {
   const fresh = START + ADDED * (turns - 1)
 
   return (
-    <figure className="figure">
-      <h3>Tokens the model reads in each turn</h3>
+    <DiagramFigure title="Tokens the model reads in each turn" example={CASES.turns}>
       <label className="slider">
         <span>
           Turns in the task: <strong>{turns}</strong>
@@ -125,7 +124,7 @@ export function TurnFigure() {
         Example: {START.toLocaleString('en')} tokens to start, and {ADDED.toLocaleString('en')} more
         per turn.
       </figcaption>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -139,8 +138,7 @@ export function ReaderFigure({ kind }: { kind: LayerKind }) {
   const canReadCode = reader >= 3 && reader - 3 < seen
 
   return (
-    <figure className="figure">
-      <h3>What one token can read in this layer</h3>
+    <DiagramFigure title="What one token can read in this layer" example={CASES.reader}>
       <div className="strip" role="group" aria-label="Choose the token that reads">
         {WORDS.map((word, i) => {
           const visible = i <= reader && reader - i < seen
@@ -169,7 +167,7 @@ export function ReaderFigure({ kind }: { kind: LayerKind }) {
       <figcaption>
         Select a token. {kind === 'window' ? `This window is ${WINDOW} tokens wide.` : 'Full attention has no window.'}
       </figcaption>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -178,8 +176,7 @@ const BITS = [16, 8, 4]
 export function MemoryFigure() {
   const [size, setSize] = useState(27)
   return (
-    <figure className="figure">
-      <h3>Memory for the weights</h3>
+    <DiagramFigure title="Memory for the weights" example={CASES.memory}>
       <label className="slider">
         <span>
           Model size: <strong>{size} billion parameters</strong>
@@ -222,6 +219,6 @@ export function MemoryFigure() {
         Parameters × bits ÷ 8. Pink does not fit in 48 GB. The KV cache and the system need room on
         top of this.
       </figcaption>
-    </figure>
+    </DiagramFigure>
   )
 }

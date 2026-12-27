@@ -3,6 +3,7 @@ import { LessonPage, Section } from '../../components/lesson/LessonPage'
 import { Video } from '../../components/Video'
 import { DecodeFigure } from './DecodeFigure'
 import { FlowDiagram } from '../../components/FlowDiagram'
+import { CASES } from './cases'
 import { EXAMPLES } from './examples'
 import {
   BlockFigure,
@@ -381,6 +382,7 @@ export default function AttentionLesson() {
             <DecodeFigure />
             <FlowDiagram
               title="What a server does with one request"
+              example={CASES.serverRequest}
               steps={REQUEST_STEPS}
               loop={{ from: 3, to: 2, label: 'until done' }}
             />

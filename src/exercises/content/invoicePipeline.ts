@@ -3,6 +3,7 @@ import source from '../samples/processInvoice.ts?raw'
 import { callCost, count, dollars, duration, percent, SPEED } from '../numbers'
 import { insideInvoicePipeline } from './inside/invoicePipeline'
 import type { Exercise } from '../types'
+import { WALKS } from './walks'
 
 const MONTHLY = 400_000
 const PILE = 60_000
@@ -157,6 +158,7 @@ export const invoicePipeline: Exercise = {
     },
   ],
   inside: insideInvoicePipeline,
+  walk: WALKS.invoicePipeline,
   wires: [
     { from: 'upload', to: 'queue' },
     { from: 'queue', to: 'workers' },

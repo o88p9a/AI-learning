@@ -3,6 +3,7 @@ import { CodeExample } from '../../components/CodeExample'
 import { FlowDiagram } from '../../components/FlowDiagram'
 import type { DutyKind } from '../data'
 import { longDate } from '../model'
+import { CASES } from './cases'
 import { step } from './flow'
 
 /* Pipeline */
@@ -37,6 +38,7 @@ const EVAL_LOOP = (
     <p>An eval is a set of inputs with a way to score the output. It grows out of real failures.</p>
     <FlowDiagram
       title="How an eval set grows"
+      example={CASES.evalSet}
       steps={[
         step('trace', 'Record', 'Store what the system did in production: prompts, tool calls and results.'),
         step('find', 'Find failures', 'From complaints, corrections, or reading a sample every week.'),
@@ -66,6 +68,7 @@ const STAGES: Record<string, DrillTopic['content']> = {
       </p>
       <FlowDiagram
         title="Make each change easier to check"
+        example={CASES.easierChanges}
         steps={[
           step('spec', 'Say what done means', 'Write the acceptance criteria before the agent starts.'),
           step('small', 'Keep it small', 'One purpose per change. Reviewers find less in long diffs.'),
@@ -79,6 +82,7 @@ const STAGES: Record<string, DrillTopic['content']> = {
       <p>A person should read only what a machine cannot decide.</p>
       <FlowDiagram
         title="What happens before a person looks"
+        example={CASES.beforePerson}
         steps={[
           step('format', 'Format and types', 'Fully automatic. Nobody should comment on these.'),
           step('tests', 'Tests', 'Show that the behavior is right and that nothing else broke.'),
@@ -105,6 +109,7 @@ const STAGES: Record<string, DrillTopic['content']> = {
       </p>
       <FlowDiagram
         title="A release that can fail safely"
+        example={CASES.safeRelease}
         steps={[
           step('flag', 'Behind a flag', 'The code is live but switched off.'),
           step('few', 'A few users', 'Turn it on for 1% and compare error rates, cost and quality.'),
@@ -123,6 +128,7 @@ export const stageTopic = (name: string): DrillTopic => ({ title: name, content:
 const HIGH_RISK = (
   <FlowDiagram
     title="What a high-risk system needs"
+    example={CASES.highRiskNeeds}
     steps={[
       step('risk', 'Risk management', 'Find what can go wrong, reduce it, and repeat for as long as the system is in use.'),
       step('data', 'Good data', 'Check training and test data for gaps and bias.'),
@@ -136,6 +142,7 @@ const HIGH_RISK = (
 const WHICH_RISK = (
   <FlowDiagram
     title="Is a system high-risk?"
+    example={CASES.isHighRisk}
     steps={[
       step('product', 'Part of a regulated product?', 'A safety component in a medical device, machine or vehicle can count. These have until August 2028.'),
       step('area', 'In a listed area?', 'The list includes hiring, education, credit scoring, law enforcement and access to public services.'),
@@ -148,6 +155,7 @@ const WHICH_RISK = (
 const MARKING = (
   <FlowDiagram
     title="Marking generated content"
+    example={CASES.marking}
     steps={[
       step('make', 'Generate', 'The model makes an image, audio, video or text.'),
       step(
@@ -168,6 +176,7 @@ const MARKING = (
 const TELLING = (
   <FlowDiagram
     title="Telling people that it is AI"
+    example={CASES.telling}
     steps={[
       step('start', 'At the start', 'Say it by the first message at the latest, clearly and in plain words.'),
       step('voice', 'In every channel', 'A phone bot has to say it aloud.'),
@@ -179,6 +188,7 @@ const TELLING = (
 const MODEL_DUTIES = (
   <FlowDiagram
     title="What a model provider must do"
+    example={CASES.provider}
     steps={[
       step('docs', 'Document the model', 'For the authorities, and for the companies that build on it.'),
       step('copyright', 'Respect copyright', 'Have a policy that follows EU copyright law, including opt-outs.'),

@@ -1,5 +1,6 @@
 import type { Lane, Message } from '../../../components/diagrams/SequenceDiagram'
 import type { SysSpec, SysStep, Variant } from '../../../components/diagrams/SystemDiagram'
+import { CASES } from './cases'
 
 export const CALL_LANES: readonly Lane[] = [
   { id: 'model', label: 'Model', actor: 'model' },
@@ -203,6 +204,7 @@ export const CODE_MODE: readonly Variant[] = [
   {
     id: 'direct',
     name: 'One call at a time',
+    example: CASES.direct,
     spec: {
       height: 290,
       nodes: [
@@ -228,6 +230,7 @@ export const CODE_MODE: readonly Variant[] = [
   {
     id: 'program',
     name: 'The model writes a program',
+    example: CASES.program,
     spec: {
       height: 290,
       nodes: [

@@ -1,8 +1,10 @@
 import { useState } from 'react'
+import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { DrillMark, drillProps } from '../../../components/diagrams/SystemDiagram'
 import { useDrillDown } from '../../../components/drill/DrillDown'
 import { topicFor } from '../topics'
 import { Choice, Slider } from '../ui'
+import { CASES } from './cases'
 
 /** Every app wired to every service, or everything wired to one protocol. */
 export function AdapterFigure() {
@@ -16,8 +18,7 @@ export function AdapterFigure() {
   const right = Array.from({ length: services }, (_, i) => at(i, services))
 
   return (
-    <div className="figure">
-      <h3>Count the integrations</h3>
+    <DiagramFigure title="Count the integrations" example={CASES.adapters}>
       <Choice
         legend="Connect"
         options={[
@@ -97,6 +98,6 @@ export function AdapterFigure() {
           ? `${apps} × ${services}, and each new app needs all ${services} again.`
           : `${apps} + ${services}. A new app needs one, and then every service works.`}
       </p>
-    </div>
+    </DiagramFigure>
   )
 }

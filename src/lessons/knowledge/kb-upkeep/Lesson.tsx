@@ -3,6 +3,7 @@ import { LessonPage, Section } from '../../../components/lesson/LessonPage'
 import { Video } from '../../../components/Video'
 import { EXAMPLES } from '../examples'
 import { Diagram, LessonLink, Source, Sources } from '../ui'
+import { CASES } from './cases'
 import { GATE, GATE_STEPS, WIKI, WIKI_STEPS } from './diagrams'
 import {
   AgingFigure,
@@ -59,7 +60,7 @@ export default function KbUpkeep() {
         example="An import forgets the permissions. The test that asks as a customer finds an internal note, and the new version never goes live."
         figures={
           <>
-            <Diagram title="From an edit to the live version" spec={GATE} steps={GATE_STEPS} />
+            <Diagram title="From an edit to the live version" spec={GATE} example={CASES.gate} steps={GATE_STEPS} />
             <GateFigure />
             <CodeExample title="Publish only if nothing broke" samples={EXAMPLES.publish} />
           </>
@@ -134,7 +135,7 @@ export default function KbUpkeep() {
         example="You add an interview to a folder. The agent writes a summary, updates the pages of two customers and the index, and flags a contradiction."
         figures={
           <>
-            <Diagram title="A wiki written by an agent" spec={WIKI} steps={WIKI_STEPS} />
+            <Diagram title="A wiki written by an agent" spec={WIKI} example={CASES.wiki} steps={WIKI_STEPS} />
             <WriteRiskFigure />
           </>
         }

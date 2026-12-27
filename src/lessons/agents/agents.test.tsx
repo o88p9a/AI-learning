@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { Lane, Message } from '../../components/diagrams/SequenceDiagram'
+import type { RealCase } from '../../components/diagrams/realCase'
 import type { SysSpec, SysStep, Variant } from '../../components/diagrams/SystemDiagram'
 import { DrillDownProvider } from '../../components/drill/DrillDown'
 import { Diagram, Sequence } from './diagram'
@@ -76,6 +77,12 @@ describe('topics', () => {
     expect([...closed].map((box) => box.textContent).slice(1)).toEqual([])
   })
 
+  const example: RealCase = {
+    who: 'A café',
+    story: 'A story',
+    steps: [['Case', 'Case text']],
+  }
+
   it('goes from a box to its topic and on to the next one', () => {
     HTMLDialogElement.prototype.showModal = vi.fn()
     const spec: SysSpec = {
@@ -85,7 +92,7 @@ describe('topics', () => {
     }
     render(
       <DrillDownProvider>
-        <Diagram title="Test" spec={spec} steps={[{ title: 'Step', text: 'Text', on: ['tool'] }]} />
+        <Diagram title="Test" example={example} spec={spec} steps={[{ title: 'Step', text: 'Text', on: ['tool'] }]} />
       </DrillDownProvider>,
     )
     fireEvent.click(screen.getByRole('button', { name: 'Tools, open details' }))
@@ -113,7 +120,7 @@ describe('topics', () => {
     ]
     render(
       <DrillDownProvider>
-        <Sequence title="Test" lanes={pair} messages={[message]} />
+        <Sequence title="Test" example={example} lanes={pair} messages={[message]} />
       </DrillDownProvider>,
     )
     fireEvent.click(screen.getByRole('button', { name: 'Say hello, open details' }))

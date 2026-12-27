@@ -1,4 +1,5 @@
 import type { Topic } from '.'
+import { CASES } from './cases/safety'
 import { Picture } from './Picture'
 
 export const SAFETY: Record<string, Topic> = {
@@ -12,6 +13,7 @@ export const SAFETY: Record<string, Topic> = {
         </p>
         <Picture
           title="Many doors, one room"
+          example={CASES.doors}
           rows={[
             [
               ['Email', 'world', 'untrusted'],
@@ -35,6 +37,7 @@ export const SAFETY: Record<string, Topic> = {
         </p>
         <Picture
           title="Whose words are these?"
+          example={CASES.whose}
           rows={[
             [
               ['You typed it', 'person', 'person'],
@@ -63,6 +66,7 @@ export const SAFETY: Record<string, Topic> = {
         </p>
         <Picture
           title="Three ways out"
+          example={CASES.ways}
           rows={[
             [['All three abilities', 'code', 'attacker']],
             [
@@ -95,6 +99,7 @@ export const SAFETY: Record<string, Topic> = {
         </p>
         <Picture
           title="Two kinds of defence"
+          example={CASES.defence}
           rows={[
             [['Attack', 'person', 'attacker']],
             [
@@ -116,6 +121,7 @@ export const SAFETY: Record<string, Topic> = {
         </p>
         <Picture
           title="Ask less, but better"
+          example={CASES.askLess}
           rows={[
             [['Tool request', 'data', 'tool-request']],
             [['Can it be undone?', 'code', 'undo']],
@@ -162,6 +168,7 @@ denied  ~/.ssh  ~/.aws  .env
         </p>
         <Picture
           title="Every request has to pass"
+          example={CASES.proxy}
           rows={[
             [['Command in the sandbox', 'model', 'sandbox']],
             [['Proxy checks the address', 'code']],
@@ -189,6 +196,7 @@ denied  ~/.ssh  ~/.aws  .env
         </p>
         <Picture
           title="Use a key without seeing it"
+          example={CASES.key}
           rows={[
             [['Agent: git push', 'model', 'agent-loop']],
             [['Proxy outside the\nsandbox adds the token', 'code', 'egress']],
@@ -212,6 +220,7 @@ denied  ~/.ssh  ~/.aws  .env
         </p>
         <Picture
           title="Can you take it back?"
+          example={CASES.takeBack}
           rows={[
             [['Edit a file\nyes, with git', 'code', 'checkpoint']],
             [['Change a database\nwith a snapshot', 'world', 'api']],
@@ -271,6 +280,7 @@ trusted  show("Here is your summary: $SUMMARY")
 code     replaces $SUMMARY on the screen`}</pre>
         <Picture
           title="Who sees what"
+          example={CASES.sees}
           rows={[
             [['Email', 'world', 'untrusted']],
             [['Reader model\nno tools', 'model']],

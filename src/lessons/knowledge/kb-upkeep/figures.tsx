@@ -16,6 +16,7 @@ import {
   Source,
   Toggle,
 } from '../ui'
+import { CASES } from './cases'
 
 const ALL: readonly StepId[] = STEPS.map(({ id }) => id)
 const without = (...left: StepId[]) => new Set(ALL.filter((id) => !left.includes(id)))
@@ -54,6 +55,7 @@ export function DecayFigure() {
   return (
     <Figure
       title={`On average, ${percent(average)} of the pages are wrong`}
+      example={CASES.decay}
       caption="A simple model: each page becomes wrong at a random time, and a review corrects it. Real pages differ, which is what the section on freshness is about."
       drills={[
         {
@@ -64,7 +66,7 @@ export function DecayFigure() {
                 If a page lasts {lifetime} months on average, the chance that it is wrong after{' '}
                 <i>t</i> months is 1 − e<sup>−t/{lifetime}</sup>.
               </p>
-              <Figure title="Share of wrong pages since the last review">
+              <Figure title="Share of wrong pages since the last review" example={CASES.wrongShare}>
                 <Bars
                   label="Share of wrong pages"
                   rows={[1, 3, 6, 12, 24].map((month) => ({
@@ -174,6 +176,7 @@ export function CoverageBoard() {
   return (
     <Figure
       title={`${right} of ${rows.length} questions pass`}
+      example={CASES.coverage}
       caption="Computed with the small knowledge base from the first lesson. Open a question for the details."
     >
       <Pick
@@ -197,6 +200,7 @@ export function CoverageBoard() {
                       <>
                         <Flow
                           title="Three checks, in this order"
+                          example={CASES.threeChecks}
                           steps={[
                             [
                               'Is there a page?',
@@ -281,6 +285,7 @@ export function GateFigure() {
   return (
     <Figure
       title={broken.length ? 'Stopped' : 'Published'}
+      example={CASES.gateFigure}
       caption="Real results from the small knowledge base, compared question by question."
     >
       <Pick
@@ -367,6 +372,7 @@ export const GapSort = () => (
 export const GapLoop = () => (
   <Flow
     title="One round every week"
+    example={CASES.gapLoop}
     steps={[
       [
         'Collect the misses',
@@ -477,6 +483,7 @@ const AGING: readonly { name: string; when: string; how: string; more: ReactNode
 export const AgingFigure = () => (
   <Figure
     title="Four kinds of pages age differently"
+    example={CASES.aging}
     caption="A single review date for everything is too late for some pages and a waste of time for others."
     drills={[
       {
@@ -485,6 +492,7 @@ export const AgingFigure = () => (
           <>
             <Flow
               title="From strong to weak"
+              example={CASES.signs}
               steps={[
                 [
                   'Someone says so',
@@ -568,6 +576,7 @@ export function RemovalFigure() {
           ? `Deleted in the source, still in ${left.length} ${left.length === 1 ? 'place' : 'places'}`
           : 'Gone everywhere'
       }
+      example={CASES.removal}
       caption="Tick the places that your deletion reaches."
       drills={[
         {
@@ -576,6 +585,7 @@ export function RemovalFigure() {
             <>
               <Flow
                 title="One id through every stage"
+                example={CASES.oneId}
                 steps={[
                   [
                     'Keep the source id',
@@ -658,6 +668,7 @@ export function WriteRiskFigure() {
   return (
     <Figure
       title="What may the agent do?"
+      example={CASES.writeRisk}
       drills={[
         {
           title: 'How little it takes',
@@ -673,6 +684,7 @@ export function WriteRiskFigure() {
               </p>
               <Flow
                 title="Why it works"
+                example={CASES.whyWorks}
                 steps={[
                   ['The text repeats the question', 'So search places it at the top.'],
                   ['The text states an answer', 'So the model has something to quote.'],
@@ -834,6 +846,7 @@ export function LaunchFigure() {
   return (
     <Figure
       title={`${done.size} of ${ITEMS.length} done`}
+      example={CASES.launch}
       caption="Think of a system you know. The ticks are not saved."
     >
       <div className="kb-launch">

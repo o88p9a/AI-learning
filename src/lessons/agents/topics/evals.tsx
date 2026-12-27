@@ -1,4 +1,5 @@
 import type { Topic } from '.'
+import { CASES } from './cases/evals'
 import { Picture } from './Picture'
 
 export const EVALS: Record<string, Topic> = {
@@ -17,6 +18,7 @@ success  exactly one refund, €49, for order 1042
          the customer got a reply`}</pre>
         <Picture
           title="Is it a good task?"
+          example={CASES.goodTask}
           rows={[
             [['Two experts agree\non pass or fail', 'person', 'human-grader']],
             [['Your own solution passes', 'code', 'code-grader']],
@@ -36,6 +38,7 @@ success  exactly one refund, €49, for order 1042
         </p>
         <Picture
           title="One world per trial"
+          example={CASES.worlds}
           rows={[
             [['Starting state', 'data', 'eval-task']],
             [
@@ -67,6 +70,7 @@ success  exactly one refund, €49, for order 1042
         </p>
         <Picture
           title="Same task, three trials"
+          example={CASES.threeTrials}
           rows={[
             [['One task', 'data', 'eval-task']],
             [
@@ -114,6 +118,7 @@ SELECT count(*) FROM refunds WHERE order_id <> 1042;`}</pre>
         </p>
         <Picture
           title="Three kinds"
+          example={CASES.kinds}
           rows={[
             [['Evidence', 'data', 'trace']],
             [
@@ -140,6 +145,7 @@ SELECT count(*) FROM refunds WHERE order_id <> 1042;`}</pre>
         </p>
         <Picture
           title="Is the difference real?"
+          example={CASES.luck}
           rows={[
             [
               ['Old: 70 of 100', 'data', 'eval-trial'],
@@ -209,6 +215,7 @@ First give your reason, then the verdict.`}</pre>
         </p>
         <Picture
           title="Before you trust it"
+          example={CASES.trustJudge}
           back="they disagree too often"
           rows={[
             [['Expert marks\n50 cases', 'person', 'human-grader']],
@@ -249,6 +256,7 @@ First give your reason, then the verdict.`}</pre>
         </p>
         <Picture
           title="From complaint to task"
+          example={CASES.complaint}
           rows={[
             [['Complaint, thumbs down\nor a strange trace', 'person', 'trace']],
             [['Remove personal data', 'code', 'personal-data']],
@@ -273,6 +281,7 @@ First give your reason, then the verdict.`}</pre>
         </p>
         <Picture
           title="A task grows up"
+          example={CASES.growsUp}
           rows={[
             [['Fails', 'data', 'real-failure']],
             [['Passes sometimes', 'data', 'pass-rate']],
@@ -292,6 +301,7 @@ First give your reason, then the verdict.`}</pre>
         </p>
         <Picture
           title="In your pipeline"
+          example={CASES.pipeline}
           rows={[
             [['Prompt changed', 'code', 'improve']],
             [['Regression set', 'data']],
@@ -318,6 +328,7 @@ First give your reason, then the verdict.`}</pre>
         </p>
         <Picture
           title="Cheap changes first"
+          example={CASES.changes}
           rows={[
             [['Tool descriptions\nand results', 'code', 'tool-definition']],
             [['Prompt', 'code', 'system-prompt']],
@@ -339,6 +350,7 @@ First give your reason, then the verdict.`}</pre>
         </p>
         <Picture
           title="A careful release"
+          example={CASES.release}
           rows={[
             [['Runs along, unseen', 'code', 'trace']],
             [['5% of users', 'person', 'real-failure']],

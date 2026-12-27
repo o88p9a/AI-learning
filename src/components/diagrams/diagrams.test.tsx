@@ -1,8 +1,9 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { DrillDownProvider } from '../drill/DrillDown'
+import { caseStep, type RealCase } from './realCase'
 import { readingTime } from './usePlayer'
-import { SystemDiagram, turnsOf, type SysSpec, type SysStep } from './SystemDiagram'
+import { relabel, SystemDiagram, turnsOf, type SysSpec, type SysStep } from './SystemDiagram'
 
 const SPEC: SysSpec = {
   height: 200,
@@ -10,7 +11,7 @@ const SPEC: SysSpec = {
     { id: 'a', label: 'App', x: 80, y: 40 },
     { id: 'b', label: 'Model', x: 80, y: 160 },
   ],
-  edges: [{ id: 'ab', from: 'a', to: 'b' }],
+  edges: [{ id: 'ab', from: 'a', to: 'b', label: 'question' }],
 }
 const STEPS: readonly SysStep[] = [
   { title: 'Ask', text: 'Send the question.', on: ['a'], facts: { in: 'A question', risk: 'it is empty' } },
@@ -18,10 +19,22 @@ const STEPS: readonly SysStep[] = [
   { title: 'Answer', text: 'Write the reply.', on: ['b'] },
 ]
 
+const EXAMPLE: RealCase = {
+  who: 'A baker writes to a supplier',
+  story: 'The flour is late.',
+  names: { a: 'Bakery app' },
+  arrows: { ab: 'order 12' },
+  steps: [
+    ['A question', '“Where is my flour?”', 'POST /questions'],
+    ['Looking it up', 'The van left at six.'],
+    ['A reply', '“It arrives at eight.”'],
+  ],
+}
+
 const show = () =>
   render(
     <DrillDownProvider>
-      <SystemDiagram title="A call" spec={SPEC} steps={STEPS} />
+      <SystemDiagram title="A call" example={EXAMPLE} spec={SPEC} steps={STEPS} />
     </DrillDownProvider>,
   )
 const button = (name: string) => screen.getByRole<HTMLButtonElement>('button', { name })
@@ -69,6 +82,39 @@ describe('a diagram with steps', () => {
     expect(container.querySelectorAll('.packet')).toHaveLength(0)
     fireEvent.click(button('Next'))
     expect(container.querySelectorAll('.packet')).toHaveLength(1)
+  })
+})
+
+describe('the real-world example', () => {
+  afterEach(cleanup)
+  const tab = (name: string) => screen.getByRole('tab', { name })
+
+  it('tells the same steps with a real case', () => {
+    show()
+    fireEvent.click(button('Next'))
+    fireEvent.click(tab('Real-world example'))
+    expect(screen.getByText('A baker writes to a supplier')).toBeTruthy()
+    // The reader stays at the same step, and sees what it is called in general.
+    expect(screen.getByRole('heading', { name: 'Looking it up' })).toBeTruthy()
+    expect(screen.getByText('In general: Think')).toBeTruthy()
+    expect(screen.getByText('Bakery app')).toBeTruthy()
+    expect(screen.getByText('order 12')).toBeTruthy()
+
+    fireEvent.click(tab('How it works'))
+    expect(screen.getByRole('heading', { name: 'Think' })).toBeTruthy()
+    expect(screen.queryByText('Bakery app')).toBeNull()
+  })
+
+  it('switches with the arrow keys', () => {
+    show()
+    fireEvent.keyDown(tab('How it works'), { key: 'ArrowRight' })
+    expect(tab('Real-world example').getAttribute('aria-selected')).toBe('true')
+    expect(document.activeElement).toBe(tab('Real-world example'))
+  })
+
+  it('rejects a case that does not fit its diagram', () => {
+    expect(() => caseStep(EXAMPLE, 0, 4)).toThrow('has 3 steps, its diagram has 4')
+    expect(() => relabel(SPEC, { ...EXAMPLE, names: { oven: 'Oven' } })).toThrow('"oven"')
   })
 })
 

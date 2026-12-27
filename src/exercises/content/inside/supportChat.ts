@@ -1,3 +1,4 @@
+import { CASES } from './cases/supportChat'
 import { evals, nextToken, promptCache, queue, similarAnswers } from './shared'
 import type { Inside } from './types'
 
@@ -5,6 +6,7 @@ export const insideSupportChat: Record<string, Inside> = {
   browser: {
     text: 'The browser keeps one connection open and adds text to the page as it arrives.',
     title: 'Showing a streamed answer',
+    example: CASES.browser,
     steps: [
       ['Send the question', 'A POST with the conversation id and the text. The history stays on the server.'],
       ['Open the stream', 'The response starts at once and stays open. Each event carries a few words.'],
@@ -15,6 +17,7 @@ export const insideSupportChat: Record<string, Inside> = {
   api: {
     text: 'The API is where a question becomes a prompt. What it puts in, and in which order, decides quality, speed and cost.',
     title: 'Handling one question',
+    example: CASES.api,
     steps: [
       ['Check who is asking', 'Sign-in and rate limit come first, before anything that costs money.'],
       [
@@ -23,6 +26,7 @@ export const insideSupportChat: Record<string, Inside> = {
         {
           text: 'The order matters twice: for what the model pays attention to, and for what can be cached.',
           title: 'What goes into the prompt',
+          example: CASES.prompt,
           steps: [
             ['Instructions', '1,800 tokens that never change: role, tone, what to refuse. First, so they can be cached.', promptCache],
             ['Earlier turns', '250 tokens for each. Keep the latest few, because older ones rarely matter.'],
@@ -39,6 +43,7 @@ export const insideSupportChat: Record<string, Inside> = {
   limiter: {
     text: 'A token bucket allows short bursts and still holds a steady limit over time.',
     title: 'How a token bucket works',
+    example: CASES.limiter,
     steps: [
       ['Give each user a bucket', 'It holds up to 60 and refills by one every minute.'],
       ['Take one per question', 'Someone can ask 10 questions in a row, if the bucket is full.'],
@@ -49,6 +54,7 @@ export const insideSupportChat: Record<string, Inside> = {
   gateway: {
     text: 'The route decides within seconds whether to keep waiting. It remembers recent failures, so that it doesn’t try a dead provider again for every user.',
     title: 'Choosing a provider for one call',
+    example: CASES.gateway,
     steps: [
       ['Try the main one', 'Start a timer for the first token. Two seconds is a common limit.'],
       ['Decide on silence', 'Nothing arrived, or a 429 or 5xx came back. Cancel the call. A 400 is your own mistake, so don’t retry that.'],
@@ -59,6 +65,7 @@ export const insideSupportChat: Record<string, Inside> = {
         {
           text: 'This is a circuit breaker. It saves users the two seconds of waiting, and gives the provider room to recover.',
           title: 'The states of a circuit breaker',
+          example: CASES.breaker,
           steps: [
             ['Closed', 'Normal. Calls go through, and failures are counted.'],
             ['Open', 'Half of the last 20 calls failed. Every call goes straight to the backup for 30 seconds.'],
@@ -72,6 +79,7 @@ export const insideSupportChat: Record<string, Inside> = {
   store: {
     text: 'The model forgets everything after each call, so this table is the only memory the conversation has.',
     title: 'What happens to a message',
+    example: CASES.store,
     steps: [
       ['Save the question', 'Before calling the model, so it survives a crash.'],
       ['Load the recent turns', 'The last eight, by conversation id and time. An index on both keeps this at a few milliseconds.'],
@@ -82,6 +90,7 @@ export const insideSupportChat: Record<string, Inside> = {
   moderation: {
     text: 'A small classifier gives each question a score per category, and your code decides what to do with it.',
     title: 'Screening one question',
+    example: CASES.moderation,
     steps: [
       ['Score it', 'A small, fast model returns numbers for abuse, self-harm, role change and so on.'],
       ['Apply a threshold', 'Each category has its own. Lower means safer, with more honest questions blocked.'],
@@ -92,6 +101,7 @@ export const insideSupportChat: Record<string, Inside> = {
   traces: {
     text: 'A trace tells you what happened in one request. An eval tells you whether a change made things better.',
     title: 'From traces to evals',
+    example: CASES.traces,
     steps: [
       ['Record each call', 'Prompt version, model, tokens, time and result, all under one id.'],
       ['Find the bad ones', 'Thumbs down, repeated questions, conversations that ended with a human.'],

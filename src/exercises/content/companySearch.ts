@@ -3,6 +3,7 @@ import source from '../samples/searchPassages.ts?raw'
 import { callCost, count, dollars, duration, percent, SPEED } from '../numbers'
 import { insideCompanySearch } from './inside/companySearch'
 import type { Exercise } from '../types'
+import { WALKS } from './walks'
 
 const QUESTIONS = 1_500_000
 const PASSAGE = 400
@@ -183,6 +184,7 @@ export const companySearch: Exercise = {
     },
   ],
   inside: insideCompanySearch,
+  walk: WALKS.companySearch,
   wires: [
     { from: 'ui', to: 'api' },
     { from: 'api', to: 'rewriter' },

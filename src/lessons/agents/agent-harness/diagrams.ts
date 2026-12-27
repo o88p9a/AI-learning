@@ -1,4 +1,5 @@
 import type { SysSpec, SysStep, Variant } from '../../../components/diagrams/SystemDiagram'
+import { CASES } from './cases'
 
 const at = (id: string, label: string, x: number, y: number, topic?: string) => ({
   id,
@@ -253,6 +254,7 @@ export const HOOKS: readonly Variant[] = [
   {
     id: 'ask',
     name: 'Ask the model',
+    example: CASES.hookAsk,
     spec: {
       height: 296,
       nodes: [
@@ -322,6 +324,7 @@ export const HOOKS: readonly Variant[] = [
   {
     id: 'hook',
     name: 'Use a hook',
+    example: CASES.hook,
     spec: {
       height: 296,
       nodes: [
@@ -372,6 +375,7 @@ export const LONG: readonly Variant[] = [
   {
     id: 'sessions',
     name: 'Session after session',
+    example: CASES.sessions,
     spec: {
       height: 372,
       nodes: [
@@ -475,6 +479,7 @@ export const LONG: readonly Variant[] = [
   {
     id: 'roles',
     name: 'Planner, builder, tester',
+    example: CASES.roles,
     spec: {
       height: 342,
       nodes: [

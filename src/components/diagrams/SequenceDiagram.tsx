@@ -3,7 +3,9 @@ import { ActorIcon } from './ActorIcon'
 import { arrow, WIDTH, type Actor } from './geometry'
 import { useDrillDown } from '../drill/DrillDown'
 import { DrillMark, drillProps, type TopicFor } from './SystemDiagram'
+import { DiagramFrame, type View } from './DiagramFrame'
 import { Packets } from './Packets'
+import { caseStep, labelsFrom, type RealCase } from './realCase'
 import { FactList, StepDetail, Stepper, type Facts } from './Stepper'
 import { textOf } from './textOf'
 import { useInView } from './useInView'
@@ -47,15 +49,7 @@ function MessageTopic({ message }: { message: Message }) {
   )
 }
 
-/** Who sends what to whom, in order from top to bottom. */
-export function SequenceDiagram({
-  title,
-  lanes,
-  messages,
-  caption,
-  children,
-  topicFor,
-}: {
+interface Props {
   title: string
   lanes: readonly Lane[]
   messages: readonly Message[]
@@ -63,7 +57,57 @@ export function SequenceDiagram({
   /** Controls that change the diagram, shown under the title. */
   children?: ReactNode
   topicFor?: TopicFor
-}) {
+  /** The same messages in a real case. Its labels replace the general ones. */
+  example: RealCase
+}
+
+/** Who sends what to whom, in order from top to bottom. */
+export function SequenceDiagram({ title, example, ...rest }: Props) {
+  if (rest.messages.length === 0) return null
+  return (
+    <DiagramFrame title={title} example={example} className="steps-box">
+      {(view) => <SequenceView view={view} title={title} example={example} {...rest} />}
+    </DiagramFrame>
+  )
+}
+
+interface ShownMessage extends Message {
+  /** What this step is called in general, shown with a real case. */
+  general?: string
+}
+
+function SequenceView({
+  view,
+  title,
+  lanes: allLanes,
+  messages: allMessages,
+  caption,
+  children,
+  topicFor,
+  example,
+}: Props & { view: View }) {
+  const real = view === 'case'
+  const laneName = labelsFrom(example.names, allLanes.map(({ id }) => id))
+  const arrowName = labelsFrom(example.arrows, allMessages.map((_, i) => String(i + 1)))
+  const lanes = real
+    ? allLanes.map((lane) => ({ ...lane, label: laneName(lane.id, lane.label) }))
+    : allLanes
+  const messages: readonly ShownMessage[] = real
+    ? allMessages.map(({ from, to, label, reply, more, title: general }, i) => {
+        const [title, text, code] = caseStep(example, i, allMessages.length)
+        return {
+          from,
+          to,
+          label: arrowName(String(i + 1), label),
+          title,
+          text,
+          general,
+          more,
+          ...(reply && { reply }),
+          ...(code && { code }),
+        }
+      })
+    : allMessages
   const open = useDrillDown()
   const svg = useRef<SVGSVGElement>(null)
   const inView = useInView(svg)
@@ -97,8 +141,7 @@ export function SequenceDiagram({
   }
 
   return (
-    <figure className="figure steps-box">
-      <h3>{title}</h3>
+    <>
       {children}
       <div className="steps">
         <div className="steps-picture" {...player.pauseOnOpen}>
@@ -179,10 +222,11 @@ export function SequenceDiagram({
             text={message.text}
             code={message.code}
             facts={message.facts}
+            general={message.general}
           />
         </div>
       </div>
-      {caption && <figcaption>{caption}</figcaption>}
-    </figure>
+      {!real && caption && <figcaption>{caption}</figcaption>}
+    </>
   )
 }

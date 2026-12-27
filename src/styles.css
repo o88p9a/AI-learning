@@ -775,7 +775,7 @@ tfoot th {
 
 /* Transformer block: the thick line is the residual stream */
 
-.block-figure {
+.block-figure .diagram-view .diagram-view {
   grid-template-columns: minmax(14rem, 1fr) minmax(0, 1fr);
   gap: 1.5rem 2rem;
 }
@@ -1295,7 +1295,7 @@ tfoot th {
     padding-top: 0.5rem;
   }
 
-  .block-figure,
+  .block-figure .diagram-view .diagram-view,
   .path-detail {
     grid-template-columns: minmax(0, 1fr);
   }

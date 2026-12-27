@@ -1,13 +1,14 @@
 import { useState } from 'react'
+import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { Bars, Check, Slider } from '../ui'
+import { CASES } from './cases'
 
 /** What the main agent has to carry when it reads itself, or sends a subagent. */
 export function SubagentFigure() {
   const [files, setFiles] = useState(20)
   const alone = files * 3
   return (
-    <div className="figure">
-      <h3>“Where do we validate addresses?”</h3>
+    <DiagramFigure title="“Where do we validate addresses?”" example={CASES.subagent}>
       <Slider
         label={`${files} files to read, 3,000 tokens each`}
         min={1}
@@ -36,7 +37,7 @@ export function SubagentFigure() {
         The summary size follows Anthropic, which reports 1,000 to 2,000 tokens as typical. The rest
         are example values.
       </p>
-    </div>
+    </DiagramFigure>
   )
 }
 
@@ -77,8 +78,7 @@ export function BriefFigure() {
   const [on, setOn] = useState<readonly string[]>(['objective'])
   const missing = PARTS.filter(({ id }) => !on.includes(id))
   return (
-    <div className="figure">
-      <h3>Write the brief</h3>
+    <DiagramFigure title="Write the brief" example={CASES.brief}>
       <div className="agent-checks">
         {PARTS.map(({ id, label }) => (
           <Check
@@ -106,7 +106,7 @@ export function BriefFigure() {
           <p>The worker has no other source of truth, so everything it needs is in here.</p>
         )}
       </div>
-    </div>
+    </DiagramFigure>
   )
 }
 
@@ -126,8 +126,7 @@ export function TeamTimeline() {
   const offset = workers === 1 ? 0 : 2
 
   return (
-    <div className="figure">
-      <h3>Six topics to research</h3>
+    <DiagramFigure title="Six topics to research" example={CASES.timeline}>
       <Slider
         label={workers === 1 ? 'One agent, no team' : `A lead with ${workers} workers`}
         min={1}
@@ -179,6 +178,6 @@ export function TeamTimeline() {
         The minutes are examples. The token figures are what Anthropic measured in its own products
         in 2025.
       </p>
-    </div>
+    </DiagramFigure>
   )
 }

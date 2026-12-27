@@ -1,9 +1,11 @@
 import { useState, type ReactNode } from 'react'
+import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { DrillButton, useDrillDown } from '../../../components/drill/DrillDown'
 import { FlowDiagram, type FlowNode } from '../../../components/FlowDiagram'
 import { ndcgAt, precisionAt, recallAt, reciprocalRank } from '../examples/metrics'
 import { Choice } from '../parts'
 import { inside } from '../pipelineTopics'
+import { CASES as REAL } from './cases'
 import { LANES, OUTAGES } from './system'
 
 /* Opening: the whole system */
@@ -12,7 +14,7 @@ export function SystemMap() {
   const [down, setDown] = useState('none')
   const outage = OUTAGES.find((o) => o.id === down)
   return (
-    <div className="open-book">
+    <DiagramFigure title="The whole system" heading="h2" example={REAL.hero} className="open-book">
       <label className="question-picker">
         <span>What if this fails?</span>
         <select value={down} onChange={(event) => setDown(event.currentTarget.value)}>
@@ -51,7 +53,7 @@ export function SystemMap() {
           <p>Click any part to look inside, or make one fail to see what depends on it.</p>
         )}
       </div>
-    </div>
+    </DiagramFigure>
   )
 }
 
@@ -77,8 +79,7 @@ export function MetricsFigure() {
     { name: `nDCG at ${k}`, value: ndcgAt(k, ranking, relevant), asks: 'How good is the order overall?', more: <p>Each hit earns points, fewer the further down it is: 1 at position 1, 0.63 at position 2, 0.5 at position 3. The total is divided by the best possible total. Use it to compare rerankers.</p> },
   ]
   return (
-    <figure className="figure">
-      <h3>Mark the passages that are relevant</h3>
+    <DiagramFigure title="Mark the passages that are relevant" example={REAL.metrics}>
       <ol className="mark-list">
         {ranking.map((id, i) => (
           <li key={id} className={i < k ? 'counted' : ''}>
@@ -103,7 +104,7 @@ export function MetricsFigure() {
       <div className="row">
         <DrillButton topic={{ title: 'Building a test set', content: <TestSet /> }}>Where do the questions come from?</DrillButton>
       </div>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -112,6 +113,7 @@ function TestSet() {
     <>
       <FlowDiagram
         title="A first test set in an afternoon"
+        example={REAL.testSet}
         steps={[
           { id: 'collect', label: 'Collect 50 questions', detail: <p>From search logs, support tickets and colleagues. Real wording matters, with typos and fragments.</p> },
           { id: 'mark', label: 'Mark the right passages', detail: <p>For each question, someone who knows the subject notes which passages answer it. Mark passages in the source document, not chunk ids, or the labels break when you change the chunk size.</p> },
@@ -153,8 +155,7 @@ export function JudgeFigure() {
   const [picked, setPicked] = useState<Measure | null>(null)
   const item = TRIADS[index]!
   return (
-    <figure className="figure">
-      <h3>Which measure is low here?</h3>
+    <DiagramFigure title="Which measure is low here?" example={REAL.judge}>
       <dl className="triad">
         <div><dt>Question</dt><dd>{item.question}</dd></div>
         <div><dt>Passage found</dt><dd>{item.passage}</dd></div>
@@ -181,7 +182,7 @@ export function JudgeFigure() {
         </button>
         <DrillButton topic={{ title: 'How a model grades answers', content: <Grading /> }}>How is this measured?</DrillButton>
       </div>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -190,6 +191,7 @@ function Grading() {
     <>
       <FlowDiagram
         title="Measuring faithfulness"
+        example={REAL.grading}
         steps={[
           { id: 'split', label: 'Split into claims', detail: <p>A model breaks the answer into short statements: “Annual plans can be returned.” “The limit is 30 days.”</p> },
           { id: 'check', label: 'Check each claim', detail: <p>For each statement, a model decides whether the passages support it, yes or no.</p> },
@@ -249,7 +251,7 @@ export function DiagnoseFigure() {
   const [picked, setPicked] = useState<Stage | null>(null)
   const item = CASES[index]!
   return (
-    <figure className="figure">
+    <DiagramFigure title="Where did it go wrong?" example={REAL.diagnose}>
       <p className="quiz-count">Case {index + 1} of {CASES.length}</p>
       <h3>“{item.complaint}”</h3>
       <dl className="rag-trace">
@@ -274,7 +276,7 @@ export function DiagnoseFigure() {
         <button type="button" className="button" disabled={picked === null} onClick={() => { setIndex((index + 1) % CASES.length); setPicked(null) }}>Next case</button>
         <DrillButton topic={{ title: 'Seven ways to fail', content: <SevenFailures /> }}>All known failure types</DrillButton>
       </div>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -327,8 +329,7 @@ export function SpeedFigure() {
   const total = first + write
   let start = 0
   return (
-    <figure className="figure">
-      <h3>First word after {(first / 1000).toFixed(1)} s, full answer after {(total / 1000).toFixed(1)} s</h3>
+    <DiagramFigure title={`First word after ${(first / 1000).toFixed(1)} s, full answer after ${(total / 1000).toFixed(1)} s`} example={REAL.speed}>
       <ol className="timeline">
         {[...parts, { id: 'write', name: 'Write the answer', ms: write, more: <p>By far the longest part. Show words as they arrive, and the wait ends when the first one appears. Shorter answers are the only way to make this faster with the same model.</p> }].map((part) => {
           const left = (start / 4400) * 100
@@ -354,7 +355,7 @@ export function SpeedFigure() {
       <div className="row">
         <DrillButton topic={{ title: 'What can be cached', content: <Caches /> }}>What can be cached?</DrillButton>
       </div>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -363,6 +364,7 @@ function Caches() {
     <>
       <FlowDiagram
         title="Four caches, from safe to risky"
+        example={REAL.caches}
         steps={[
           { id: 'embed', label: 'Embeddings', detail: <p>The same text and model always give the same vector. Safe to keep for as long as you use the model.</p> },
           { id: 'prefix', label: 'Start of the prompt', detail: <p>The provider skips work for an identical beginning. It changes cost and speed, never the answer.</p> },
@@ -399,8 +401,7 @@ export function AccessFigure() {
   const used = mode === 'after' ? top.filter(may) : top
   const leaks = used.filter((file) => !may(file)).length
   return (
-    <figure className="figure">
-      <h3>“How are salaries decided?”</h3>
+    <DiagramFigure title="“How are salaries decided?”" example={REAL.access}>
       <Choice legend="Asked by" options={[{ value: 'employee', label: 'An employee' }, { value: 'hr', label: 'Someone in HR' }]} value={user} onChange={setUser} />
       <Choice
         legend="Protection"
@@ -433,7 +434,7 @@ export function AccessFigure() {
       <div className="row">
         <DrillButton topic={{ title: 'Securing the index', content: <IndexSecurity /> }}>Other ways an index leaks</DrillButton>
       </div>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -442,6 +443,7 @@ function IndexSecurity() {
     <>
       <FlowDiagram
         title="Where permissions have to be right"
+        example={REAL.permissions}
         steps={[
           { id: 'source', label: 'In the source', detail: <p>The wiki or drive decides who may read what. The assistant must never be more generous than the source.</p> },
           { id: 'copy', label: 'Copied to each chunk', detail: <p>Changes have to arrive quickly. If someone leaves a team, their access should end in minutes, not at the next nightly run.</p> },
@@ -575,6 +577,7 @@ export function PatternsFigure() {
       <FlowDiagram
         key={id}
         title={`${pattern.label === 'Graph' ? 'GraphRAG' : pattern.label === 'Agentic' ? 'Agentic search' : pattern.label}, step by step`}
+        example={REAL[id]}
         steps={pattern.diagram.steps}
         loop={'loop' in pattern.diagram ? pattern.diagram.loop : undefined}
         caption={<><b>Use it for:</b> {pattern.use}<br /><b>It costs:</b> {pattern.cost}</>}

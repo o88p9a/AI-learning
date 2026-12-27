@@ -3,6 +3,7 @@ import { LessonPage, Section } from '../../../components/lesson/LessonPage'
 import { Video } from '../../../components/Video'
 import { EXAMPLES } from '../examples'
 import { Diagram, LessonLink, Sequence, Source, Sources } from '../ui'
+import { CASES } from './cases'
 import { LANES, MESSAGES, STAGES, STAGES_STEPS } from './diagrams'
 import {
   AuditFigure,
@@ -59,7 +60,7 @@ export default function KbSources() {
         example="The last run stopped at change 88,120. This one reads three changes and stops at 88,123."
         figures={
           <>
-            <Sequence title="One run of a connector" lanes={LANES} messages={MESSAGES} />
+            <Sequence example={CASES.messages} title="One run of a connector" lanes={LANES} messages={MESSAGES} />
             <CodeExample title="Sync with a bookmark" samples={EXAMPLES.sync} />
             <Video
               id="KJsUHnwSvTY"
@@ -102,7 +103,7 @@ export default function KbSources() {
         id="stages"
         tldr="Store the result of each stage. Then a change only repeats the stages after it, and you never have to download everything twice."
         example="A better PDF parser runs over the raw copy in 20 minutes. Downloading 60,000 files again would take a week."
-        figures={<Diagram title="What has to run again?" spec={STAGES} steps={STAGES_STEPS} />}
+        figures={<Diagram title="What has to run again?" spec={STAGES} example={CASES.stages} steps={STAGES_STEPS} />}
       >
         <p>
           You will change the parser, the passage size and the embedding model more often than you

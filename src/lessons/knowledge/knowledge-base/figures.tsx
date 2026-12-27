@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { DrillButton } from '../../../components/drill/DrillDown'
 import { connectionOrder, type Source as KbSource } from '../examples/coverage'
 import { Bars, Figure, Flow, grouped, LessonLink, Slider, SortExercise, Source } from '../ui'
+import { CASES } from './cases'
 
 /* 1. Questions decide which sources matter */
 
@@ -48,6 +49,7 @@ export function CoverageFigure() {
   return (
     <Figure
       title={`${covered.size} of ${TOTAL} test questions have an answer`}
+      example={CASES.coverage}
       caption="Made-up numbers with a typical pattern: the biggest source is not the most useful one."
       drills={[
         {
@@ -56,6 +58,7 @@ export function CoverageFigure() {
             <>
               <Flow
                 title="40 questions in an afternoon"
+                example={CASES.collect}
                 steps={[
                   [
                     'Take real ones',
@@ -166,6 +169,7 @@ const FORMS = [
         </p>
         <Flow
           title="At question time"
+          example={CASES.pages}
           steps={[
             ['Search', 'Find the passages that fit the question.'],
             ['Read', 'The model gets the best few, with their sources.'],
@@ -191,6 +195,7 @@ const FORMS = [
         </p>
         <Flow
           title="What the knowledge base still holds"
+          example={CASES.data}
           steps={[
             ['Meaning', '“late” means delivered after the promised date, without weekends.'],
             ['Tables', 'What each table and column contains, and how they join.'],
@@ -217,6 +222,7 @@ const FORMS = [
         </p>
         <Flow
           title="Is it really a rule for every prompt?"
+          example={CASES.rules}
           steps={[
             ['Does it apply to all questions?', 'If not, it is a page.'],
             [
@@ -245,6 +251,7 @@ const FORMS = [
         </p>
         <Flow
           title="Loaded in three stages"
+          example={CASES.skills}
           steps={[
             [
               'Name and description',
@@ -276,6 +283,7 @@ const FORMS = [
         <p>The answer is a chain of facts from several places, and no single page contains it.</p>
         <Flow
           title="Following the chain"
+          example={CASES.links}
           steps={[
             ['Ana', 'Owns the services “billing” and “login”.'],
             ['Billing and login', 'Used by the shop, the app and reporting.'],
@@ -296,7 +304,7 @@ const FORMS = [
 
 export function FormsFigure() {
   return (
-    <Figure title="Five forms of knowledge" caption="Open one to see how it reaches the model.">
+    <Figure title="Five forms of knowledge" example={CASES.forms} caption="Open one to see how it reaches the model.">
       <ul className="kb-forms">
         {FORMS.map((form) => (
           <li key={form.id}>
@@ -374,6 +382,7 @@ export function SizeFigure() {
   return (
     <Figure
       title="Tokens the model reads for one question"
+      example={CASES.size}
       caption={
         <>
           Assumes {PAGE_TOKENS} tokens per page, a list entry of {INDEX_LINE} tokens, and eight
@@ -391,6 +400,7 @@ export function SizeFigure() {
             <>
               <Flow
                 title="Why it is not as wasteful as it sounds"
+                example={CASES.whole}
                 steps={[
                   [
                     'Fixed part first',
@@ -472,6 +482,7 @@ export function SizeFigure() {
 export const FirstVersion = () => (
   <Flow
     title="From nothing to a version people use"
+    example={CASES.firstVersion}
     steps={[
       [
         'One group of readers',
@@ -510,6 +521,7 @@ export const FirstVersion = () => (
         'Read 20 pages',
         'Look at the extracted text yourself. Fix or remove what is broken.',
         <Flow
+          example={CASES.willFind}
           key="r"
           title="What you will find"
           steps={[
@@ -610,7 +622,7 @@ const PARTS: readonly {
 
 export function BuyFigure() {
   return (
-    <Figure title="Who does the work" caption="Open a row for what to check.">
+    <Figure title="Who does the work" example={CASES.buy} caption="Open a row for what to check.">
       <ul className="kb-parts">
         {PARTS.map((row) => (
           <li key={row.part}>

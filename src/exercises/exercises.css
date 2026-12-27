@@ -283,6 +283,13 @@
   min-width: 0;
 }
 
+/* The board brings its own room, so its frame needs none. */
+.board-figure {
+  gap: 1rem;
+  padding: 0;
+  background: none;
+}
+
 .board {
   position: relative;
   overflow-wrap: anywhere;

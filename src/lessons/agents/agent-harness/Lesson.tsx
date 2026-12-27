@@ -4,6 +4,7 @@ import { Video } from '../../../components/Video'
 import { Compare, Diagram } from '../diagram'
 import { EXAMPLES } from '../examples'
 import { Sources } from '../ui'
+import { CASES } from './cases'
 import {
   ANATOMY,
   ANATOMY_STEPS,
@@ -35,7 +36,7 @@ export default function AgentHarness() {
         id="parts"
         tldr="A model takes text and returns text. Every other ability of an agent comes from the harness."
         example="A racing engine alone goes nowhere. It needs wheels, brakes, a dashboard and a fuel gauge."
-        figures={<Diagram title="Inside a harness" spec={ANATOMY} steps={ANATOMY_STEPS} />}
+        figures={<Diagram title="Inside a harness" example={CASES.anatomy} spec={ANATOMY} steps={ANATOMY_STEPS} />}
       >
         <p>
           Step through the parts. Each one says what goes wrong without it, which is also a good way
@@ -53,7 +54,7 @@ export default function AgentHarness() {
         example="One “fix the test” turn: the model asks to edit a file, the rules allow it, the edit runs, a formatter follows, and the state is saved."
         figures={
           <>
-            <Diagram title="Eight steps, then around again" spec={TURN} steps={TURN_STEPS} />
+            <Diagram title="Eight steps, then around again" example={CASES.turn} spec={TURN} steps={TURN_STEPS} />
             <CodeExample title="A small but complete harness" samples={EXAMPLES.harness} />
           </>
         }
@@ -132,7 +133,7 @@ export default function AgentHarness() {
         example="One harness split work into fixed sprints. With the next model that was no longer needed, and the sprints were removed."
         figures={
           <>
-            <Diagram title="After each model upgrade" spec={PRUNE} steps={PRUNE_STEPS} />
+            <Diagram title="After each model upgrade" example={CASES.prune} spec={PRUNE} steps={PRUNE_STEPS} />
             <PriceFigure />
           </>
         }

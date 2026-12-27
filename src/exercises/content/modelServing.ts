@@ -3,6 +3,7 @@ import source from '../samples/pickReplica.ts?raw'
 import { count, dollars, duration, percent } from '../numbers'
 import { insideModelServing } from './inside/modelServing'
 import type { DesignView, Exercise } from '../types'
+import { WALKS } from './walks'
 
 const PEAK = 60
 const PROMPT = 2_000
@@ -213,6 +214,7 @@ export const modelServing: Exercise = {
     },
   ],
   inside: insideModelServing,
+  walk: WALKS.modelServing,
   wires: [
     { from: 'clients', to: 'admission' },
     { from: 'admission', to: 'balancer' },

@@ -3,6 +3,7 @@ import source from '../samples/refundTool.ts?raw'
 import { callCost, count, dollars, duration, percent } from '../numbers'
 import { insideRefundAgent } from './inside/refundAgent'
 import type { Exercise } from '../types'
+import { WALKS } from './walks'
 
 const LARGEST_ORDER = 2_000
 const AVERAGE_REFUND = 45
@@ -159,6 +160,7 @@ export const refundAgent: Exercise = {
     },
   ],
   inside: insideRefundAgent,
+  walk: WALKS.refundAgent,
   wires: [
     { from: 'chat', to: 'loop' },
     { from: 'loop', to: 'model' },

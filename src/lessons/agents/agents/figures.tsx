@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
+import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { Stepper } from '../../../components/diagrams/Stepper'
 import { usePlayer } from '../../../components/diagrams/usePlayer'
 import { runAgent, type Message, type ToolCall } from '../examples/loop'
 import { Choice, Slider } from '../ui'
+import { CASES } from './cases'
 
 interface Scenario {
   id: string
@@ -142,8 +144,7 @@ export function RunSimulator() {
   const read = shown.reduce((sum, message, i) => sum + (message.role === 'assistant' ? i : 0), 0)
 
   return (
-    <div className="figure">
-      <h3>Step through a run</h3>
+    <DiagramFigure title="Step through a run" example={CASES.run}>
       <Choice
         legend="What happens"
         options={SCENARIOS}
@@ -178,7 +179,7 @@ export function RunSimulator() {
           </li>
         ))}
       </ol>
-    </div>
+    </DiagramFigure>
   )
 }
 
@@ -225,8 +226,7 @@ export function DecisionWalk() {
   }
 
   return (
-    <div className="figure">
-      <h3>Does your task need an agent?</h3>
+    <DiagramFigure title="Does your task need an agent?" example={CASES.decide}>
       <p>Think of something you would like to automate, then answer for that task.</p>
       <div role="status" className={`verdict ${question ? '' : 'good'}`}>
         {!question ? (
@@ -272,6 +272,6 @@ export function DecisionWalk() {
           </button>
         )}
       </div>
-    </div>
+    </DiagramFigure>
   )
 }

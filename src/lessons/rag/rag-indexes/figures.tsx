@@ -1,4 +1,5 @@
 import { useMemo, useState, type MouseEvent, type ReactNode } from 'react'
+import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { DrillButton, useDrillDown } from '../../../components/drill/DrillDown'
 import { FlowDiagram } from '../../../components/FlowDiagram'
 import { distance, type Point } from '../examples/hnsw'
@@ -6,6 +7,7 @@ import { searchIvf } from '../examples/ivf'
 import { decode, encode } from '../examples/quantize'
 import { exactNearest, random } from '../engine/cloud'
 import { BarRows, Choice, compact, Slider } from '../parts'
+import { CASES } from './cases'
 import { compared, GRAPH, GROUPS, hits, hnswAverage, ivfAverage, POINTS, truth, walk, WANTED } from './data'
 
 const percent = (share: number) => `${Math.round(share * 100)}%`
@@ -81,6 +83,7 @@ const WAYS: Record<Way, { title: string; content: ReactNode }> = {
       <>
         <FlowDiagram
           title="Exact search"
+          example={CASES.exactSearch}
           steps={[
             { id: 'each', label: 'Measure every vector', detail: <p>Calculate the distance between the question and each stored vector, one after the other.</p> },
             { id: 'keep', label: 'Keep the closest', detail: <p>Hold on to the best few seen so far, and replace the worst of them when a closer one appears.</p> },
@@ -97,6 +100,7 @@ const WAYS: Record<Way, { title: string; content: ReactNode }> = {
       <>
         <FlowDiagram
           title="Graph search"
+          example={CASES.graphSearch}
           steps={[
             { id: 'start', label: 'Start somewhere', detail: <p>Every vector is linked to a few close ones. The search begins at a fixed point.</p> },
             { id: 'look', label: 'Look at the neighbours', detail: <p>Measure the distance from the question to each linked vector.</p> },
@@ -115,6 +119,7 @@ const WAYS: Record<Way, { title: string; content: ReactNode }> = {
       <>
         <FlowDiagram
           title="Group search"
+          example={CASES.groupSearch}
           steps={[
             { id: 'before', label: 'Group in advance', detail: <p>All vectors are sorted into groups, each with a centre.</p> },
             { id: 'centres', label: 'Compare the centres', detail: <p>Measure the distance from the question to each centre. There are few of them.</p> },
@@ -138,7 +143,7 @@ export function IndexHero() {
   const found = way === 'all' ? truth(query) : way === 'graph' ? steps.at(-1)!.best.slice(0, WANTED) : groups.best
   const work = seen.size + (way === 'groups' ? GROUPS.centres.length : 0)
   return (
-    <div className="open-book">
+    <DiagramFigure title="Three ways to find the closest vectors" heading="h2" example={CASES.hero} className="open-book">
       <Choice
         legend="Search"
         options={[
@@ -174,7 +179,7 @@ export function IndexHero() {
           </div>
         </div>
       </div>
-    </div>
+    </DiagramFigure>
   )
 }
 
@@ -188,8 +193,7 @@ export function ExactFigure() {
   const seconds = work / 1e10
   const time = seconds < 0.001 ? 'under 1 ms' : seconds < 1 ? `${Math.round(seconds * 1000)} ms` : `${compact(Number(seconds.toPrecision(2)))} s`
   return (
-    <figure className="figure">
-      <h3>The cost of one exact search</h3>
+    <DiagramFigure title="The cost of one exact search" example={CASES.exactCost}>
       <Slider label="Stored vectors" shown={compact(count)} value={power} min={3} max={9} step={0.1} onChange={setPower} />
       <Choice
         legend="Numbers per vector"
@@ -222,6 +226,7 @@ export function ExactFigure() {
                 </p>
                 <FlowDiagram
                   title="Making exact search cheaper"
+                  example={CASES.cheaperExact}
                   steps={[
                     { id: 'filter', label: 'Filter first', detail: <p>If a customer only has 5,000 chunks, search just those. A normal database index on the customer id is enough.</p> },
                     { id: 'batch', label: 'Use matrix hardware', detail: <p>One question against all vectors is a single matrix multiplication, which CPUs and GPUs do very quickly.</p> },
@@ -239,7 +244,7 @@ export function ExactFigure() {
           When exact is good enough
         </DrillButton>
       </div>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -265,10 +270,7 @@ export function HnswFigure() {
     setStep(0)
   }
   return (
-    <figure className="figure">
-      <h3>
-        {l === GRAPH.layers.length - 1 ? 'Bottom layer: every vector' : `Layer ${GRAPH.layers.length - 1 - l}: only ${links.size} vectors`}
-      </h3>
+    <DiagramFigure title={`${l === GRAPH.layers.length - 1 ? 'Bottom layer: every vector' : `Layer $${GRAPH.layers.length - 1 - l}: only $${links.size} vectors`}`} example={CASES.hnsw}>
       <ol className="layer-tabs" aria-label="Layers">
         {GRAPH.layers.map((nodes, index) => (
           <li key={index} aria-current={index === l ? 'step' : undefined} style={{ width: `${40 + index * 30}%` }}>
@@ -308,7 +310,7 @@ export function HnswFigure() {
         <DrillButton topic={{ title: 'How the graph is built', content: <HnswBuild /> }}>How the graph is built</DrillButton>
         <DrillButton topic={{ title: 'The three settings', content: <HnswSettings /> }}>The three settings</DrillButton>
       </div>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -320,6 +322,7 @@ function HnswBuild() {
     <>
       <FlowDiagram
         title="Adding one vector"
+        example={CASES.addVector}
         steps={[
           { id: 'level', label: 'Draw a top layer', detail: <p>At random, and high layers are rare. With M = 16, one vector in 16 reaches the next layer up. It works like a skip list.</p> },
           { id: 'descend', label: 'Walk down to it', detail: <p>Search from the top as usual, to arrive close to where the new vector belongs.</p> },
@@ -375,8 +378,7 @@ export function IvfFigure() {
   const average = useMemo(() => ivfAverage(probes), [probes])
   const inProbed = new Set(result.scanned)
   return (
-    <figure className="figure">
-      <h3>Twelve groups, {probes} searched</h3>
+    <DiagramFigure title={`Twelve groups, ${probes} searched`} example={CASES.ivf}>
       <Cloud
         query={query}
         onMove={setQuery}
@@ -404,6 +406,7 @@ export function IvfFigure() {
               <>
                 <FlowDiagram
                   title="k-means"
+                  example={CASES.kmeans}
                   steps={[
                     { id: 'start', label: 'Pick starting centres', detail: <p>Take a few existing vectors as the first guess.</p> },
                     { id: 'assign', label: 'Assign', detail: <p>Every vector joins the group of its nearest centre.</p> },
@@ -427,7 +430,7 @@ export function IvfFigure() {
           How groups are made
         </DrillButton>
       </div>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -452,8 +455,7 @@ export function QuantizeFigure() {
   const restored = decode(codes, BOOKS)
   const pieces = codes.map((code, p) => ({ code, original: vector.slice(p * 2, p * 2 + 2), stored: restored.slice(p * 2, p * 2 + 2) }))
   return (
-    <figure className="figure">
-      <h3>Product quantization on eight numbers</h3>
+    <DiagramFigure title="Product quantization on eight numbers" example={CASES.quantize}>
       <div className="rag-pieces">
         {pieces.map((piece, p) => (
           <button
@@ -493,7 +495,7 @@ export function QuantizeFigure() {
       <div className="row">
         <button type="button" className="chip" onClick={() => setWhich(1 - which)}>Try another vector</button>
       </div>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -512,8 +514,7 @@ export function MemoryFigure() {
     return gb >= 1000 ? `${(gb / 1000).toPrecision(2)} TB` : gb >= 1 ? `${Math.round(gb)} GB` : `${Math.max(1, Math.round(gb * 1000))} MB`
   }
   return (
-    <figure className="figure">
-      <h3>Memory for vectors of 1,024 numbers</h3>
+    <DiagramFigure title="Memory for vectors of 1,024 numbers" example={CASES.memory}>
       <Slider label="Stored vectors" shown={compact(count)} value={power} min={5} max={9} step={0.1} onChange={setPower} />
       <BarRows rows={kinds.map((kind) => ({ label: kind.label, value: kind.bytes, shown: size(kind.bytes) }))} />
       <figcaption>Vectors only. Graph links and the text itself come on top.</figcaption>
@@ -525,6 +526,7 @@ export function MemoryFigure() {
               <>
                 <FlowDiagram
                   title="Two passes"
+                  example={CASES.twoPasses}
                   steps={[
                     { id: 'coarse', label: 'Search the small vectors', detail: <p>Fast, because everything fits in memory. Ask for more than you need, for example 200 instead of 20.</p> },
                     { id: 'load', label: 'Load 200 originals', detail: <p>Read the full vectors of only those candidates, from disk if necessary.</p> },
@@ -542,7 +544,7 @@ export function MemoryFigure() {
           How to win accuracy back
         </DrillButton>
       </div>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -566,8 +568,7 @@ export function FilterFigure() {
   const found = pool.filter(allowed).slice(0, WANTED)
   const total = order.filter(allowed).length
   return (
-    <figure className="figure">
-      <h3>Find {WANTED} results this user may read</h3>
+    <DiagramFigure title={`Find ${WANTED} results this user may read`} example={CASES.filter}>
       <Choice
         legend="Filter"
         options={[
@@ -604,6 +605,7 @@ export function FilterFigure() {
               <>
                 <FlowDiagram
                   title="Pick by how much the filter leaves"
+                  example={CASES.pickFilter}
                   steps={[
                     { id: 'few', label: 'Up to a few thousand', detail: <p>Filter first with a normal index, then compare exactly. This suits one small customer in a shared table.</p> },
                     { id: 'some', label: 'A modest share', detail: <p>Use an index that filters while it walks or keeps going until it has enough. Test it with your rarest filter, not the average one.</p> },
@@ -625,7 +627,7 @@ export function FilterFigure() {
           What to use in production
         </DrillButton>
       </div>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -644,8 +646,7 @@ export function ChooseIndexFigure() {
           ? { name: 'HNSW or IVF on quantized vectors', why: 'Keep small versions in memory and the originals on disk, then compare the best candidates exactly.' }
           : { name: 'A distributed or disk-based index', why: 'At this size, split the data over machines or use an index designed to read from SSD. A managed service is worth its price here.' }
   return (
-    <figure className="figure">
-      <h3>Describe your data</h3>
+    <DiagramFigure title="Describe your data" example={CASES.describeData}>
       <Slider label="Vectors of 1,024 numbers" shown={`${compact(count)}, ${compact(count * 4096 / 1e9)} GB`} value={power} min={3} max={9} step={0.1} onChange={setPower} />
       <label className="check"><input type="checkbox" checked={memory} onChange={() => setMemory(!memory)} />They do not fit in memory</label>
       <div className="advice" role="status">
@@ -684,6 +685,7 @@ export function ChooseIndexFigure() {
             content: (
               <FlowDiagram
                 title="A recall test"
+                example={CASES.recallTest}
                 steps={[
                   { id: 'sample', label: 'Take 200 real questions', detail: <p>From your logs, with the filters real users have.</p> },
                   { id: 'exact', label: 'Search exactly', detail: <p>Turn the index off and store the true top 10 for each.</p> },
@@ -698,6 +700,6 @@ export function ChooseIndexFigure() {
           Measure your own index
         </DrillButton>
       </div>
-    </figure>
+    </DiagramFigure>
   )
 }

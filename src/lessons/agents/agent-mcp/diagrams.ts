@@ -1,5 +1,6 @@
 import type { Lane, Message } from '../../../components/diagrams/SequenceDiagram'
 import type { SysSpec, SysStep, Variant } from '../../../components/diagrams/SystemDiagram'
+import { CASES } from './cases'
 
 export const PARTS: SysSpec = {
   height: 400,
@@ -215,6 +216,7 @@ export const STATE: readonly Variant[] = [
   {
     id: 'before',
     name: 'Before July 2026',
+    example: CASES.before,
     spec: {
       height: 300,
       nodes: [
@@ -286,6 +288,7 @@ export const STATE: readonly Variant[] = [
   {
     id: 'after',
     name: 'Since July 2026',
+    example: CASES.after,
     spec: {
       height: 300,
       nodes: [

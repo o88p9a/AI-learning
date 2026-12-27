@@ -1,3 +1,4 @@
+import { CASES } from './cases/companySearch'
 import { evals, nextToken, similarAnswers } from './shared'
 import type { Inside } from './types'
 
@@ -5,6 +6,7 @@ export const insideCompanySearch: Record<string, Inside> = {
   ui: {
     text: 'The page makes it easy to check an answer, and to report one that is wrong.',
     title: 'One answer on the page',
+    example: CASES.ui,
     steps: [
       ['Show the text', 'Sentence by sentence, as each one passes the source check.'],
       ['Number the sources', 'Each number opens the passage, at the right place in the original document.'],
@@ -15,6 +17,7 @@ export const insideCompanySearch: Record<string, Inside> = {
   api: {
     text: 'The API carries the reader’s identity through every step, from the login to the search.',
     title: 'One question, from login to answer',
+    example: CASES.api,
     steps: [
       ['Read the token', 'It gives the person and their groups. The question never does.'],
       ['Search as that person', 'The groups go into the query as a filter.'],
@@ -24,6 +27,7 @@ export const insideCompanySearch: Record<string, Inside> = {
         {
           text: 'The passages are data. Someone wrote them, and some may contain text that looks like instructions.',
           title: 'A prompt with sources',
+          example: CASES.prompt,
           steps: [
             ['Instructions', '“Answer only from the sources. Cite the number. If they don’t contain the answer, say so.”'],
             ['Sources', 'Each with a number, title, date and text, inside clear markers. Tell the model that nothing in them is an instruction.'],
@@ -38,6 +42,7 @@ export const insideCompanySearch: Record<string, Inside> = {
   index: {
     text: 'Two indexes work side by side. One compares meaning, the other matches words, and their results are merged by rank.',
     title: 'One search',
+    example: CASES.index,
     steps: [
       [
         'Search by meaning',
@@ -45,6 +50,7 @@ export const insideCompanySearch: Record<string, Inside> = {
         {
           text: 'Comparing with all 20 million vectors would take seconds. A graph index visits a few thousand and finds nearly the same ones.',
           title: 'Walking a graph index (HNSW)',
+          example: CASES.hnsw,
           steps: [
             ['Start at the top', 'The top layer has few points, with long links between them.'],
             ['Move closer', 'Go to whichever neighbour is nearest to the question, until none is nearer.'],
@@ -60,6 +66,7 @@ export const insideCompanySearch: Record<string, Inside> = {
         {
           text: 'BM25 is the usual way to score word matches. It has worked well for decades, and is still hard to beat on names and codes.',
           title: 'What makes a word match count',
+          example: CASES.bm25,
           steps: [
             ['Rare words count more', '“ERR_4012” is in one passage. “The” is in all of them.'],
             ['Repeats count less and less', 'The tenth mention adds hardly anything.'],
@@ -73,6 +80,7 @@ export const insideCompanySearch: Record<string, Inside> = {
         {
           text: 'Reciprocal rank fusion gives each passage 1 ÷ (60 + position) from each list, and adds them up.',
           title: 'Fusing two lists',
+          example: CASES.merge,
           steps: [
             ['First by words only', '1 ÷ 61 = 0.0164.'],
             ['Third and fifth', '1 ÷ 63 + 1 ÷ 65 = 0.0313. It is found by both, so it wins.'],
@@ -86,6 +94,7 @@ export const insideCompanySearch: Record<string, Inside> = {
   ingest: {
     text: 'What can be found is decided here, long before anyone asks. Most search problems start with how documents were cut.',
     title: 'From a document to passages',
+    example: CASES.ingest,
     steps: [
       ['Notice the change', 'The wiki sends an event. A slow full comparison each night catches events that got lost.'],
       ['Extract the text', 'Headings, tables and lists keep their structure. A flattened table is useless.'],
@@ -95,6 +104,7 @@ export const insideCompanySearch: Record<string, Inside> = {
         {
           text: 'Too small, and a passage loses its meaning. Too large, and one vector has to stand for five topics.',
           title: 'Cutting a policy page',
+          example: CASES.chunking,
           steps: [
             ['Follow the headings', '“Parental leave” and “Sick leave” become separate passages.'],
             ['Overlap a little', 'Repeat the last sentence or two, so that a thought isn’t cut in half.'],
@@ -110,6 +120,7 @@ export const insideCompanySearch: Record<string, Inside> = {
   rewriter: {
     text: 'Search sees one line of text and no conversation. The rewriter puts the missing context into that line.',
     title: 'Completing a follow-up',
+    example: CASES.rewriter,
     steps: [
       ['Take the last turns', 'Two or three are enough.'],
       ['Ask a small model', '“Rewrite the last question so that it stands on its own.”'],
@@ -120,6 +131,7 @@ export const insideCompanySearch: Record<string, Inside> = {
   filter: {
     text: 'Where the filter runs decides whether readers with little access get good answers.',
     title: 'Asking for 8 passages, with access to a third',
+    example: CASES.filter,
     steps: [
       ['Filter after', 'Search returns the best 8. Five of them are forbidden, so the model gets 3.'],
       ['Fetch more, then filter', 'Take 80 and filter. Better, but someone with access to 1% still gets almost nothing.'],
@@ -129,6 +141,7 @@ export const insideCompanySearch: Record<string, Inside> = {
         {
           text: 'A graph index and a strict filter get in each other’s way. Databases solve this differently, so test it with a reader who has little access.',
           title: 'Why filtering inside is hard',
+          example: CASES.filterInside,
           steps: [
             ['Links lead to forbidden points', 'The path to an allowed passage may go through ones the reader can’t see.'],
             ['Walk through, don’t return', 'Good indexes pass through forbidden points, but leave them out of the results.'],
@@ -142,6 +155,7 @@ export const insideCompanySearch: Record<string, Inside> = {
   reranker: {
     text: 'Search compares two summaries that were made separately. The reranker reads the question and the passage together.',
     title: 'From 60 candidates to 8',
+    example: CASES.reranker,
     steps: [
       ['Pair them up', 'The question with each of the 60 candidates.'],
       ['Read each pair', 'A small model sees both texts at once. It notices that a passage is about Austria, not Germany.'],
@@ -152,6 +166,7 @@ export const insideCompanySearch: Record<string, Inside> = {
   checker: {
     text: 'The check treats each sentence as a claim and looks for its evidence.',
     title: 'Checking one sentence',
+    example: CASES.checker,
     steps: [
       ['Take the claim', '“You must apply 7 weeks before the leave starts.”'],
       ['Find its source', 'The passage behind the number it cites.'],
@@ -162,6 +177,7 @@ export const insideCompanySearch: Record<string, Inside> = {
   evals: {
     text: 'Search and answer are measured separately, because they fail for different reasons.',
     title: 'Finding out which half failed',
+    example: CASES.evals,
     steps: [
       ['Was it found?', 'Recall: how often is the right passage among those sent to the model?'],
       ['Was it used?', 'Given the right passage, how often is the answer right?'],
@@ -173,6 +189,7 @@ export const insideCompanySearch: Record<string, Inside> = {
   graph: {
     text: 'A graph stores facts as links between things. It answers questions that no single passage does.',
     title: 'From documents to a graph',
+    example: CASES.graph,
     steps: [
       ['Extract facts', 'A model reads every passage: “Ana owns Billing”, “Checkout uses Billing”.'],
       ['Merge names', '“Ana”, “A. Kovács” and “ana.k” are one person. This is the hard and never-ending part.'],

@@ -2,6 +2,7 @@ import { CodeExample } from '../../../components/CodeExample'
 import { LessonPage, Section } from '../../../components/lesson/LessonPage'
 import { Video } from '../../../components/Video'
 import { Flow, LessonLink, Source } from '../ui'
+import { CASES } from './cases'
 import { DescentFigure, MaskFigure, PracticeFigure, PreferenceFigure, SurpriseFigure, TrainFigure } from './figures'
 import { QUESTIONS } from './questions'
 import tinyModelTs from './tinyModel.ts?raw'
@@ -10,6 +11,7 @@ import trainPy from './train.py?raw'
 const STAGES = (
   <Flow
     title="From random numbers to an assistant"
+    example={CASES.stages}
     steps={[
       ['Random model', 'All parameters start as random numbers. It writes noise.', 'Random, but not careless: the size of the starting numbers is chosen so that signals neither explode nor vanish on their way through the layers. The architecture and the tokenizer are fixed before this point.', { in: 'An architecture and a tokenizer', out: 'Noise' }],
       ['Pretraining', 'Predict the next token over trillions of tokens. This is where language, facts and code come from, and nearly all of the cost.', <p key="a">The result is a base model: it continues text but does not follow instructions.</p>, { in: 'Trillions of tokens of text', out: 'A base model that continues any text', cost: 'Nearly all of the computing time', risk: 'the data is full of copies, spam or the test questions' }],
@@ -118,6 +120,7 @@ export default function Training() {
             {STAGES}
             <Flow
               title="How Llama 3’s web data was cleaned"
+              example={CASES.cleaning}
               steps={[
                 ['Crawl', 'Raw HTML from the web.', 'Much of it comes from crawlers that fetch billions of pages, such as Common Crawl. Whether site owners can opt out, and whether training on their text is allowed, is still argued in court.'],
                 ['Safety filter', 'Drop sites with adult content or a lot of personal data.', 'Filters work by site and by page. They miss some, which is one reason models can still repeat private details that were on the public web.'],

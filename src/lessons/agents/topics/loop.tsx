@@ -1,4 +1,5 @@
 import type { Topic } from '.'
+import { CASES } from './cases/loop'
 import { Picture } from './Picture'
 
 export const LOOP: Record<string, Topic> = {
@@ -16,6 +17,7 @@ export const LOOP: Record<string, Topic> = {
         </p>
         <Picture
           title="Where a person steps in"
+          example={CASES.personSteps}
           rows={[
             [['Sets the goal', 'person', 'conversation']],
             [['Reads the plan', 'person', 'plan-review']],
@@ -40,6 +42,7 @@ export const LOOP: Record<string, Topic> = {
         </p>
         <Picture
           title="One model call"
+          example={CASES.modelCall}
           rows={[
             [
               ['Instructions', 'code', 'system-prompt'],
@@ -67,6 +70,7 @@ export const LOOP: Record<string, Topic> = {
         <p>The model proposes, and your code disposes. Nothing happens unless your code does it.</p>
         <Picture
           title="What your code does in each turn"
+          example={CASES.turn}
           back="the model asked for another tool"
           rows={[
             [['Send the messages', 'code', 'fit-context']],
@@ -96,6 +100,7 @@ export const LOOP: Record<string, Topic> = {
 }`}</pre>
         <Picture
           title="The same as a picture"
+          example={CASES.loop}
           back="until no tool is requested"
           rows={[
             [['Model', 'model', 'model']],
@@ -121,6 +126,7 @@ export const LOOP: Record<string, Topic> = {
         </p>
         <Picture
           title="Two kinds of tools"
+          example={CASES.toolKinds}
           rows={[
             [['Tool request', 'data', 'tool-request']],
             [
@@ -147,6 +153,7 @@ export const LOOP: Record<string, Topic> = {
         </p>
         <Picture
           title="A lookup, done well"
+          example={CASES.lookup}
           rows={[
             [['get_order(1042)', 'data', 'tool-request']],
             [['Does it belong\nto this customer?', 'code', 'permission']],
@@ -171,6 +178,7 @@ export const LOOP: Record<string, Topic> = {
         </p>
         <Picture
           title="Before money moves"
+          example={CASES.money}
           rows={[
             [['Refund €49', 'data', 'tool-request']],
             [['Under the limit?', 'code', 'permission']],
@@ -244,6 +252,7 @@ if (sameCall(3)) return end('stuck')`}</pre>
         </p>
         <Picture
           title="Finished, or not yet?"
+          example={CASES.finished}
           back="something failed"
           rows={[
             [['Model says done', 'model', 'model']],
@@ -298,6 +307,7 @@ if (sameCall(3)) return end('stuck')`}</pre>
         </p>
         <Picture
           title="Three equal calls"
+          example={CASES.stuck}
           rows={[
             [['Same call, same error', 'data', 'tool-error']],
             [['Point it out', 'code', 'tool-error']],
