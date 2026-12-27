@@ -1,3 +1,5 @@
+import { CASES } from './cases'
+import { DiagramFigure } from '../../components/diagrams/DiagramFrame'
 import { useState } from 'react'
 import { DrillButton, useDrillDown } from '../../components/drill/DrillDown'
 import { attend, type Vector } from '../../lib/attention'
@@ -84,8 +86,7 @@ function PairCalculation({ setup, from, to }: { setup: Setup; from: number; to: 
 
   return (
     <>
-      <figure className="figure">
-        <h3>1. Score the pair</h3>
+      <DiagramFigure title="1. Score the pair" example={CASES.pairScore}>
         <ScoreTable from={source} to={target} q={q} k={k} />
         <p className="equation">
           {sumText(q.map((value, i) => value * (k[i] ?? 0)))} = {number(total)}, then ÷ √4 ={' '}
@@ -99,19 +100,17 @@ function PairCalculation({ setup, from, to }: { setup: Setup; from: number; to: 
             Where the key comes from
           </DrillButton>
         </div>
-      </figure>
+      </DiagramFigure>
       {hidden ? (
-        <figure className="figure">
-          <h3>2. Apply the mask</h3>
+        <DiagramFigure title="2. Apply the mask" example={CASES.pairMask}>
           <p>
             “{target}” comes after “{source}”, so this score is replaced by −∞. e to the power of −∞
             is 0, which gives a share of exactly 0%.
           </p>
-        </figure>
+        </DiagramFigure>
       ) : (
         <>
-          <figure className="figure">
-            <h3>2. Compare it with the other scores</h3>
+          <DiagramFigure title="2. Compare it with the other scores" example={CASES.pairShare}>
             <table className="bars">
               <thead>
                 <tr>
@@ -143,9 +142,8 @@ function PairCalculation({ setup, from, to }: { setup: Setup; from: number; to: 
             <p className="equation">
               {number(powers[to] ?? 0)} ÷ {number(sum)} = <strong>{percent(share)}</strong>
             </p>
-          </figure>
-          <figure className="figure">
-            <h3>3. Take that share of the value</h3>
+          </DiagramFigure>
+          <DiagramFigure title="3. Take that share of the value" example={CASES.pairValue}>
             <div className="scroll">
               <table className="numbers sum">
                 <tbody>
@@ -165,7 +163,7 @@ function PairCalculation({ setup, from, to }: { setup: Setup; from: number; to: 
                 Where the value comes from
               </DrillButton>
             </div>
-          </figure>
+          </DiagramFigure>
         </>
       )}
     </>
@@ -193,7 +191,7 @@ function ProjectionCalculation({
         The input column is the embedding of “{tokens[index]}”. Each of its numbers multiplies its
         whole row of the matrix. Adding up a column gives one number of the {kind}.
       </p>
-      <figure className="figure">
+      <DiagramFigure title="The embedding meets the matrix" example={CASES.projectionSum}>
         <div className="scroll">
           <table className="numbers sum">
             <thead>
@@ -235,7 +233,7 @@ function ProjectionCalculation({
           adjusts it until the {kind === 'value' ? 'mixed values help' : 'scores help'} predict the
           next token.
         </figcaption>
-      </figure>
+      </DiagramFigure>
     </>
   )
 }
@@ -252,7 +250,7 @@ export function embeddingTopic(ending: Ending, index: number) {
           An embedding is a list of numbers that stands for the token. Here each number says how
           much one feature applies.
         </p>
-        <figure className="figure">
+        <DiagramFigure title="Six features, six numbers" example={CASES.embeddingBars}>
           <table className="bars">
             <thead>
               <tr>
@@ -278,7 +276,7 @@ export function embeddingTopic(ending: Ending, index: number) {
             These six features were chosen by hand to keep the example readable. Llama 3 8B uses
             4,096 learned numbers per token, and few of them have a meaning you could name.
           </figcaption>
-        </figure>
+        </DiagramFigure>
         <div className="row">
           {(['query', 'key', 'value'] as const).map((kind) => (
             <DrillButton
@@ -335,7 +333,7 @@ export function SpeedsFigure() {
         the same. A head therefore splits its numbers into pairs, and each pair turns at its own
         speed, like the hands of a clock. Together they give every position its own pattern.
       </p>
-      <figure className="figure">
+      <DiagramFigure title="Several pairs, several speeds" example={CASES.speeds}>
         <label className="slider">
           <span>
             Position <strong>{position}</strong>
@@ -371,7 +369,7 @@ export function SpeedsFigure() {
           Speeds chosen for the drawing. A head of width 128 has 64 pairs, from about 57° per
           position down to a tiny fraction of a degree.
         </figcaption>
-      </figure>
+      </DiagramFigure>
     </>
   )
 }
@@ -384,7 +382,7 @@ export function SpreadFigure() {
         has mean 0 and variance 1. Variances of independent terms add up, so a sum of d products has
         variance d, and its typical size is the square root of that.
       </p>
-      <figure className="figure">
+      <DiagramFigure title="Wider vectors, larger scores" example={CASES.spread}>
         <table className="bars">
           <thead>
             <tr>
@@ -413,7 +411,7 @@ export function SpreadFigure() {
           share of about e⁻³², which is zero for every practical purpose. Dividing by √d brings the
           typical score back to 1 at every width.
         </figcaption>
-      </figure>
+      </DiagramFigure>
     </>
   )
 }
@@ -430,7 +428,7 @@ export function SoftmaxArithmetic({
   const powers = scores.map((s) => Math.exp(s / temperature))
   const total = powers.reduce((a, b) => a + b, 0)
   return (
-    <figure className="figure">
+    <DiagramFigure title="Softmax, column by column" example={CASES.softmaxArithmetic}>
       <div className="scroll">
         <table className="numbers sum">
           <thead>
@@ -459,6 +457,6 @@ export function SoftmaxArithmetic({
         Each share is its power divided by the total, {total.toPrecision(3)}. Adding the same amount
         to every score multiplies every power by the same factor, which cancels out.
       </figcaption>
-    </figure>
+    </DiagramFigure>
   )
 }

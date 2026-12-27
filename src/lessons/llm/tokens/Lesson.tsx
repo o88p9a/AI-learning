@@ -1,3 +1,4 @@
+import { CASES } from './cases'
 import { CodeExample } from '../../../components/CodeExample'
 import { LessonPage, Section } from '../../../components/lesson/LessonPage'
 import { Video } from '../../../components/Video'
@@ -54,6 +55,7 @@ export default function Tokens() {
         figures={
           <Flow
             title="There and back"
+            example={CASES.thereAndBack}
             steps={[
               ['“The server”', 'A normal string from your request.', 'Capitals, spaces and line breaks all count. “the server” and “The server” give different numbers.', { in: 'What someone typed', out: 'A string' }],
               ['“The” “ server”', 'Split using a fixed list of learned merge rules. Same input, same tokens, every time.', 'First a pattern cuts the text into words, numbers and punctuation. Then the merge rules join characters inside each piece. A token therefore almost never spans two words.', { in: 'A string', out: 'Pieces from the vocabulary', risk: 'rare names and other languages break into many small pieces' }],

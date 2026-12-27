@@ -1,3 +1,4 @@
+import { CASES } from './cases'
 import { useState } from 'react'
 import { Bars, Figure, Flow, LessonLink, Pick, Slider } from '../ui'
 import bank from './gpt2-bank.json'
@@ -20,6 +21,7 @@ export function WordMap() {
   return (
     <Figure
       title="A map of words"
+      example={CASES.wordMap}
       caption="Real GloVe vectors, learned from Wikipedia and news text. Each has 50 numbers. The map squeezes them into two, and words are moved apart to stay readable, so trust the lines and scores more than the distances."
       drills={[
         {
@@ -28,6 +30,7 @@ export function WordMap() {
             <>
               <Flow
                 title="Meaning from company"
+                example={CASES.company}
                 steps={[
                   ['Count neighbours', 'Go through billions of words, and count which ones appear near each other.'],
                   ['Start random', 'Give each word 50 random numbers.'],
@@ -119,6 +122,7 @@ export function LookupFigure() {
   return (
     <Figure
       title="The row behind a word"
+      example={CASES.row}
       drills={[
         {
           title: 'The table in a real model',
@@ -126,6 +130,7 @@ export function LookupFigure() {
             <>
               <Flow
                 title="From word to vector in GPT-2"
+                example={CASES.wordToVector}
                 steps={[
                   ['“ cat”', 'A piece of text.'],
                   ['3797', 'Its number in the vocabulary.'],
@@ -176,6 +181,7 @@ export function AngleFigure() {
   return (
     <Figure
       title="Similarity is the angle between two arrows"
+      example={CASES.angle}
       drills={[
         {
           title: 'Calculate one by hand',
@@ -184,6 +190,7 @@ export function AngleFigure() {
               <p>A = [1, 2] and B = [2, 1].</p>
               <Flow
                 title="Cosine similarity"
+                example={CASES.cosine}
                 steps={[
                   ['Multiply and add', '1 × 2 + 2 × 1 = 4'],
                   ['Lengths', 'Both are √(1² + 2²) = √5 ≈ 2.24'],
@@ -243,12 +250,14 @@ export function AnalogyFigure() {
   return (
     <Figure
       title="Arithmetic with words"
+      example={CASES.arithmetic}
       drills={[
         {
           title: 'The steps in detail',
           content: (
             <Flow
               title="king − man + woman"
+              example={CASES.kingQueen}
               steps={[
                 ['king', 'Royal, male, a person, and much more, all mixed into 50 numbers.'],
                 ['− man', 'Subtract each number of “man”. This removes much of what they share.'],
@@ -298,6 +307,7 @@ export function BankFigure() {
   return (
     <Figure
       title="What does “bank” mean here?"
+      example={CASES.context}
       drills={[
         {
           title: 'How the other words get in',
@@ -305,6 +315,7 @@ export function BankFigure() {
             <>
               <Flow
                 title="What happens to “bank”"
+                example={CASES.bank}
                 steps={[
                   ['Lookup', 'The same vector as in every other sentence.'],
                   ['Attention', '“bank” looks back and collects information, here mainly from “river”.'],
@@ -380,6 +391,7 @@ export function SearchFigure() {
   return (
     <Figure
       title="Search by meaning"
+      example={CASES.search}
       drills={[
         {
           title: 'What a trained embedding model does better',
@@ -388,6 +400,7 @@ export function SearchFigure() {
               <p>Averaging loses word order: “dog bites man” and “man bites dog” get the same vector. A trained model reads the sentence, and learns from pairs:</p>
               <Flow
                 title="Contrastive training"
+                example={CASES.contrastive}
                 steps={[
                   ['A matching pair', 'A question and a passage that answers it.'],
                   ['Many wrong passages', 'Taken from other pairs.'],

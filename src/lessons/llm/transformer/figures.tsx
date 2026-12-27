@@ -1,3 +1,4 @@
+import { CASES } from './cases'
 import { useState } from 'react'
 import { Bars, compact, Figure, Flow, grouped, LessonLink, percent, Pick, Slider, Toggle, visible } from '../ui'
 import lens from './gpt2-layers.json'
@@ -12,6 +13,7 @@ export function LayersFigure() {
   return (
     <Figure
       title="Stop the model early and ask for its guess"
+      example={CASES.lens}
       caption="Measured in GPT-2 small by sending each layer’s vector straight to the output step. Researchers call this the logit lens. Early guesses are rough, because early layers are not trained to give answers."
       drills={[
         {
@@ -24,6 +26,7 @@ export function LayersFigure() {
               </p>
               <Flow
                 title="The logit lens"
+                example={CASES.logitLens}
                 steps={[
                   ['Run layers 1 to N', 'Take the vector of the last token at that point.'],
                   ['Final normalisation', 'Rescale it as the model would after its last layer.'],
@@ -101,6 +104,7 @@ export function LayerFigure() {
   return (
     <Figure
       title="Which tokens does each part look at?"
+      example={CASES.whoLooks}
       caption={
         part === 'attention'
           ? 'Attention: a token can read itself and everything before it, never what comes after.'
@@ -113,6 +117,7 @@ export function LayerFigure() {
             <>
               <Flow
                 title="What one attention head does"
+                example={CASES.attentionHead}
                 steps={[
                   ['Query, key, value', 'Each token makes three vectors: what it looks for, how it can be found, and what it passes on.'],
                   ['Score', 'Compare the query with the key of every earlier token.'],
@@ -132,6 +137,7 @@ export function LayerFigure() {
             <>
               <Flow
                 title="Widen, filter, narrow"
+                example={CASES.widen}
                 steps={[
                   ['Vector in', '768 numbers in GPT-2 small.'],
                   ['Widen', 'Multiply by a matrix to get 3,072 numbers. Each one measures how well the token matches one learned pattern.'],
@@ -220,6 +226,7 @@ export function StreamFigure() {
   return (
     <Figure
       title="… it starts to reject new ___"
+      example={CASES.stream}
       caption="A hand-made illustration with four named features. Real vectors have hundreds to thousands of numbers without names."
       drills={[
         {
@@ -233,6 +240,7 @@ export function StreamFigure() {
               </p>
               <Flow
                 title="The stream is like a shared document"
+                example={CASES.sharedDocument}
                 steps={[
                   ['Read', 'A part reads the whole vector.'],
                   ['Compute', 'It works out what it can contribute.'],
@@ -284,6 +292,7 @@ export function NeuronFigure() {
   return (
     <Figure
       title="One pattern detector"
+      example={CASES.detector}
       caption="Simplified from a real mechanism. Facts are usually spread over many of these, which is why editing one fact in a model is hard."
       drills={[
         {
@@ -296,6 +305,7 @@ export function NeuronFigure() {
               </p>
               <Flow
                 title="Match, then write"
+                example={CASES.matchWrite}
                 steps={[
                   ['Token vector', 'Holds “first name Michael” and “last name Jordan” as directions. Attention brought the first name over from the previous token.'],
                   ['Pattern row', 'The dot product is high only if both directions are present.'],
@@ -360,6 +370,7 @@ export function ParametersFigure() {
   return (
     <Figure
       title="Count them yourself"
+      example={CASES.countParameters}
       caption="Calculated from the published sizes of each model."
       drills={[
         {
@@ -430,6 +441,7 @@ export function ExpertsFigure() {
   return (
     <Figure
       title="Eight experts, two used per token"
+      example={CASES.experts}
       caption="The shape of Mixtral 8x7B: 47 billion parameters stored, about 13 billion used for each token. The routing shown here is invented."
       drills={[
         {
@@ -438,6 +450,7 @@ export function ExpertsFigure() {
             <>
               <Flow
                 title="Inside a mixture-of-experts layer"
+                example={CASES.router}
                 steps={[
                   ['Token vector', 'The same vector a normal feed-forward part would get.'],
                   ['Router', 'One small matrix gives each expert a score.'],

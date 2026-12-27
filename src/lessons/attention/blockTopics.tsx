@@ -1,3 +1,4 @@
+import { CASES } from './cases'
 import type { ReactNode } from 'react'
 import { FlowDiagram } from '../../components/FlowDiagram'
 
@@ -11,6 +12,7 @@ export const BLOCK_TOPICS: Record<'embed' | 'attention' | 'mlp' | 'unembed', Rea
       </p>
       <FlowDiagram
         title="One token enters the model"
+        example={CASES.tokenEnters}
         steps={[
           { id: 'id', label: 'Token id', detail: <p>A whole number from the tokenizer.</p> },
           {
@@ -42,6 +44,7 @@ export const BLOCK_TOPICS: Record<'embed' | 'attention' | 'mlp' | 'unembed', Rea
       <p>All 32 heads do this at the same time, each with its own matrices.</p>
       <FlowDiagram
         title="Inside the attention part"
+        example={CASES.insideAttention}
         steps={[
           {
             id: 'norm',
@@ -75,6 +78,7 @@ export const BLOCK_TOPICS: Record<'embed' | 'attention' | 'mlp' | 'unembed', Rea
             more: (
               <FlowDiagram
                 title="Inside one head"
+                example={CASES.insideHead}
                 steps={[
                   { id: 'dot', label: 'Q·Kᵀ', detail: <p>Every query against every key.</p> },
                   { id: 'scale', label: '÷ √128', detail: <p>Keeps softmax balanced.</p> },
@@ -107,6 +111,7 @@ export const BLOCK_TOPICS: Record<'embed' | 'attention' | 'mlp' | 'unembed', Rea
       </p>
       <FlowDiagram
         title="Inside the feed-forward part"
+        example={CASES.insideFeedForward}
         steps={[
           {
             id: 'norm',
@@ -158,6 +163,7 @@ export const BLOCK_TOPICS: Record<'embed' | 'attention' | 'mlp' | 'unembed', Rea
       </p>
       <FlowDiagram
         title="From vector to next token"
+        example={CASES.vectorToToken}
         steps={[
           {
             id: 'score',

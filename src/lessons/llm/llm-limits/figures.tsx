@@ -1,3 +1,4 @@
+import { CASES } from './cases'
 import { useState } from 'react'
 import { Bars, Figure, Flow, LessonLink, percent, Pick, Slider, Toggle, visible } from '../ui'
 import capitals from './gpt2-capitals.json'
@@ -17,6 +18,7 @@ export function CapitalsFigure() {
   return (
     <Figure
       title="Ask GPT-2 for a capital"
+      example={CASES.capitals}
       caption="Real probabilities from GPT-2 small, a weak model from 2019. Current models know all these capitals, but do the same with rarer facts. Velmoria and Zubrovia do not exist."
       drills={[
         {
@@ -65,6 +67,7 @@ export function GuessFigure() {
   return (
     <Figure
       title="Should the model guess?"
+      example={CASES.guess}
       caption="The scoring argument from OpenAI’s 2025 paper “Why language models hallucinate”."
       drills={[
         {
@@ -93,6 +96,7 @@ export function GuessFigure() {
           content: (
             <Flow
               title="Two sources of made-up facts"
+              example={CASES.madeUp}
               steps={[
                 ['Rare facts', 'Spelling follows patterns and can be learned. A stranger’s birthday does not, and may appear once in all the training data.'],
                 ['Prediction never pauses', 'Pretraining always asks for a next token. “I do not know” is rarely what the text says next.'],
@@ -146,6 +150,7 @@ export function CutoffFigure() {
   return (
     <Figure
       title="“Is it safe to use this library?”"
+      example={CASES.cutoffDate}
       caption="An invented timeline. You ask in month 18."
       drills={[
         {
@@ -173,6 +178,7 @@ export function CutoffFigure() {
           content: (
             <Flow
               title="Answering with fresh information"
+              example={CASES.freshInfo}
               steps={[
                 ['Question', '“Is version 6 safe?”'],
                 ['Search', 'The model asks for a search, and your code or the provider runs it.'],
@@ -235,6 +241,7 @@ export function ExactFigure() {
   return (
     <Figure
       title="Let it write the calculation, not do it"
+      example={CASES.exact}
       drills={[
         {
           title: 'What happens in a tool call',
@@ -242,6 +249,7 @@ export function ExactFigure() {
             <>
               <Flow
                 title="The model asks, your code acts"
+                example={CASES.toolCall}
                 steps={[
                   ['Request', 'You send the question and a list of tools the model may use.'],
                   ['Tool call', 'Instead of an answer, the model returns: run sum(invoices).'],
@@ -299,6 +307,7 @@ export function InjectionFigure() {
   return (
     <Figure
       title="An email with a hidden order"
+      example={CASES.injection}
       caption="The outcomes describe what each defence can guarantee, not a measured success rate."
       drills={[
         {
@@ -316,6 +325,7 @@ export function InjectionFigure() {
           content: (
             <Flow
               title="Harm needs all three"
+              example={CASES.threeParts}
               steps={[
                 ['Untrusted text', 'Emails, web pages, uploaded files, tool results.'],
                 ['Private data', 'Something worth stealing within reach.'],
@@ -366,6 +376,7 @@ export function ExplanationFigure() {
   return (
     <Figure
       title="How did you get 36 + 59 = 95?"
+      example={CASES.explanation}
       caption="Based on Anthropic’s 2025 study “Tracing the thoughts of a large language model”, which traced this sum inside Claude 3.5 Haiku."
       drills={[
         {
@@ -389,6 +400,7 @@ export function ExplanationFigure() {
               </p>
               <Flow
                 title="How a made-up biography can start"
+                example={CASES.biography}
                 steps={[
                   ['Name in the question', 'It has been seen before, but hardly.'],
                   ['“Known name” fires', 'This suppresses “I cannot answer”.'],
@@ -445,12 +457,14 @@ export function DefenceFigure() {
   return (
     <Figure
       title="Pick a weakness"
+      example={CASES.weakness}
       drills={[
         {
           title: 'How the layers fit together',
           content: (
             <Flow
               title="Checks around a model call"
+              example={CASES.checks}
               steps={[
                 ['Input', 'Limit the size, and mark who wrote what.'],
                 ['Context', 'Add verified facts, and leave out secrets.'],

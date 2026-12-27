@@ -1,3 +1,5 @@
+import { CASES } from './cases'
+import { DiagramFigure } from '../../components/diagrams/DiagramFrame'
 import { FlowDiagram } from '../../components/FlowDiagram'
 import { attend, kvCacheBytes } from '../../lib/attention'
 import { Cells } from './calculations'
@@ -94,7 +96,7 @@ export function CacheEntry({ index }: { index: number }) {
         The cache keeps two short vectors for “{tokens[index]}”. The embedding and the query are no
         longer needed: only later tokens will ask questions, and they bring their own queries.
       </p>
-      <figure className="figure">
+      <DiagramFigure title="One key and one value" example={CASES.cacheEntry}>
         <table className="numbers sum">
           <tbody>
             <tr>
@@ -112,7 +114,7 @@ export function CacheEntry({ index }: { index: number }) {
           numbers in each of its 32 layers, {bytes(kvCacheBytes({ ...LLAMA, kvHeads: 8 }, 1))} per
           token.
         </figcaption>
-      </figure>
+      </DiagramFigure>
     </>
   )
 }

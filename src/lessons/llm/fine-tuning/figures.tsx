@@ -1,3 +1,4 @@
+import { CASES as REAL } from './cases'
 import { useState } from 'react'
 import { Bars, compact, Figure, Flow, LessonLink, percent, Slider, Toggle } from '../ui'
 import { adapterSize, fullSize } from './lora'
@@ -36,6 +37,7 @@ export function AdviceFigure() {
   return (
     <Figure
       title="What does your problem need?"
+      example={REAL.advice}
       caption="A rule of thumb. Your own measurements decide."
       drills={[
         { title: 'Prompting', content: <><p>Changes the input. It takes minutes, works with every model, and is easy to undo. The limit is the space in the window and the cost of long prompts.</p><p><LessonLink id="prompting">Open the prompting lesson.</LessonLink></p></> },
@@ -82,6 +84,7 @@ export function CasesFigure() {
   return (
     <Figure
       title="Which one would you use?"
+      example={REAL.whichOne}
       drills={[
         {
           title: 'The three compared',
@@ -107,6 +110,7 @@ export function CasesFigure() {
           content: (
             <Flow
               title="A support assistant"
+              example={REAL.twoTogether}
               steps={[
                 ['Customer question', '“Can I still return this?”'],
                 ['Look up', 'The return policy and this customer’s order are added to the prompt.'],
@@ -150,6 +154,7 @@ export function LoraFigure() {
   return (
     <Figure
       title="One 4,096 × 4,096 matrix"
+      example={REAL.lora}
       caption="The strips are drawn wider than they really are. At rank 16, they would be thinner than a hair here."
       drills={[
         {
@@ -162,6 +167,7 @@ export function LoraFigure() {
               </p>
               <Flow
                 title="How an input passes through"
+                example={REAL.passThrough}
                 steps={[
                   ['Input', '4,096 numbers.'],
                   ['Narrow', `The first strip reduces them to ${rank}.`],
@@ -233,12 +239,14 @@ export function DataFigure() {
   return (
     <Figure
       title="Find the three bad rows"
+      example={REAL.badRows}
       drills={[
         {
           title: 'From raw logs to a dataset',
           content: (
             <Flow
               title="Preparing training data"
+              example={REAL.prepareData}
               steps={[
                 ['Collect', 'Real inputs from your product, where you are allowed to use them.'],
                 ['Clean', 'Remove personal data, duplicates and broken rows.'],
@@ -308,6 +316,7 @@ export function OverfitFigure() {
   return (
     <Figure
       title="Better on the examples, worse in real life"
+      example={REAL.overfit}
       caption="Idealised curves. Real ones are bumpier, but have this shape."
       drills={[
         {
@@ -315,6 +324,7 @@ export function OverfitFigure() {
           content: (
             <Flow
               title="Do not replace what works too early"
+              example={REAL.release}
               steps={[
                 ['Train', 'Save a copy of the model after each round.'],
                 ['Pick', 'Choose the copy with the lowest loss on held-out examples.'],

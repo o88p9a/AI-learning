@@ -1,3 +1,5 @@
+import { CASES } from './cases'
+import { DiagramFigure } from '../../components/diagrams/DiagramFrame'
 import { useEffect, useState } from 'react'
 import { useDrillDown } from '../../components/drill/DrillDown'
 import { CacheEntry } from './cacheTopics'
@@ -32,8 +34,7 @@ export function DecodeFigure() {
   const fresh = computed(step, cached)
 
   return (
-    <figure className="figure">
-      <h3>Watch the cache fill up</h3>
+    <DiagramFigure title="Watch the cache fill up" example={CASES.watchCache}>
       <label className="check">
         <input
           type="checkbox"
@@ -108,6 +109,6 @@ export function DecodeFigure() {
           Start again
         </button>
       </div>
-    </figure>
+    </DiagramFigure>
   )
 }

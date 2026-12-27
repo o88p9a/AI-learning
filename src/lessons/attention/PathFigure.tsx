@@ -1,3 +1,5 @@
+import { CASES } from './cases'
+import { DiagramFigure } from '../../components/diagrams/DiagramFrame'
 import { useState, type ReactNode } from 'react'
 import type { Matrix } from '../../lib/attention'
 import { useDrillDown } from '../../components/drill/DrillDown'
@@ -141,8 +143,7 @@ export function PathFigure({ state }: { state: AttentionState }) {
   const section = meta.sections.find((s) => s.id === step.section)
 
   return (
-    <figure className="figure path">
-      <h2>The whole computation, one step at a time</h2>
+    <DiagramFigure title="The whole computation, one step at a time" example={CASES.wholePath} className="path" heading="h2">
       <div className="path-flow">
         {/* Coordinates are percentages of the grid the buttons sit in, one drawing per layout. */}
         <svg
@@ -256,6 +257,6 @@ export function PathFigure({ state }: { state: AttentionState }) {
           </table>
         </div>
       </div>
-    </figure>
+    </DiagramFigure>
   )
 }

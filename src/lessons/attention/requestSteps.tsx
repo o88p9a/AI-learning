@@ -1,3 +1,4 @@
+import { CASES } from './cases'
 import { FlowDiagram, type FlowNode } from '../../components/FlowDiagram'
 
 export const REQUEST_STEPS: readonly FlowNode[] = [
@@ -18,6 +19,7 @@ export const REQUEST_STEPS: readonly FlowNode[] = [
         </p>
         <FlowDiagram
           title="From text to vectors"
+          example={CASES.textToVectors}
           steps={[
             { id: 'text', label: 'Text', detail: <p>“The server rejected”</p> },
             {
@@ -79,6 +81,7 @@ export const REQUEST_STEPS: readonly FlowNode[] = [
         </p>
         <FlowDiagram
           title="Inside prefill"
+          example={CASES.insidePrefill}
           steps={[
             {
               id: 'reuse',
@@ -139,6 +142,7 @@ export const REQUEST_STEPS: readonly FlowNode[] = [
         </p>
         <FlowDiagram
           title="Inside one decode step"
+          example={CASES.insideDecode}
           loop={{ from: 2, to: 0, label: 'for each layer' }}
           steps={[
             {

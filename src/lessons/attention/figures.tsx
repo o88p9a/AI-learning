@@ -1,3 +1,5 @@
+import { CASES } from './cases'
+import { DiagramFigure } from '../../components/diagrams/DiagramFrame'
 import { Fragment, useMemo, useState } from 'react'
 import {
   attend,
@@ -56,7 +58,7 @@ export function ProjectionFigure({ state }: { state: AttentionState }) {
   ]
 
   return (
-    <figure className="figure">
+    <DiagramFigure title="One embedding, three roles" example={CASES.projections}>
       <div className="scroll">
         <table className="numbers">
           <caption>Embedding of “{tokens[focus]}”</caption>
@@ -110,7 +112,7 @@ export function ProjectionFigure({ state }: { state: AttentionState }) {
         The coloured row is the embedding multiplied by the matrix above it. Matrix rows that meet a
         zero in the embedding are faded, because they add nothing.
       </figcaption>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -125,7 +127,7 @@ export function ScoreFigure({ state }: { state: AttentionState }) {
   const openPair = usePairDrill(state)
 
   return (
-    <figure className="figure">
+    <DiagramFigure title="Compare two tokens" example={CASES.scores}>
       <div className="row" role="group" aria-label="Choose a token to compare with">
         <span>Compare “{tokens[focus]}” with</span>
         {tokens.slice(0, focus + 1).map((token, i) => (
@@ -153,7 +155,7 @@ export function ScoreFigure({ state }: { state: AttentionState }) {
         The four numbers have names only because this model was built by hand. In a trained model
         the dimensions are learned and rarely mean one nameable thing.
       </figcaption>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -163,7 +165,7 @@ export function SoftmaxFigure({ state }: { state: AttentionState }) {
   const { tokens, focus, result } = state
   const openPair = usePairDrill(state)
   return (
-    <figure className="figure">
+    <DiagramFigure title="From scores to shares" example={CASES.softmax}>
       <table className="bars">
         <caption>How “{tokens[focus]}” divides its attention</caption>
         <thead>
@@ -196,7 +198,7 @@ export function SoftmaxFigure({ state }: { state: AttentionState }) {
         </tbody>
       </table>
       <figcaption>Select a token to see how its weight is calculated.</figcaption>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -227,7 +229,7 @@ export function ScalingFigure() {
   )
 
   return (
-    <figure className="figure">
+    <DiagramFigure title="What happens without the division" example={CASES.scaling}>
       <label className="slider">
         <span>
           Head width d: <strong>{width.toLocaleString('en')}</strong>
@@ -273,7 +275,7 @@ export function ScalingFigure() {
           Why scores grow with √d
         </DrillButton>
       </div>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -293,7 +295,7 @@ export function MaskFigure({ state }: { state: AttentionState }) {
   )
 
   return (
-    <figure className="figure">
+    <DiagramFigure title="Who may look at whom" example={CASES.mask}>
       <div className="row">
         <label className="check">
           <input
@@ -374,7 +376,7 @@ export function MaskFigure({ state }: { state: AttentionState }) {
         </strong>{' '}
         rows. <span className="changed" aria-hidden="true" /> marks them.
       </p>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -388,7 +390,7 @@ export function MixFigure({ state }: { state: AttentionState }) {
   const openPair = usePairDrill(state)
 
   return (
-    <figure className="figure">
+    <DiagramFigure title="Blend the values" example={CASES.mix}>
       <div className="scroll">
         <table className="numbers sum">
           <caption>
@@ -432,7 +434,7 @@ export function MixFigure({ state }: { state: AttentionState }) {
           </tfoot>
         </table>
       </div>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -450,7 +452,7 @@ export function HeadsFigure({ state }: { state: AttentionState }) {
   )
 
   return (
-    <figure className="figure">
+    <DiagramFigure title="Two heads, two questions" example={CASES.heads}>
       {rows.map(({ id, weights }) => (
         <div key={id} className="head-row">
           <div>
@@ -473,7 +475,7 @@ export function HeadsFigure({ state }: { state: AttentionState }) {
         calculation in that head. Only the query matrix differs here. In a real model every head has
         its own three matrices.
       </figcaption>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -551,7 +553,7 @@ export function BlockFigure() {
   )
 
   return (
-    <figure className="figure block-figure">
+    <DiagramFigure title="From token to next token" example={CASES.block} className="block-figure">
       <div className="stack">
         {button(PARTS[0])}
         <div className="layer">
@@ -576,7 +578,7 @@ export function BlockFigure() {
         Sizes are those of Llama 3 8B, with n tokens of input. Normalisation, which comes before
         each part of the layer and before the final scores, is left out of the drawing.
       </figcaption>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -600,7 +602,7 @@ export function CacheFigure() {
   const largest = sizes[0]?.size ?? 1
 
   return (
-    <figure className="figure">
+    <DiagramFigure title="How much memory the cache takes" example={CASES.cacheMemory}>
       <div className="panels">
         <label className="slider">
           <span>
@@ -659,6 +661,6 @@ export function CacheFigure() {
         dimensions of Llama 3 8B, which uses the grouped-query option with 8 KV heads and was
         released with an 8,192-token limit. Longer contexts show how the cost would grow.
       </figcaption>
-    </figure>
+    </DiagramFigure>
   )
 }

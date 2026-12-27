@@ -1,3 +1,5 @@
+import { CASES } from './cases'
+import { DiagramFigure } from '../../components/diagrams/DiagramFrame'
 import { useState } from 'react'
 import { DrillButton } from '../../components/drill/DrillDown'
 import { SpeedsFigure } from './calculations'
@@ -28,7 +30,7 @@ export function PositionFigure() {
   }
 
   return (
-    <figure className="figure">
+    <DiagramFigure title="Position turns the arrows" example={CASES.position}>
       <div className="dial-layout">
         <svg
           className="dial"
@@ -100,6 +102,6 @@ export function PositionFigure() {
           See several pairs turn together
         </DrillButton>
       </div>
-    </figure>
+    </DiagramFigure>
   )
 }

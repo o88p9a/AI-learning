@@ -12,7 +12,9 @@ import {
   type SysEdge,
   type SysNode,
 } from './geometry'
+import { DiagramFrame, type View } from './DiagramFrame'
 import { Packets } from './Packets'
+import { caseStep, type RealCase } from './realCase'
 import { StepDetail, Stepper, type Facts } from './Stepper'
 import { textOf } from './textOf'
 import { useInView } from './useInView'
@@ -242,36 +244,80 @@ interface Props {
   caption?: ReactNode
   /** Controls that change the diagram, shown under the title. */
   children?: ReactNode
-  topicFor?: TopicFor
+  topicFor?: TopicFor | undefined
+  /** The same steps with a real case. Its `names` relabel the boxes. */
+  example: RealCase
+  /** Names the drawing where `children` can swap it, so that a new one starts at its first step. */
+  drawing?: string
 }
+
+const relabel = (spec: SysSpec, names: RealCase['names'] = {}): SysSpec => ({
+  ...spec,
+  nodes: spec.nodes.map((node) => ({ ...node, label: names[node.id] ?? node.label })),
+})
 
 /**
  * A drawn diagram with branches, loops and return paths. It explains itself one step at a
  * time, and its boxes open into further detail. For a plain sequence, use FlowDiagram.
  */
-export function SystemDiagram({ title, spec, steps, caption, children, topicFor }: Props) {
-  const player = usePlayer(steps.map((step) => `${step.title} ${textOf(step.text)}`))
-  const step = steps[player.index]
+export function SystemDiagram({ title, example, drawing, ...rest }: Props) {
+  if (rest.steps.length === 0) return null
+  return (
+    <DiagramFrame title={title} example={example} className="steps-box">
+      {(view) => <SystemView key={drawing} view={view} title={title} example={example} {...rest} />}
+    </DiagramFrame>
+  )
+}
+
+function SystemView({
+  view,
+  title,
+  spec,
+  steps,
+  caption,
+  children,
+  topicFor,
+  example,
+}: Omit<Props, 'drawing'> & { view: View }) {
+  const real = view === 'case'
+  const shown = steps.map((step, i) => {
+    if (!real) return { ...step, general: undefined }
+    const [name, text, code] = caseStep(example, i, steps.length)
+    return { title: name, text, code, facts: undefined, on: step.on, general: step.title }
+  })
+  const player = usePlayer(shown.map((step) => `${step.title} ${textOf(step.text)}`))
+  const step = shown[player.index]
   if (!step) return null
 
   return (
-    <figure className="figure steps-box">
-      <h3>{title}</h3>
+    <>
       {children}
       <div className="steps">
         <div className="steps-picture" {...player.pauseOnOpen}>
-          <SysCanvas spec={spec} on={step.on} label={title} topicFor={topicFor} moving />
+          <SysCanvas
+            spec={real ? relabel(spec, example.names) : spec}
+            on={step.on}
+            label={title}
+            topicFor={topicFor}
+            moving
+          />
           <ActorKey actors={actorsIn(spec)} />
         </div>
         <div className="steps-text">
-          {steps.length > 1 && (
-            <Stepper player={player} titles={steps.map((each) => each.title)} />
+          {shown.length > 1 && (
+            <Stepper player={player} titles={shown.map((each) => each.title)} />
           )}
-          <StepDetail title={step.title} text={step.text} code={step.code} facts={step.facts} />
+          <StepDetail
+            title={step.title}
+            text={step.text}
+            code={step.code}
+            facts={step.facts}
+            general={step.general}
+          />
         </div>
       </div>
-      {caption && <figcaption>{caption}</figcaption>}
-    </figure>
+      {!real && caption && <figcaption>{caption}</figcaption>}
+    </>
   )
 }
 
@@ -280,6 +326,7 @@ export interface Variant {
   name: string
   spec: SysSpec
   steps: readonly SysStep[]
+  example: RealCase
 }
 
 /** Several diagrams of the same kind, to compare one after the other. */
@@ -299,12 +346,13 @@ export function DiagramVariants({
   if (!variant) return null
   return (
     <SystemDiagram
-      key={id}
       title={title}
+      drawing={variant.id}
       spec={variant.spec}
       steps={variant.steps}
+      example={variant.example}
       caption={caption}
-      {...(topicFor && { topicFor })}
+      topicFor={topicFor}
     >
       <div className="choice" role="group" aria-label={title}>
         {variants.map((v) => (

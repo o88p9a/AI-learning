@@ -7,6 +7,10 @@ import {
   type SysEdge,
   type SysNode,
 } from '../../../components/diagrams/geometry'
+import { DiagramFrame } from '../../../components/diagrams/DiagramFrame'
+import { caseStep, type RealCase } from '../../../components/diagrams/realCase'
+import { StepDetail, Stepper } from '../../../components/diagrams/Stepper'
+import { usePlayer } from '../../../components/diagrams/usePlayer'
 import { topicFor } from '.'
 
 /** Label, who does it, and the topic it opens. Leave the topic out for the one being explained. */
@@ -81,22 +85,46 @@ export function layOut(rows: readonly Row[], back?: string): SysSpec {
   return { height: top - GAP + 10, nodes: placed.flat(), edges }
 }
 
-/** A small diagram inside a topic. `back` names the reason to start again at the top. */
+/**
+ * A small diagram inside a topic. `back` names the reason to start again at the top. Its real case
+ * has one step for each row of boxes.
+ */
 export function Picture({
   title,
   rows,
   back,
+  example,
 }: {
   title: string
   rows: readonly Row[]
   back?: string
+  example: RealCase
 }) {
   const spec = layOut(rows, back)
-  const [round, setRound] = useState(0)
   const actors = [...new Set(rows.flat().map(([, actor]) => actor))]
   return (
-    <figure className="figure picture">
-      <h3>{title}</h3>
+    <DiagramFrame title={title} example={example} className="picture">
+      {(view) =>
+        view === 'idea' ? (
+          <Whole title={title} spec={spec} actors={actors} back={back} />
+        ) : (
+          <RowByRow title={title} spec={spec} rows={rows} actors={actors} example={example} />
+        )
+      }
+    </DiagramFrame>
+  )
+}
+
+interface ViewProps {
+  title: string
+  spec: SysSpec
+  actors: readonly Actor[]
+}
+
+function Whole({ title, spec, actors, back }: ViewProps & { back: string | undefined }) {
+  const [round, setRound] = useState(0)
+  return (
+    <>
       <div className="steps-picture">
         <SysCanvas key={round} spec={spec} label={title} topicFor={topicFor} moving />
         <div className="picture-foot">
@@ -107,6 +135,35 @@ export function Picture({
         </div>
       </div>
       {back && <figcaption>Around again: {back}</figcaption>}
-    </figure>
+    </>
+  )
+}
+
+/** The real case: one row at a time, with the arrows that lead into it. */
+function RowByRow({
+  title,
+  spec,
+  rows,
+  actors,
+  example,
+}: ViewProps & { rows: readonly Row[]; example: RealCase }) {
+  const steps = rows.map((_, r) => caseStep(example, r, rows.length))
+  const player = usePlayer(steps.map(([name, text]) => `${name} ${text}`))
+  const step = steps[player.index]
+  if (!step) return null
+  const [name, text, code] = step
+  const row = new Set(spec.nodes.filter(({ id }) => id.startsWith(`${player.index}.`)).map(({ id }) => id))
+  const into = spec.edges.filter(({ id, to }) => id !== 'back' && row.has(to)).map(({ id }) => id)
+  return (
+    <div className="steps">
+      <div className="steps-picture" {...player.pauseOnOpen}>
+        <SysCanvas spec={spec} on={[...row, ...into]} label={title} topicFor={topicFor} moving />
+        <ActorKey actors={actors} />
+      </div>
+      <div className="steps-text">
+        {steps.length > 1 && <Stepper player={player} titles={steps.map(([each]) => each)} />}
+        <StepDetail title={name} text={text} code={code} />
+      </div>
+    </div>
   )
 }

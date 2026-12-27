@@ -1,3 +1,4 @@
+import { CASES } from './cases'
 import { useEffect, useState } from 'react'
 import { seededRandom } from '../../../lib/attention'
 import { Bars, Figure, Flow, LessonLink, percent, Pick, Slider, visible } from '../ui'
@@ -59,6 +60,7 @@ export function TrainFigure() {
   return (
     <Figure
       title="Train a tiny model in your browser"
+      example={CASES.trainTiny}
       caption={`It reads ${WORDS.length} programming words and learns which letter follows the previous two. The method is the one used for LLMs: predict, measure, correct.`}
       drills={[
         {
@@ -67,6 +69,7 @@ export function TrainFigure() {
             <>
               <Flow
                 title="One training step"
+                example={CASES.trainStep}
                 steps={[
                   ['Predict', 'For each example, give a probability to all 27 possible letters.'],
                   ['Measure', 'The loss is the average surprise at the letter that really came next.'],
@@ -164,6 +167,7 @@ export function SurpriseFigure() {
   return (
     <Figure
       title="How surprised is GPT-2?"
+      example={CASES.surprise}
       caption="Real GPT-2 probabilities. Darker means more surprised. The first token has no prediction, because nothing comes before it."
       drills={[
         {
@@ -242,6 +246,7 @@ export function DescentFigure() {
   return (
     <Figure
       title="Roll downhill by looking at the slope"
+      example={CASES.descent}
       caption="One weight on the horizontal axis, the loss on the vertical. A real model does this for billions of weights at the same time."
       drills={[
         {
@@ -308,6 +313,7 @@ export function MaskFigure() {
   return (
     <Figure
       title="One training example"
+      example={CASES.mask}
       caption="Dark tokens count towards the loss, dashed ones do not."
       drills={[
         {
@@ -315,6 +321,7 @@ export function MaskFigure() {
           content: (
             <Flow
               title="Building an instruction set"
+              example={CASES.instructionSet}
               steps={[
                 ['Collect prompts', 'From users who agreed, from experts, or written by a model.'],
                 ['Write answers', 'By people, or by a strong model and then checked.'],
@@ -376,6 +383,7 @@ export function PreferenceFigure() {
   return (
     <Figure
       title="You are the rater"
+      example={CASES.rater}
       caption="A miniature of preference training. The model never gets a rule, only your choices. Try rewarding flattery and see what you get."
       drills={[
         {
@@ -384,6 +392,7 @@ export function PreferenceFigure() {
             <>
               <Flow
                 title="Reinforcement learning from human feedback"
+                example={CASES.rlhf}
                 steps={[
                   ['Two answers', 'The model answers the same prompt twice.'],
                   ['A person picks', 'Comparing is easier and more consistent than giving marks.'],
@@ -466,6 +475,7 @@ export function PracticeFigure() {
   return (
     <Figure
       title="Reward only correct answers, and better habits win"
+      example={CASES.practice}
       caption="A simplified simulation with made-up success rates. Nobody tells the model to check its work. It does so more often because that gets rewarded."
       drills={[
         {
@@ -473,6 +483,7 @@ export function PracticeFigure() {
           content: (
             <Flow
               title="Learning from checkable answers"
+              example={CASES.checkable}
               steps={[
                 ['Problem', 'Something a program can check: a maths answer, or code with tests.'],
                 ['Many attempts', 'The model writes, say, 16 solutions.'],

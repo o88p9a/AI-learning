@@ -1,3 +1,4 @@
+import { CASES } from './cases'
 import { useState } from 'react'
 import { Bars, Figure, Flow, LessonLink, percent, Pick, visible } from '../ui'
 import tree from './gpt2-tree.json'
@@ -24,6 +25,7 @@ export function NextTokenFigure() {
   return (
     <Figure
       title="You choose, GPT-2 predicts"
+      example={CASES.nextToken}
       caption="Real probabilities from GPT-2 small, a 2019 model with 124 million numbers inside. Pick a token and every prediction after it changes."
       drills={[
         {
@@ -32,6 +34,7 @@ export function NextTokenFigure() {
             <>
               <Flow
                 title="Inside one prediction"
+                example={CASES.onePrediction}
                 steps={[
                   ['Numbers in', 'The text becomes a list of token numbers.', <p key="a"><LessonLink id="tokens">Read about tokens.</LessonLink></p>],
                   ['Vectors', 'Each number selects a learned list of 768 values.', <p key="b"><LessonLink id="embeddings">Read about embeddings.</LessonLink></p>],
@@ -148,6 +151,7 @@ export function RingsFigure() {
   return (
     <Figure
       title="Each box is a special case of the one around it"
+      example={CASES.rings}
       caption="Select a box. An LLM belongs to all four, while a spam filter stops at machine learning."
       drills={[
         {
@@ -161,6 +165,7 @@ export function RingsFigure() {
               </p>
               <Flow
                 title="From input to output"
+                example={CASES.layersOfNetwork}
                 steps={[
                   ['Input', 'Pixels, sound or text, as numbers.'],
                   ['Early layers', 'React to simple patterns, such as edges in an image or common word pairs.'],
@@ -177,6 +182,7 @@ export function RingsFigure() {
           content: (
             <Flow
               title="How we got here"
+              example={CASES.history}
               steps={[
                 ['1950s', 'The term “artificial intelligence” appears. Programs follow hand-written rules.'],
                 ['1990s', 'Learning from data spreads, for spam filters and handwriting.'],
@@ -225,6 +231,7 @@ export function LearnedFigure() {
   return (
     <Figure
       title="Change the examples and the behaviour changes"
+      example={CASES.learned}
       drills={[
         {
           title: 'How the numbers are calculated',
@@ -338,6 +345,7 @@ export function FileFigure() {
   return (
     <Figure
       title="How big is the file, and where does it fit?"
+      example={CASES.fileSize}
       drills={[
         {
           title: 'What quantisation does',
@@ -350,6 +358,7 @@ export function FileFigure() {
               </p>
               <Flow
                 title="Rounding a group of numbers to 4 bits"
+                example={CASES.rounding}
                 steps={[
                   ['0.12, −0.48, 0.31', 'Three of the original numbers.'],
                   ['Find the scale', 'The largest is 0.48. Divided by 7, that gives steps of about 0.069.'],
@@ -406,6 +415,7 @@ export function AssistantFigure() {
   return (
     <Figure
       title="The same question, before and after assistant training"
+      example={CASES.assistant}
       drills={[
         {
           title: 'How the behaviour is taught',
@@ -413,6 +423,7 @@ export function AssistantFigure() {
             <>
               <Flow
                 title="From base model to assistant"
+                example={CASES.baseToAssistant}
                 steps={[
                   ['Base model', 'Has read trillions of tokens, and continues any text.'],
                   ['Example chats', 'It trains on conversations with good answers.'],
@@ -494,12 +505,14 @@ export function AloneFigure() {
   return (
     <Figure
       title="Can the model do this alone?"
+      example={CASES.alone}
       drills={[
         {
           title: 'How help is added',
           content: (
             <Flow
               title="Everything arrives as text"
+              example={CASES.helpAsText}
               steps={[
                 ['Question', '“Where is my order?”'],
                 ['Your code looks it up', 'Order 4471: shipped on Tuesday.'],

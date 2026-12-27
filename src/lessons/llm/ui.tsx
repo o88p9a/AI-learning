@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import { DiagramFigure } from '../../components/diagrams/DiagramFrame'
+import type { RealCase } from '../../components/diagrams/realCase'
 import type { Facts } from '../../components/diagrams/Stepper'
 import { DrillButton, type DrillTopic } from '../../components/drill/DrillDown'
 import { FlowDiagram, type FlowNode } from '../../components/FlowDiagram'
@@ -8,18 +10,19 @@ import './llm.css'
 /** A diagram with its title and caption, and topics that open for more detail. */
 export function Figure({
   title,
+  example,
   caption,
   drills = [],
   children,
 }: {
   title: string
+  example: RealCase
   caption?: ReactNode
   drills?: readonly DrillTopic[]
   children: ReactNode
 }) {
   return (
-    <figure className="figure llm-figure">
-      <h3>{title}</h3>
+    <DiagramFigure title={title} example={example} className="llm-figure">
       {children}
       {caption && <figcaption>{caption}</figcaption>}
       {drills.length > 0 && (
@@ -32,7 +35,7 @@ export function Figure({
           ))}
         </div>
       )}
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -58,6 +61,7 @@ export function Flow({
   steps: readonly FlowStep[]
   loop?: { from: number; to: number; label: string }
   caption?: ReactNode
+  example: RealCase
 }) {
   const nodes: FlowNode[] = steps.map(([label, detail, more, facts], i) => ({
     id: String(i),

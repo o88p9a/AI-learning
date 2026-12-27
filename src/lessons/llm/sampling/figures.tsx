@@ -1,3 +1,4 @@
+import { CASES } from './cases'
 import { useEffect, useState } from 'react'
 import { Bars, Figure, Flow, grouped, LessonLink, percent, Pick, Slider, visible } from '../ui'
 import data from './gpt2-logits.json'
@@ -42,6 +43,7 @@ export function SamplerFigure() {
   return (
     <Figure
       title="Roll the dice 20 times"
+      example={CASES.dice}
       caption="Real scores from GPT-2 small. “All others” are the remaining 50,217 tokens. Each is very unlikely, but together they add up at high temperature."
       drills={[
         {
@@ -122,6 +124,7 @@ export function CutoffFigure() {
   return (
     <Figure
       title="Who is still in the draw?"
+      example={CASES.cutoffs}
       caption="Switch between the texts with the same setting. Top-k always keeps the same number of tokens. Top-p adapts: one candidate when the model is sure, many when it is not."
       drills={[
         {
@@ -129,6 +132,7 @@ export function CutoffFigure() {
           content: (
             <Flow
               title="From scores to one token"
+              example={CASES.scoresToToken}
               steps={[
                 ['Scores', 'One raw score (logit) per token in the vocabulary.'],
                 ['Penalties', 'Optional: lower the score of tokens that already appeared, or block some entirely.', 'Blocking by setting a score to −∞ is also how structured output works: at each position, only tokens that keep the JSON valid are allowed.'],
@@ -203,6 +207,7 @@ export function StopFigure() {
   return (
     <Figure
       title="Watch the limit cut a reply"
+      example={CASES.stop}
       caption="Names of the stop reason differ between APIs, but every API reports one."
       drills={[
         {
@@ -211,6 +216,7 @@ export function StopFigure() {
             <>
               <Flow
                 title="Two phases of a request"
+                example={CASES.requestPhases}
                 steps={[
                   ['Prefill', 'The whole prompt is processed in parallel. Its length sets the time to the first token.'],
                   ['First token', 'The user sees something for the first time.'],
@@ -246,6 +252,7 @@ export function StopFigure() {
             <>
               <Flow
                 title="Guess ahead, then check"
+                example={CASES.speculative}
                 steps={[
                   ['Small model drafts', 'A fast model proposes the next few tokens.'],
                   ['Large model checks', 'It verifies all of them in a single pass.'],
@@ -290,6 +297,7 @@ export function ThinkingFigure() {
   return (
     <Figure
       title="What thinking costs"
+      example={CASES.thinking}
       caption="Thinking tokens are usually billed as output tokens, even when the API shows only a summary of them or nothing at all."
       drills={[
         {
@@ -303,6 +311,7 @@ export function ThinkingFigure() {
               </p>
               <Flow
                 title="17 × 24, one step at a time"
+                example={CASES.stepByStep}
                 steps={[
                   ['17 × 20 = 340', 'Easy enough for one step.'],
                   ['17 × 4 = 68', 'Also easy.'],
@@ -362,6 +371,7 @@ export function RoundingFigure() {
   return (
     <Figure
       title="The same sum in a different order"
+      example={CASES.rounding}
       caption="Computed live with the 32-bit numbers GPUs often use. The rival’s score is chosen to sit right at the edge."
       drills={[
         {
@@ -374,6 +384,7 @@ export function RoundingFigure() {
               </p>
               <Flow
                 title="From other people’s traffic to your answer"
+                example={CASES.traffic}
                 steps={[
                   ['Batch size changes', 'More or fewer requests arrive at the same moment.'],
                   ['Different additions', 'The GPU groups the same numbers differently.'],

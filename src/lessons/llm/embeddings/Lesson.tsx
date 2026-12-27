@@ -1,3 +1,4 @@
+import { CASES } from './cases'
 import { CodeExample } from '../../../components/CodeExample'
 import { LessonPage, Section } from '../../../components/lesson/LessonPage'
 import { Flow, LessonLink } from '../ui'
@@ -139,6 +140,7 @@ export default function Embeddings() {
             <SearchFigure />
             <Flow
               title="From documents to results"
+              example={CASES.documentsToResults}
               steps={[
                 ['Passages', 'Split documents into passages small enough to be about one thing.', 'One vector has to stand for the whole passage. If it covers five topics, the vector is a blur of all five and matches none of them well. Headings and paragraphs are good places to cut.', { in: 'Documents', out: 'Short texts, each about one thing', risk: 'a passage says “it” and nobody knows what “it” is' }],
                 ['Embedding model', 'A separate, smaller model that returns one vector per passage. You can call it through an API or run it yourself.', 'It is often a transformer too, but its output is one vector instead of a next token. Many have a separate mode for questions and for documents. Mixing them up makes results worse without any error.', { in: 'A passage', out: 'A vector', cost: 'One call per passage, usually far cheaper than writing text' }],

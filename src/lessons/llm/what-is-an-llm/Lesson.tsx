@@ -1,3 +1,4 @@
+import { CASES } from './cases'
 import { CodeExample } from '../../../components/CodeExample'
 import { LessonPage, Section } from '../../../components/lesson/LessonPage'
 import { Video } from '../../../components/Video'
@@ -58,6 +59,7 @@ export default function WhatIsAnLlm() {
         figures={
           <Flow
             title="The loop behind every reply"
+            example={CASES.replyLoop}
             steps={[
               [
                 'Text so far',
@@ -90,6 +92,7 @@ export default function WhatIsAnLlm() {
                 <>
                   <Flow
                     title="Inside the model"
+                    example={CASES.insideModel}
                     steps={[
                       ['Look up', 'Each token number selects a learned list of numbers, its embedding.'],
                       ['Attention', 'Each token collects information from the tokens before it.'],
@@ -272,6 +275,7 @@ export default function WhatIsAnLlm() {
           <>
             <Flow
               title="What happens when you send a message"
+              example={CASES.sendMessage}
               steps={[
                 [
                   'App',
@@ -287,6 +291,7 @@ export default function WhatIsAnLlm() {
                   'Your backend',
                   'Checks who you are, loads the conversation, adds instructions and any documents, and holds the API key. Never put that key in a browser.',
                   <Flow
+                    example={CASES.buildRequest}
                     key="more"
                     title="Building the request"
                     steps={[
@@ -320,6 +325,7 @@ export default function WhatIsAnLlm() {
                   <>
                     <Flow
                       title="Two phases"
+                      example={CASES.twoPhases}
                       steps={[
                         ['Read (prefill)', 'All prompt tokens go through the model together. This decides how long you wait for the first word.'],
                         ['Write (decode)', 'One pass per new token. This decides how fast the text appears.'],

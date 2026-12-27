@@ -1,3 +1,4 @@
+import { CASES } from './cases'
 import { useState } from 'react'
 import { Bars, compact, Figure, Flow, grouped, LessonLink, percent, Pick, Slider, Toggle } from '../ui'
 import { reusable, tokensPerTurn, type Block } from './cache'
@@ -18,6 +19,7 @@ export function BudgetFigure() {
   return (
     <Figure
       title="Fill the window"
+      example={CASES.fillWindow}
       caption="Window sizes differ by model. In late 2026, 200,000 and 1 million tokens are common for large hosted models."
       drills={[
         ...PARTS.slice(0, 5).map((p) => ({ title: p.label, content: <p>{p.what}</p> })),
@@ -73,6 +75,7 @@ export function ResendFigure() {
   return (
     <Figure
       title="Input tokens sent on each turn"
+      example={CASES.resend}
       caption="Starts with 2,000 tokens of instructions. Assumes cached tokens cost 10% of the normal price, which is typical but differs by provider. Some also charge extra for writing to the cache."
       drills={[
         {
@@ -80,6 +83,7 @@ export function ResendFigure() {
           content: (
             <Flow
               title="The third request of a chat"
+              example={CASES.thirdRequest}
               steps={[
                 ['Instructions', 'The same as in requests 1 and 2.'],
                 ['Question 1', 'Sent for the third time.'],
@@ -164,6 +168,7 @@ export function FullFigure() {
   return (
     <Figure
       title="Six messages, room for about four"
+      example={CASES.fourStrategies}
       caption="Faded messages are no longer sent to the model."
       drills={[
         {
@@ -172,6 +177,7 @@ export function FullFigure() {
             <>
               <Flow
                 title="Summarise before it is full"
+                example={CASES.compaction}
                 steps={[
                   ['Watch the size', 'After each turn, compare the token count with a limit, for example 80% of the window.'],
                   ['Summarise', 'Ask a model to write down goals, decisions, open points and exact values from the older part.'],
@@ -240,6 +246,7 @@ export function FocusFigure() {
   return (
     <Figure
       title="“How long do I have to return my headphones?”"
+      example={CASES.focus}
       caption="Choose which documents go into the prompt."
       drills={[
         {
@@ -261,6 +268,7 @@ export function FocusFigure() {
             <>
               <Flow
                 title="Order for a long prompt"
+                example={CASES.promptOrder}
                 steps={[
                   ['Documents', 'Long material first, each with a title and a source.'],
                   ['Instructions', 'What to do with it, and in which format.'],
@@ -326,6 +334,7 @@ export function CacheFigure() {
   return (
     <Figure
       title="Reorder the prompt to reuse more of it"
+      example={CASES.cacheOrder}
       caption="Providers set further rules, such as a minimum length and how long the cache is kept."
       drills={[
         {
@@ -338,6 +347,7 @@ export function CacheFigure() {
               </p>
               <Flow
                 title="A request with a cached start"
+                example={CASES.cachedStart}
                 steps={[
                   ['Compare', 'Does the prompt begin with exactly the same tokens as a recent one?'],
                   ['Load', 'Reuse the stored numbers up to the first difference.'],

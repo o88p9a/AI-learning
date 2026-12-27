@@ -1,0 +1,61 @@
+/* Two tabs on every diagram: how it works, and a real case. */
+
+.view-tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: -0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.view-tabs button {
+  min-height: 2.75rem;
+  margin-bottom: -1px;
+  padding: 0.4rem 0.75rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--ink-soft);
+  line-height: 1.25;
+}
+
+.view-tabs button:hover {
+  color: var(--ink);
+}
+
+.view-tabs button[aria-selected='true'] {
+  border-bottom-color: var(--accent);
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.view-tabs button:focus-visible {
+  outline-offset: -3px;
+}
+
+.diagram-view {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.diagram-view[hidden] {
+  display: none;
+}
+
+.diagram-view > * {
+  min-width: 0;
+}
+
+.case-intro {
+  display: grid;
+  gap: 0.2rem;
+  max-width: 44rem;
+  line-height: 1.5;
+}
+
+/* The general name of a step, above what it is called in the case. */
+.case-general {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}

@@ -126,17 +126,21 @@ export function StepDetail({
   text,
   code,
   facts,
+  general,
   quiet = false,
 }: {
   title: string
   text: ReactNode
   code?: string | undefined
   facts?: Facts | undefined
+  /** What this step is called in general, shown with a real case. */
+  general?: string | undefined
   /** Keeps screen readers from announcing steps that nobody asked for. */
   quiet?: boolean
 }) {
   return (
     <div className="step-detail" role={quiet ? undefined : 'status'}>
+      {general && <p className="case-general">{general}</p>}
       <h4>{title}</h4>
       <p>{text}</p>
       {code && (
