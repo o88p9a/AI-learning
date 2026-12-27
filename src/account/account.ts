@@ -5,10 +5,10 @@ import { SessionLog, version, type StudySession } from './study'
 import { AccountSync, type SyncStatus } from './sync'
 
 export type AccountState =
-  /** The notice says why someone ended up signed out, or why signing in failed. */
+  /** The notices say what has just happened, such as why someone ended up signed out. */
   | { kind: 'guest'; notice?: string }
   | { kind: 'signing-in' }
-  | { kind: 'member'; learner: Learner; sync: SyncStatus }
+  | { kind: 'member'; learner: Learner; sync: SyncStatus; notice?: string }
 
 /** Who is signed in here. Names the learner before the account service has loaded, or without a network. */
 const LEARNER_KEY = 'ai-learning:learner'
@@ -70,6 +70,17 @@ export class Account {
   async changePassword(current: string, next: string): Promise<void> {
     if (this.state.kind !== 'member' || !this.state.learner.email) return
     await (await this.connect()).changePassword(this.state.learner.email, current, next)
+  }
+
+  async requestPasswordReset(email: string): Promise<void> {
+    await (await this.connect()).requestPasswordReset(email)
+  }
+
+  /** The token comes from the link in the email. Whoever has it is signed in with the new password. */
+  async resetPassword(token: string, next: string): Promise<void> {
+    this.enterAs(await (await this.connect()).resetPassword(token, next))
+    if (this.state.kind === 'member')
+      this.set({ ...this.state, notice: 'Your new password is saved, and you are signed in.' })
   }
 
   async signIn(provider: Provider): Promise<void> {
@@ -139,11 +150,9 @@ export class Account {
   }
 
   private async finishSignIn(code: string): Promise<void> {
-    const before = this.state
-    if (before.kind === 'guest') this.set({ kind: 'signing-in' })
+    if (this.state.kind === 'guest') this.set({ kind: 'signing-in' })
     try {
-      const learner = await (await this.connect()).finishSignIn(code)
-      if (before.kind !== 'member' || before.learner.id !== learner.id) this.enter(learner)
+      this.enterAs(await (await this.connect()).finishSignIn(code))
     } catch {
       this.failSignIn()
     }
@@ -152,6 +161,11 @@ export class Account {
   private failSignIn(notice = 'Signing in did not work. If you have just confirmed your email address, sign in with your password.'): void {
     // Someone who was signed in already still is.
     if (this.state.kind !== 'member') this.set({ kind: 'guest', notice })
+  }
+
+  /** Does nothing for the learner who is signed in already. */
+  private enterAs(learner: Learner): void {
+    if (this.state.kind !== 'member' || this.state.learner.id !== learner.id) this.enter(learner)
   }
 
   private enter(learner: Learner): void {

@@ -22,8 +22,6 @@ export interface Learner {
 /** Which ways to sign in are switched on. */
 export interface SignInOptions {
   password: boolean
-  /** A new account waits until the learner has opened a link sent to them. */
-  confirmsEmail: boolean
   providers: Provider[]
 }
 
@@ -43,6 +41,10 @@ export interface AccountApi {
   signUp(email: string, password: string): Promise<Learner | null>
   signInWithPassword(email: string, password: string): Promise<Learner>
   changePassword(email: string, current: string, next: string): Promise<void>
+  /** Emails a link to choose a new password. Does not tell whether the address has an account. */
+  requestPasswordReset(email: string): Promise<void>
+  /** Signs in with the token from that link and sets the password. */
+  resetPassword(token: string, next: string): Promise<Learner>
   /** Leaves the site for the provider's own page. */
   signIn(provider: Provider): Promise<void>
   /** Completes a sign-in after a provider, or the link in an email, has sent the learner back. */

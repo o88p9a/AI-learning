@@ -25,7 +25,7 @@ class FakeService implements AccountApi {
   confirmsEmail = false
 
   async options() {
-    return { password: true, confirmsEmail: this.confirmsEmail, providers: [] }
+    return { password: true, providers: [] }
   }
   async signUp() {
     return this.confirmsEmail ? null : this.finishSignIn()
@@ -34,6 +34,10 @@ class FakeService implements AccountApi {
     return this.finishSignIn()
   }
   async changePassword() {}
+  async requestPasswordReset() {}
+  async resetPassword() {
+    return this.finishSignIn()
+  }
   async signIn() {}
   async finishSignIn() {
     if (this.next instanceof Error) throw this.next
@@ -144,6 +148,30 @@ describe('signing in', () => {
     await account.signInWithPassword('dana@example.com', 'long enough')
     await settle()
     expect(store.getSnapshot().progress.lessons.rag?.sections).toEqual(['why'])
+  })
+
+  it('works with a new password after a forgotten one', async () => {
+    const { store, account } = visit()
+    store.visitSection('rag', 'why')
+    account.start(null)
+    await account.resetPassword('token', 'long enough')
+    await settle()
+    expect(account.getState()).toMatchObject({
+      kind: 'member',
+      learner: DANA,
+      sync: 'saved',
+      notice: expect.stringContaining('new password'),
+    })
+    expect(service.saved.dana?.lessons.rag?.sections).toEqual(['why'])
+  })
+
+  it('changes nothing when the link in the email is refused, whoever is signed in', async () => {
+    const { store, account, sections } = await signedIn(SAM)
+    store.visitSection('rag', 'why')
+    service.next = new AccountError('This link is too old.')
+    await expect(account.resetPassword('token', 'long enough')).rejects.toThrow('too old')
+    expect(account.getState()).toMatchObject({ kind: 'member', learner: SAM })
+    expect(sections()).toEqual(['why'])
   })
 
   it('leaves a new account signed out while its email is not confirmed', async () => {
