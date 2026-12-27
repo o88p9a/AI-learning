@@ -1,3 +1,5 @@
+import { CASES } from './cases'
+import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { useState, type ReactNode } from 'react'
 import { DrillButton, useDrillDown } from '../../../components/drill/DrillDown'
 import { FlowDiagram } from '../../../components/FlowDiagram'
@@ -41,7 +43,7 @@ export function ChunkPlayground() {
   const chunks = method === 'size' ? chunkBySize(GUIDE, size, lap) : chunkRecursive(GUIDE, size)
   const openTopic = useDrillDown()
   return (
-    <div className="open-book">
+    <DiagramFigure title="One text, cut into chunks" heading="h2" example={CASES.playground} className="open-book">
       <Choice legend="Cut" options={METHODS} value={method} onChange={setMethod} />
       <div className="panels">
         <Slider label="Largest chunk" shown={`${size} words`} value={size} min={10} max={80} step={5} onChange={setSize} />
@@ -73,7 +75,7 @@ export function ChunkPlayground() {
         ))}
       </ol>
       <p className="hero-note">Click a chunk to see it the way search will: on its own.</p>
-    </div>
+    </DiagramFigure>
   )
 }
 
@@ -133,8 +135,7 @@ const EXTRACTS: Record<'page' | 'naive' | 'layout', { text: ReactNode; says: str
 export function ExtractFigure() {
   const [view, setView] = useState<keyof typeof EXTRACTS>('page')
   return (
-    <figure className="figure">
-      <h3>The same table, three ways</h3>
+    <DiagramFigure title="The same table, three ways" example={CASES.extract}>
       <Choice
         legend="Show"
         options={[
@@ -154,6 +155,7 @@ export function ExtractFigure() {
             content: (
               <FlowDiagram
                 title="Choosing an extractor"
+                example={CASES.extractors}
                 steps={[
                   { id: 'html', label: 'Web pages', detail: <p>Take the main content and drop menus and footers. Headings are already marked, so convert to Markdown.</p> },
                   { id: 'office', label: 'Word, slides', detail: <p>The file format stores structure. Read it directly instead of printing to PDF first.</p> },
@@ -168,7 +170,7 @@ export function ExtractFigure() {
           Choose a tool per file type
         </DrillButton>
       </div>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -192,8 +194,7 @@ export function SizeFigure() {
   const marked = parts.join(' ')
   const at = marked ? flat.indexOf(marked) : -1
   return (
-    <figure className="figure">
-      <h3>My plan renewed by mistake. What now?</h3>
+    <DiagramFigure title="My plan renewed by mistake. What now?" example={CASES.size}>
       <Slider label="Largest chunk" shown={`${size} words`} value={size} min={10} max={120} step={5} onChange={setSize} />
       <p className="chunk-result">
         {at < 0 ? flat : (
@@ -223,7 +224,7 @@ export function SizeFigure() {
           What did a benchmark find?
         </DrillButton>
       </div>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -292,8 +293,7 @@ export function ContextFigure() {
   const text = added ? `${ADDED} ${RAW}` : RAW
   const found = ['extra', 'storage', 'refund'].filter((word) => text.toLowerCase().includes(word))
   return (
-    <figure className="figure">
-      <h3>{query}</h3>
+    <DiagramFigure title={query} example={CASES.context}>
       <Choice
         legend="Chunk"
         options={[
@@ -326,6 +326,7 @@ export function ContextFigure() {
               <>
                 <FlowDiagram
                   title="For each chunk, once"
+                  example={CASES.contextSteps}
                   steps={[
                     { id: 'send', label: 'Send document and chunk', detail: <p>The whole document goes first and the chunk last. With prompt caching, the document is paid for in full only once.</p> },
                     { id: 'write', label: 'Get a short context', detail: <p>A small model writes 50 to 100 tokens that say where the chunk comes from.</p> },
@@ -344,7 +345,7 @@ export function ContextFigure() {
           How the context is made
         </DrillButton>
       </div>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -365,8 +366,7 @@ export function MapFigure() {
     .map((v, i) => ({ i, score: cosine(vector, v) }))
     .sort((a, b) => b.score - a.score)
   return (
-    <figure className="figure">
-      <h3>Ask in your own words</h3>
+    <DiagramFigure title="Ask in your own words" example={CASES.ownWords}>
       <label className="question-picker">
         <span>Question</span>
         <input className="text-input" value={text} maxLength={120} onChange={(event) => setText(event.currentTarget.value)} />
@@ -409,7 +409,7 @@ export function MapFigure() {
         Blue is your question. Pages are numbered from the closest. The map squeezes nine numbers into
         two, so the list is more exact. Its vocabulary of about 90 words was set by hand.
       </figcaption>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -429,8 +429,7 @@ const FIELDS: readonly { name: string; value: string; short: string; more: React
 export function RecordFigure() {
   const openTopic = useDrillDown()
   return (
-    <figure className="figure">
-      <h3>One stored chunk</h3>
+    <DiagramFigure title="One stored chunk" example={CASES.record}>
       <ul className="record">
         {FIELDS.map((field) => (
           <li key={field.name}>
@@ -442,7 +441,7 @@ export function RecordFigure() {
           </li>
         ))}
       </ul>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -465,7 +464,7 @@ export function SyncFigure() {
     plan.remove.some((c) => c.id === id) ? 'remove' : plan.embed.some((c) => c.id === id) ? 'embed' : 'keep'
   const NAMES = { remove: 'Delete', embed: 'Embed again', keep: 'Keep' }
   return (
-    <figure className="figure">
+    <DiagramFigure title="What has to be embedded again?" example={CASES.sync}>
       <Choice
         legend="What changed?"
         options={(Object.keys(EDITS) as Edit[]).map((value) => ({ value, label: EDITS[value].label }))}
@@ -490,6 +489,7 @@ export function SyncFigure() {
               content: (
                 <FlowDiagram
                   title="Two indexes side by side"
+                  example={CASES.twoIndexes}
                   steps={[
                     { id: 'build', label: 'Build a second index', detail: <p>Embed everything with the new model in the background. Users keep using the old index.</p> },
                     { id: 'both', label: 'Write to both', detail: <p>Every document change goes to both indexes, so the new one does not fall behind.</p> },
@@ -505,7 +505,7 @@ export function SyncFigure() {
           </DrillButton>
         )}
       </div>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -514,6 +514,7 @@ function SyncRun() {
     <>
       <FlowDiagram
         title="One sync run"
+        example={CASES.syncRun}
         steps={[
           { id: 'signal', label: 'A document changed', detail: <p>The source sends an event, or a job asks it every few minutes. Use a nightly full comparison as well, because events get lost.</p> },
           { id: 'chunk', label: 'Cut it again', detail: <p>With the same rules as before. If the rules changed, every chunk counts as changed.</p> },

@@ -108,7 +108,7 @@ export function FlowBody({
           <Stepper player={player} titles={nodes.map((node) => node.label)} />
         )}
         <div className="flow-detail" role="status">
-          {selected.general && <p className="case-general">{selected.general}</p>}
+          {selected.general && <p className="case-general">In general: {selected.general}</p>}
           <h4>{selected.label}</h4>
           <div>{selected.detail}</div>
           {selected.code && <pre className="payload">{selected.code}</pre>}

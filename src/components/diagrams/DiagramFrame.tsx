@@ -97,6 +97,7 @@ export function DiagramFrame({
       >
         {view === 'case' && <CaseIntro example={example} />}
         {children(view)}
+        {view === 'case' && <figcaption>An invented case with realistic details.</figcaption>}
       </div>
     </figure>
   )

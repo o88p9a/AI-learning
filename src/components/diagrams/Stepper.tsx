@@ -140,7 +140,7 @@ export function StepDetail({
 }) {
   return (
     <div className="step-detail" role={quiet ? undefined : 'status'}>
-      {general && <p className="case-general">{general}</p>}
+      {general && <p className="case-general">In general: {general}</p>}
       <h4>{title}</h4>
       <p>{text}</p>
       {code && (

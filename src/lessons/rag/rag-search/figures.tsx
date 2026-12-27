@@ -1,3 +1,5 @@
+import { CASES } from './cases'
+import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { useState, type ReactNode } from 'react'
 import { DrillButton, useDrillDown } from '../../../components/drill/DrillDown'
 import { FlowDiagram } from '../../../components/FlowDiagram'
@@ -22,7 +24,7 @@ export function DuelHero() {
   const [question, setQuestion] = useState(QUESTIONS[1]!)
   const { text, relevant } = question
   return (
-    <div className="open-book">
+    <DiagramFigure title="The same question, searched twice" heading="h2" example={CASES.hero} className="open-book">
       <QuestionPicker value={question} onChange={setQuestion} />
       <p role="status">{VERDICTS[question.id]}</p>
       <div className="duel">
@@ -36,7 +38,7 @@ export function DuelHero() {
         </div>
       </div>
       <p className="hero-note">Click a result to see how its score was calculated.</p>
-    </div>
+    </DiagramFigure>
   )
 }
 
@@ -49,8 +51,7 @@ export function InvertedFigure() {
   const openTopic = useDrillDown()
   const found = keywordIndex.postings.get(word) ?? new Map<number, number>()
   return (
-    <figure className="figure">
-      <h3>Pick a word from the index</h3>
+    <DiagramFigure title="Pick a word from the index" example={CASES.inverted}>
       <div className="row" role="group" aria-label="Word">
         {WORDS.map((w) => (
           <button key={w} type="button" className="chip" aria-pressed={w === word} onClick={() => setWord(w)}>{w}</button>
@@ -92,7 +93,7 @@ export function InvertedFigure() {
         ))}
       </ol>
       <figcaption>Finding the pages took one lookup. The other pages were never read.</figcaption>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -110,8 +111,7 @@ export function Bm25Figure() {
   const at = (count: number) => `${(count / 10) * 100} ${60 - (score(count) / most) * 60}`
   const curve = Array.from({ length: 41 }, (_, i) => at(i / 4)).join('L')
   return (
-    <figure className="figure keyword">
-      <h3>Points for one word</h3>
+    <DiagramFigure title="Points for one word" example={CASES.bm25} className="keyword">
       <svg className="rag-curve" viewBox="0 0 100 60" preserveAspectRatio="none" role="img" aria-label={`One occurrence scores ${score(1).toFixed(1)}, ten score ${score(10).toFixed(1)}.`}>
         <path d={`M${curve}`} />
       </svg>
@@ -128,7 +128,7 @@ export function Bm25Figure() {
       <div className="row">
         <DrillButton topic={{ title: 'BM25 on a real question', content: <Bm25Worked /> }}>Work through a question</DrillButton>
       </div>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -141,6 +141,7 @@ function Bm25Worked() {
       {best && <HitDetail key={question.id} kind="keyword" query={question.text} id={best.id} />}
       <FlowDiagram
         title="The three ideas in the formula"
+        example={CASES.bm25ideas}
         steps={[
           { id: 'rare', label: 'Rare words count more', detail: <p>A word in 1 of 1,000 passages tells you a lot. A word in 900 tells you almost nothing. This part is called IDF, inverse document frequency.</p> },
           { id: 'repeat', label: 'Repeats count less and less', detail: <p>The second occurrence is a good sign. The twentieth adds nothing new. The setting k1 bends the curve.</p> },
@@ -159,7 +160,7 @@ export function FusionFigure() {
   const [k, setK] = useState(60)
   const { text, relevant } = question
   return (
-    <figure className="figure">
+    <DiagramFigure title="Two lists become one" example={CASES.fusion}>
       <QuestionPicker value={question} onChange={setQuestion} only={['money', 'code', 'big', 'kept', 'sign']} />
       <div className="fusion">
         <div>
@@ -184,7 +185,7 @@ export function FusionFigure() {
         <DrillButton topic={{ title: 'Why not add up the scores?', content: <WhyRanks /> }}>Why not add up the scores?</DrillButton>
         <DrillButton topic={{ title: 'Why not better embeddings?', content: <WhyNotEmbedding /> }}>Why not better embeddings?</DrillButton>
       </div>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -241,6 +242,7 @@ function WhyNotEmbedding() {
       <p>Two methods sit between the extremes:</p>
       <FlowDiagram
         title="From one vector to full reading"
+        example={CASES.towardsReading}
         steps={[
           { id: 'one', label: 'One vector per passage', detail: <p>Small and fast. Everything the passage says is squeezed into one point.</p> },
           { id: 'sparse', label: 'Learned word weights', detail: <p>A model decides which words matter and adds related ones. The result fits in an ordinary keyword index. SPLADE is the best known.</p> },
@@ -270,6 +272,7 @@ export function EncoderFigure() {
       />
       {kind === 'separate' ? (
         <FlowDiagram
+          example={CASES.separate}
           key="separate"
           title="Vector search never sees the pair"
           steps={[
@@ -287,6 +290,7 @@ export function EncoderFigure() {
         />
       ) : (
         <FlowDiagram
+          example={CASES.together}
           key="together"
           title="A reranker reads the pair"
           steps={[
@@ -316,8 +320,7 @@ export function RerankFigure() {
   const judged = (id: string) => JUDGED[id] ?? { score: 0.02, why: 'Unrelated to signing in.' }
   const order = on ? ids.toSorted((a, b) => judged(b).score - judged(a).score) : ids
   return (
-    <figure className="figure">
-      <h3>{question.text}</h3>
+    <DiagramFigure title={question.text} example={CASES.rerank}>
       <Choice
         legend="Order"
         options={[
@@ -344,7 +347,7 @@ export function RerankFigure() {
           : 'Two pages contain the word “sign”, so they rank above the one that helps.'}
       </p>
       <figcaption>The search order is real. The reranker’s scores were set by hand to show typical behaviour.</figcaption>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -360,8 +363,7 @@ export function FunnelFigure() {
     { id: 'prompt', width: 48, count: compact(kept * 400), name: 'Tokens in the prompt', text: 'At 400 tokens per chunk. The model reads all of it for every question.', time: 0 },
   ]
   return (
-    <figure className="figure">
-      <h3>From a million chunks to one prompt</h3>
+    <DiagramFigure title="From a million chunks to one prompt" example={CASES.funnel}>
       <ol className="funnel">
         {steps.map((step) => (
           <li key={step.id} style={{ '--share': `${step.width}%` }}>
@@ -378,7 +380,7 @@ export function FunnelFigure() {
         {compact(candidates * 400)} to {compact(kept * 400)} tokens.
       </p>
       <figcaption>Assumes 1.5 ms per candidate. Measure your own reranker, as they differ a lot.</figcaption>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -427,7 +429,7 @@ export function RewriteFigure() {
   const [kind, setKind] = useState<keyof typeof REWRITES>('follow')
   const item = REWRITES[kind]
   return (
-    <figure className="figure">
+    <DiagramFigure title="What is typed, and what is searched" example={CASES.rewrite}>
       <Choice
         legend="Problem"
         options={(Object.keys(REWRITES) as (keyof typeof REWRITES)[]).map((value) => ({ value, label: REWRITES[value].label }))}
@@ -460,6 +462,7 @@ export function RewriteFigure() {
               <>
                 <FlowDiagram
                   title="Spend time only where it helps"
+                  example={CASES.whenRewrite}
                   steps={[
                     { id: 'chat', label: 'Is it a follow-up?', detail: <p>Rewrite it. This is the one case where skipping it breaks things visibly.</p> },
                     { id: 'first', label: 'Search', detail: <p>Search with the plain question first. For most questions this is enough.</p> },
@@ -478,6 +481,6 @@ export function RewriteFigure() {
           When is it worth the time?
         </DrillButton>
       </div>
-    </figure>
+    </DiagramFigure>
   )
 }

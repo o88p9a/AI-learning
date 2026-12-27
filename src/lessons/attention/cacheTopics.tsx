@@ -26,6 +26,11 @@ export function CacheBreakdown({
   return (
     <FlowDiagram
       title="From one number to the whole cache"
+      example={
+        sessions > 1
+          ? CASES.cacheSize
+          : { ...CASES.cacheSize, steps: CASES.cacheSize.steps.slice(0, 5) }
+      }
       steps={[
         {
           id: 'vector',

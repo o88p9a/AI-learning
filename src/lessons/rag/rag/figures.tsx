@@ -1,3 +1,6 @@
+import { CASES as PIPELINE } from '../cases'
+import { CASES } from './cases'
+import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { useState } from 'react'
 import { DrillButton } from '../../../components/drill/DrillDown'
 import { FlowDiagram, type FlowNode } from '../../../components/FlowDiagram'
@@ -33,7 +36,7 @@ export function OpenBook() {
   const demo = DEMO[question.id]!
   const open = mode === 'sources'
   return (
-    <div className="open-book">
+    <DiagramFigure title="Closed book, open book" heading="h2" example={CASES.openBook} className="open-book">
       <QuestionPicker value={question} onChange={setQuestion} only={Object.keys(DEMO)} />
       <Choice
         legend="The model gets"
@@ -85,7 +88,7 @@ export function OpenBook() {
         </div>
       </div>
       <p className="hero-note">The answers were written by hand to show typical behaviour.</p>
-    </div>
+    </DiagramFigure>
   )
 }
 
@@ -105,8 +108,7 @@ export function KnowledgeFigure() {
   const answered = FACTS.filter((fact) => fact.id in guesses)
   const right = answered.filter((fact) => guesses[fact.id] === fact.knows).length
   return (
-    <figure className="figure">
-      <h3>Can the model answer this from memory?</h3>
+    <DiagramFigure title="Can the model answer this from memory?" example={CASES.fromMemory}>
       <ul className="fact-list">
         {FACTS.map((fact) => {
           const guess = guesses[fact.id]
@@ -148,7 +150,7 @@ export function KnowledgeFigure() {
       <div className="row">
         <DrillButton topic={{ title: 'Why it does not say “I don’t know”', content: <WhyItGuesses /> }}>Why does it guess?</DrillButton>
       </div>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -157,6 +159,7 @@ function WhyItGuesses() {
     <>
       <FlowDiagram
         title="How a made-up answer comes about"
+        example={CASES.madeUp}
         steps={[
           { id: 'train', label: 'Training', detail: <p>The model learns which words tend to follow which. Facts that appear often are stored on the way. Facts that appear once mostly are not.</p> },
           { id: 'ask', label: 'Your question', detail: <p>“How do I get my money back?” resembles thousands of refund pages in the training data.</p> },
@@ -225,6 +228,7 @@ export function IdeaFigure() {
       <FlowDiagram
         key={question.id}
         title="One question, start to finish"
+        example={CASES.startToFinish}
         steps={steps}
         caption="The search is real and runs in your browser, over ten short help pages of a made-up company."
       />
@@ -237,8 +241,8 @@ export function IdeaFigure() {
 export function PipelinesFigure() {
   return (
     <>
-      <FlowDiagram title="Ahead of time: build the index" steps={INDEX_STEPS} caption="Runs when a document is added, changed or deleted. It can take minutes." />
-      <FlowDiagram title="For every question: use the index" steps={QUERY_STEPS} caption="Runs while someone waits. Everything before the answer usually has to fit in under a second." />
+      <FlowDiagram title="Ahead of time: build the index" example={PIPELINE.index} steps={INDEX_STEPS} caption="Runs when a document is added, changed or deleted. It can take minutes." />
+      <FlowDiagram title="For every question: use the index" example={PIPELINE.query} steps={QUERY_STEPS} caption="Runs while someone waits. Everything before the answer usually has to fit in under a second." />
     </>
   )
 }
@@ -267,8 +271,7 @@ export function ChooseFigure() {
       }
 
   return (
-    <figure className="figure">
-      <h3>Describe your case</h3>
+    <DiagramFigure title="Describe your case" example={CASES.describeCase}>
       <Slider label="Size of the documents" shown={`${compact(tokens)} tokens, about ${compact(Math.max(1, tokens / 400))} pages`} value={power} min={4} max={9} step={0.1} onChange={setPower} />
       <div className="rag-stacked">
         <label className="check"><input type="checkbox" checked={changes} onChange={() => setChanges(!changes)} />They change every day</label>
@@ -299,7 +302,7 @@ export function ChooseFigure() {
         The switch at 200,000 tokens is a rule of thumb, not a hard limit. Test both when you are close
         to it.
       </figcaption>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -317,8 +320,7 @@ export function ChainFigure() {
   }
   const kinds = Object.keys(parts) as (keyof typeof parts)[]
   return (
-    <figure className="figure">
-      <h3>100 questions</h3>
+    <DiagramFigure title="100 questions" example={CASES.hundredQuestions}>
       <Slider label="Search finds the right passage" shown={`${found}%`} value={found} min={0} max={100} onChange={setFound} />
       <Slider label="The model uses it correctly" shown={`${used}%`} value={used} min={0} max={100} onChange={setUsed} />
       <div className="rag-dots" aria-hidden="true">
@@ -341,7 +343,7 @@ export function ChainFigure() {
           How to tell which half failed
         </DrillButton>
       </div>
-    </figure>
+    </DiagramFigure>
   )
 }
 
@@ -352,6 +354,7 @@ function WhichHalf() {
       <p>Take a wrong answer from your logs and walk through these checks in order.</p>
       <FlowDiagram
         title="From a wrong answer to its cause"
+        example={CASES.whichHalf}
         steps={[
           { id: 'exists', label: 'Is it in the documents?', detail: <p>If not, no search can find it. Add the document, or make the assistant say that it does not know.</p> },
           { id: 'indexed', label: 'Is it in the index?', detail: <p>Look for the passage directly. If it is missing or garbled, extraction, chunking or syncing lost it.</p> },

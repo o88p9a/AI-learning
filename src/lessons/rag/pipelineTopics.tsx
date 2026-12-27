@@ -1,3 +1,4 @@
+import { CASES } from './cases'
 import { FlowDiagram, type FlowNode } from '../../components/FlowDiagram'
 
 /** The two pipelines of a RAG system. Every step opens into its own smaller diagram. */
@@ -21,6 +22,7 @@ export const INDEX_STEPS: readonly FlowNode[] = [
       <>
         <FlowDiagram
           title="Inside extraction"
+          example={CASES.extraction}
           steps={[
             { id: 'detect', label: 'Detect the type', detail: <p>A web page, a digital PDF and a scanned PDF need different tools. A scan holds no text at all, only pictures of it.</p> },
             { id: 'read', label: 'Read the layout', detail: <p>Find columns, headings, tables and reading order. Scans go through text recognition (OCR) or a vision model.</p> },
@@ -54,6 +56,7 @@ export const INDEX_STEPS: readonly FlowNode[] = [
       <>
         <FlowDiagram
           title="Inside splitting"
+          example={CASES.splitting}
           steps={[
             { id: 'headings', label: 'Split at headings', detail: <p>Sections are the natural units. Many are already small enough.</p> },
             { id: 'smaller', label: 'Split what is too long', detail: <p>Try paragraphs, then sentences, then words, until each piece fits the size limit.</p> },
@@ -84,6 +87,7 @@ export const INDEX_STEPS: readonly FlowNode[] = [
       <>
         <FlowDiagram
           title="Inside an embedding model"
+          example={CASES.embedding}
           steps={[
             { id: 'tokens', label: 'Tokens', detail: <p>The chunk is split into tokens, just as a chat model would do. Text beyond the model’s limit is usually cut off without an error.</p> },
             { id: 'layers', label: 'Transformer layers', detail: <p>Each token collects information from the others, so “bank” near “river” ends up different from “bank” near “loan”.</p> },
@@ -118,6 +122,7 @@ export const INDEX_STEPS: readonly FlowNode[] = [
       <>
         <FlowDiagram
           title="What gets written for one chunk"
+          example={CASES.written}
           steps={[
             [
               { id: 'text', label: 'Text and title', detail: <p>This is what goes in the prompt later. The vector cannot be turned back into it reliably.</p> },
@@ -154,6 +159,7 @@ export const QUERY_STEPS: readonly FlowNode[] = [
       <>
         <FlowDiagram
           title="Preparing the question"
+          example={CASES.question}
           steps={[
             { id: 'who', label: 'Identify the user', detail: <p>Take the user’s groups from the signed-in session, never from the message.</p> },
             { id: 'rewrite', label: 'Rewrite it', detail: <p>A small model turns the last message into a question that stands alone: “Can monthly plans be refunded?”</p> },
@@ -177,6 +183,7 @@ export const QUERY_STEPS: readonly FlowNode[] = [
       <>
         <FlowDiagram
           title="Inside hybrid search"
+          example={CASES.hybrid}
           steps={[
             { id: 'filter', label: 'Permissions', detail: <p>Both searches only look at chunks the user may read.</p> },
             [
@@ -204,6 +211,7 @@ export const QUERY_STEPS: readonly FlowNode[] = [
       <>
         <FlowDiagram
           title="Inside reranking"
+          example={CASES.reranking}
           steps={[
             { id: 'pair', label: 'Pair them up', detail: <p>Question and passage are joined into one text, once per candidate.</p> },
             { id: 'read', label: 'Read both together', detail: <p>Attention runs across the two, so the model can check whether this passage answers this question.</p> },
@@ -228,6 +236,7 @@ export const QUERY_STEPS: readonly FlowNode[] = [
       <>
         <FlowDiagram
           title="Inside prompt building"
+          example={CASES.promptBuilding}
           steps={[
             { id: 'dedupe', label: 'Remove repeats', detail: <p>Overlapping chunks and copied pages waste space and make one source look like several.</p> },
             { id: 'budget', label: 'Fit the budget', detail: <p>Stop adding passages when the token limit you set is reached, not when the model’s window is full.</p> },
@@ -252,6 +261,7 @@ export const QUERY_STEPS: readonly FlowNode[] = [
       <>
         <FlowDiagram
           title="After the prompt is sent"
+          example={CASES.afterPrompt}
           steps={[
             { id: 'stream', label: 'Stream the answer', detail: <p>Show words as they arrive. People wait more easily once something appears.</p> },
             { id: 'check', label: 'Check citations', detail: <p>Confirm that every cited id was really in the prompt, and turn it into a link.</p> },
