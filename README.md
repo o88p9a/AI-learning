@@ -72,6 +72,7 @@ If Pages was off during a push, the deploy job fails. Turn it on and re-run that
 - `src/interview/`: the interview questions. `list.ts` holds the questions, `answers/` their model answers, and `voice/` speech recognition and reading aloud, both done by the browser
 - `src/account/`: optional accounts. `account.ts` decides whose progress is on screen, `sync.ts` keeps the browser and the account the same, `study.ts` records study sessions, and `supabase.ts` is the only file that knows the service
 - `supabase/migrations/`: the database tables and their access rules, tested in `src/account/schema.test.ts`
+- `supabase/templates/`: the email about a forgotten password, to paste into Supabase
 - `public/privacy.html`: what is saved and where. Keep it true when that changes
 - `src/components/Quiz.tsx`: the quiz, reusable by later lessons
 - `docs/persistence.md`: how progress is saved, and the options compared

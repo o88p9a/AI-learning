@@ -33,7 +33,7 @@ export function App() {
     if (page === 'path') return { title: 'All lessons', content: <PathPage stage={section} /> }
     if (page === 'progress') return { title: 'Your progress', content: <ProgressPage /> }
     if (page === 'account' && account)
-      return { title: 'Your account', content: <AccountPage account={account} /> }
+      return { title: 'Your account', content: <AccountPage account={account} section={section} token={step} /> }
     return { title: 'Page not found', content: <NotFound page={page} /> }
   }
 

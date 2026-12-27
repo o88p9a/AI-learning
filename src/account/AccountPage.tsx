@@ -1,21 +1,31 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Account, AccountState } from './account'
 import { useAccountState } from './AccountContext'
-import { AccountError, PASSWORD_LENGTH, PROVIDERS, type Provider, type SignInOptions } from './api'
+import { PROVIDERS, type Provider, type SignInOptions } from './api'
+import { field, UNREACHABLE, useSubmit } from './form'
+import { PasswordField } from './PasswordField'
+import { ForgotPassword, ResetPassword } from './PasswordReset'
 import { ProviderLogo } from './ProviderLogo'
 import { rememberPage } from './redirect'
 
-export default function AccountPage({ account }: { account: Account }) {
+interface AccountPageProps {
+  account: Account
+  /** `#/account/forgot`, or `#/account/reset/<token>` from the email about a forgotten password. */
+  section: string | undefined
+  token: string | undefined
+}
+
+export default function AccountPage({ account, section, token }: AccountPageProps) {
   const state = useAccountState()
-  return (
-    <div className="page plain-page account-page">
-      {state?.kind === 'member' ? (
-        <Member account={account} state={state} />
-      ) : (
-        <Guest account={account} state={state} />
-      )}
-    </div>
-  )
+  const learner = state?.kind === 'member' ? state.learner : undefined
+
+  function resolve() {
+    if (section === 'reset' && token) return <ResetPassword account={account} token={token} />
+    if (section === 'forgot') return <ForgotPassword account={account} email={learner?.email} />
+    if (state?.kind === 'member') return <Member account={account} state={state} />
+    return <Guest account={account} state={state} />
+  }
+  return <div className="page plain-page account-page">{resolve()}</div>
 }
 
 const DIFFERENCES = [
@@ -102,39 +112,21 @@ function SignIn({ account }: { account: Account }) {
     )
   return (
     <div className="account-sign-in">
-      {options.password && <PasswordForm account={account} confirmsEmail={options.confirmsEmail} />}
+      {options.password && <PasswordForm account={account} />}
       {options.providers.length > 0 && <ProviderButtons account={account} providers={options.providers} />}
     </div>
   )
 }
 
-const UNREACHABLE = 'Your account cannot be reached right now. Check your connection and try again.'
-const explain = (error: unknown) => (error instanceof AccountError ? error.message : UNREACHABLE)
-
-/** The value of a field of a submitted form. */
-const field = (form: HTMLFormElement, name: string) => String(new FormData(form).get(name) ?? '')
-
-function PasswordForm({ account, confirmsEmail }: { account: Account; confirmsEmail: boolean }) {
+function PasswordForm({ account }: { account: Account }) {
   const [creating, setCreating] = useState(false)
-  const [busy, setBusy] = useState(false)
-  const [problem, setProblem] = useState('')
   const [sentTo, setSentTo] = useState('')
-
-  const submit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    const form = event.currentTarget
+  const { busy, problem, clearProblem, onSubmit } = useSubmit(async (form) => {
     const email = field(form, 'email').trim()
     const password = field(form, 'password')
-    setBusy(true)
-    setProblem('')
-    try {
-      if (!creating) await account.signInWithPassword(email, password)
-      else if (!(await account.signUp(email, password))) setSentTo(email)
-    } catch (error) {
-      setProblem(explain(error))
-    }
-    setBusy(false)
-  }
+    if (!creating) await account.signInWithPassword(email, password)
+    else if (!(await account.signUp(email, password))) setSentTo(email)
+  })
 
   if (sentTo)
     return (
@@ -143,7 +135,7 @@ function PasswordForm({ account, confirmsEmail }: { account: Account; confirmsEm
       </p>
     )
   return (
-    <form className="account-form" onSubmit={(event) => void submit(event)}>
+    <form className="account-form" onSubmit={onSubmit}>
       <div className="choice" role="group" aria-label="Sign in or create an account">
         {[false, true].map((create) => (
           <button
@@ -152,7 +144,7 @@ function PasswordForm({ account, confirmsEmail }: { account: Account; confirmsEm
             aria-pressed={creating === create}
             onClick={() => {
               setCreating(create)
-              setProblem('')
+              clearProblem()
             }}
           >
             {create ? 'I am new here' : 'I have an account'}
@@ -163,62 +155,15 @@ function PasswordForm({ account, confirmsEmail }: { account: Account; confirmsEm
         Email
         <input type="email" name="email" autoComplete="username" required maxLength={254} />
       </label>
-      <PasswordField
-        label="Password"
-        name="password"
-        isNew={creating}
-        note={
-          creating && !confirmsEmail
-            ? 'Keep it somewhere safe, such as a password manager. A forgotten password cannot be reset by email yet.'
-            : undefined
-        }
-      />
+      <PasswordField label="Password" name="password" isNew={creating} />
       <p role="alert" className="account-problem">
         {problem}
       </p>
       <button type="submit" className="button" disabled={busy}>
         {busy ? 'One moment…' : creating ? 'Create account' : 'Sign in'}
       </button>
+      {!creating && <a href="#/account/forgot">Forgot your password?</a>}
     </form>
-  )
-}
-
-interface PasswordFieldProps {
-  label: string
-  name: string
-  /** A password being chosen, rather than one that exists. */
-  isNew: boolean
-  note?: string | undefined
-}
-
-function PasswordField({ label, name, isNew, note }: PasswordFieldProps) {
-  const [shown, setShown] = useState(false)
-  const about = `${name}-about`
-  return (
-    <div className="account-field">
-      <label htmlFor={name}>{label}</label>
-      <div className="account-password">
-        <input
-          id={name}
-          type={shown ? 'text' : 'password'}
-          name={name}
-          autoComplete={isNew ? 'new-password' : 'current-password'}
-          required
-          minLength={isNew ? PASSWORD_LENGTH : undefined}
-          // The most that Supabase can store.
-          maxLength={72}
-          aria-describedby={isNew ? about : undefined}
-        />
-        <button type="button" className="chip" aria-pressed={shown} onClick={() => setShown(!shown)}>
-          Show<span className="visually-hidden"> {label.toLowerCase()}</span>
-        </button>
-      </div>
-      {isNew && (
-        <small id={about}>
-          At least {PASSWORD_LENGTH} characters. {note}
-        </small>
-      )}
-    </div>
   )
 }
 
@@ -267,11 +212,16 @@ const SYNC_TEXT = {
 } as const
 
 function Member({ account, state }: { account: Account; state: Extract<AccountState, { kind: 'member' }> }) {
-  const { learner, sync } = state
+  const { learner, sync, notice } = state
   const [leaving, setLeaving] = useState(false)
   return (
     <>
       <h1>Your account</h1>
+      {notice && (
+        <p role="status" className="account-notice">
+          {notice}
+        </p>
+      )}
       <p className="account-lead">
         Signed in as <strong>{learner.name}</strong>
         {learner.email && learner.email !== learner.name && ` (${learner.email})`}
@@ -307,30 +257,18 @@ function Member({ account, state }: { account: Account; state: Extract<AccountSt
 }
 
 function ChangePassword({ account, email }: { account: Account; email: string | undefined }) {
-  const [busy, setBusy] = useState(false)
-  const [problem, setProblem] = useState('')
   const [changed, setChanged] = useState(false)
-
-  const submit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    const form = event.currentTarget
-    setBusy(true)
-    setProblem('')
+  const { busy, problem, onSubmit } = useSubmit(async (form) => {
     setChanged(false)
-    try {
-      await account.changePassword(field(form, 'current-password'), field(form, 'new-password'))
-      setChanged(true)
-      form.reset()
-    } catch (error) {
-      setProblem(explain(error))
-    }
-    setBusy(false)
-  }
+    await account.changePassword(field(form, 'current-password'), field(form, 'new-password'))
+    setChanged(true)
+    form.reset()
+  })
 
   return (
     <section className="account-section">
       <h2>Change your password</h2>
-      <form className="account-form" onSubmit={(event) => void submit(event)}>
+      <form className="account-form" onSubmit={onSubmit}>
         {/* Tells password managers which account this is. */}
         <input type="hidden" name="username" autoComplete="username" value={email ?? ''} />
         <PasswordField label="Current password" name="current-password" isNew={false} />
@@ -341,6 +279,7 @@ function ChangePassword({ account, email }: { account: Account; email: string | 
         <button type="submit" className="button quiet" disabled={busy}>
           {busy ? 'One moment…' : 'Change password'}
         </button>
+        <a href="#/account/forgot">Forgot your current password?</a>
         <p role="status">{changed && 'Your password is changed.'}</p>
       </form>
     </section>

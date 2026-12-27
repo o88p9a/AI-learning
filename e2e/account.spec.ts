@@ -14,11 +14,15 @@ const PASSWORD = 'correct horse'
 
 type Row = Record<string, unknown>
 
+/** The token in the link of the email about a forgotten password. */
+const RESET_TOKEN = 'pkce_5f2c'
+
 /** Answers the way Supabase does, from memory. Returns its tables and what was asked of it. */
 async function serveAccounts(page: Page, google = false) {
   const passwords = new Map<string, string>()
   const tables: Record<string, Row[]> = { sections_read: [], quiz_attempts: [], study_sessions: [] }
   const calls: string[] = []
+  let resetFor: string | undefined
   await page.route(`${ACCOUNT_SERVICE}/**`, async (route) => {
     const request = route.request()
     const url = new URL(request.url())
@@ -38,6 +42,25 @@ async function serveAccounts(page: Page, google = false) {
         passwords.set(email, password)
       } else if (known !== password) return refuse('invalid_credentials')
       return json(session())
+    }
+    if (url.pathname === '/auth/v1/recover') {
+      resetFor = (request.postDataJSON() as { email: string }).email
+      return json({})
+    }
+    if (url.pathname === '/auth/v1/verify') {
+      const { token_hash } = request.postDataJSON() as { token_hash: string }
+      if (!resetFor || token_hash !== RESET_TOKEN)
+        return route.fulfill({ status: 403, json: { error_code: 'otp_expired', msg: 'expired' }, headers })
+      return json(session())
+    }
+    if (url.pathname === '/auth/v1/user' && request.method() === 'PUT') {
+      const { password } = request.postDataJSON() as { password: string }
+      if (passwords.get(resetFor!) === password)
+        return route.fulfill({ status: 422, json: { error_code: 'same_password', msg: 'same' }, headers })
+      passwords.set(resetFor!, password)
+      // Each link works once.
+      resetFor = undefined
+      return json(DANA)
     }
     // Google says yes at once.
     if (url.pathname === '/auth/v1/authorize')
@@ -120,6 +143,37 @@ test('an account takes over the scores, and signing out clears the browser', asy
   await page.getByLabel('Password', { exact: true }).fill(PASSWORD)
   await page.keyboard.press('Enter')
   await expect(page.getByText(SAVED)).toBeVisible()
+})
+
+test('a forgotten password is replaced through the link in an email', async ({ page }) => {
+  await serveAccounts(page)
+  await page.goto('#/account')
+  await createAccount(page)
+  await page.getByRole('button', { name: 'Sign out' }).click()
+
+  await page.getByRole('link', { name: 'Forgot your password?' }).click()
+  await expect(page.getByRole('heading', { name: 'Forgot your password?' })).toBeVisible()
+  await page.getByLabel('Email').fill(DANA.email)
+  await page.getByRole('button', { name: 'Send the link' }).click()
+  await expect(page.getByText(`If ${DANA.email} has an account`)).toBeVisible()
+  expect(await fits(page)).toBeLessThanOrEqual(0)
+
+  await page.goto(`#/account/reset/${RESET_TOKEN}`)
+  const password = page.getByLabel('New password', { exact: true })
+  await password.fill(PASSWORD)
+  await page.keyboard.press('Enter')
+  await expect(page.getByText('This is already your password.')).toBeVisible()
+  expect(await fits(page)).toBeLessThanOrEqual(0)
+  await password.fill('battery staple')
+  await page.keyboard.press('Enter')
+  await expect(page.getByText('Your new password is saved')).toBeVisible()
+  await expect(page.getByText(SAVED)).toBeVisible()
+  await expect(page).toHaveURL(`${ACCOUNTS_SITE}#/account`)
+
+  await page.goto(`#/account/reset/${RESET_TOKEN}`)
+  await password.fill('another one')
+  await page.keyboard.press('Enter')
+  await expect(page.getByText('This link was used already')).toBeVisible()
 })
 
 test('signing in through another account comes back to the site', async ({ page }) => {

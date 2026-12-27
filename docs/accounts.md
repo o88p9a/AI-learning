@@ -15,30 +15,50 @@ About ten minutes. Learners then sign in with an email address and a password.
 2. Open **SQL Editor**, paste all of
    [`20261226210000_accounts.sql`](../supabase/migrations/20261226210000_accounts.sql) and run it once.
 3. Open **Authentication > Sign In / Providers > Email**. Leave the provider on, switch **Confirm
-   email** off, and set the minimum password length to 8. Confirming needs a mail service, see below.
+   email** off, and set the minimum password length to 8. Confirming needs a mail service.
 4. Open **Connect** and copy the project URL and the publishable key (`sb_publishable_…`). Both are
    public. Never use the secret key here.
 5. Put both in `src/account/config.ts` and merge it. "Sign in" appears at the top of the site.
+6. Connect a mail service, as described next, so that learners can replace a forgotten password.
 
 To switch accounts off, set `PROJECT` in that file to `null`.
 
 ## A forgotten password
 
-The site sends no email, so learners cannot reset a password themselves. If someone you can identify
-asks, set a temporary one in the SQL Editor, and tell them to change it on their account page:
+Learners ask for a link on the sign-in page, and choose a new password on the page it opens. Supabase
+sends the email, but its own mail service delivers only to members of your Supabase team, two messages an
+hour. So the project needs a mail service, once:
 
-```sql
-update auth.users
-set encrypted_password = extensions.crypt('a-temporary-password', extensions.gen_salt('bf'))
-where email = 'learner@example.com';
-```
+1. Create a Gmail account just for the site. Learners see its address, and Supabase gets a password
+   to it, so do not use your own.
+2. In that account, turn on [2-Step Verification](https://myaccount.google.com/signinoptions/two-step-verification),
+   then create an [app password](https://myaccount.google.com/apppasswords) and copy it.
+3. In Supabase, open **Authentication > Emails > SMTP Settings**, switch custom SMTP on and fill in:
 
-Supabase's own mail service is no way around this. It delivers only to members of your Supabase team,
-two messages an hour. Sending to learners needs
-[your own mail service](https://supabase.com/docs/guides/auth/auth-smtp). Once you have connected one,
-switch **Confirm email** on and set the **Site URL** and a **Redirect URL** as described below. The site
-notices, and asks new learners to open the link in their email. Resetting a password by email is not
-built yet.
+   | Field | Value |
+   | --- | --- |
+   | Sender email, and username | The new Gmail address |
+   | Sender name | AI Learning |
+   | Host | `smtp.gmail.com` |
+   | Port | `465` |
+   | Password | The app password, without spaces |
+
+4. Under **Templates**, open the one for resetting a password. Set the subject to "Choose a new password for
+   AI Learning", and replace the body with all of
+   [`reset-password.html`](../supabase/templates/reset-password.html). **Do not skip this.** The standard
+   email has a different link, which never asks for a new password.
+
+Then try it with an account of your own. A fork changes the address in the template to its own site.
+
+- Gmail stops at about [500 emails a day](https://support.google.com/mail/answer/22839), and Supabase at 30 an
+  hour until you raise it under **Rate Limits**.
+- Changing the password of the Gmail account ends its app passwords, and the emails stop until Supabase has a
+  new one.
+- With a domain of your own, a service such as Resend or Brevo is the better choice. Name it in
+  `public/privacy.html` in place of Google.
+
+With a mail service you can also switch **Confirm email** on. Set the **Site URL** and a **Redirect URL** first,
+as described below. New learners then have to open a link in an email before they can sign in.
 
 ## Add Google, Facebook or GitHub
 

@@ -36,6 +36,10 @@ const REFUSALS: Record<string, string> = {
   same_password: 'This is already your password. Choose a new one.',
   signup_disabled: 'New accounts are closed at the moment.',
   over_request_rate_limit: 'Too many attempts. Wait a few minutes and try again.',
+  over_email_send_rate_limit: 'An email was sent just now. Wait a few minutes before you ask for another.',
+  // Without a mail service of its own, a project only writes to the people who run it.
+  email_address_not_authorized: 'The site cannot send emails at the moment. Try again later.',
+  otp_expired: 'This link was used already or is too old. Ask for a new one.',
 }
 
 function refusal(error: AuthError): Error {
@@ -59,6 +63,9 @@ export function connect({ url, key }: AccountConfig): AccountApi {
     },
   })
 
+  /** A reset link works once, but the password can still be refused. Then the next try needs no link. */
+  let accepted: { token: string; learnerId: string | undefined } | undefined
+
   /** All rows of a request, page by page. */
   async function all<Row>(
     request: (from: number, to: number) => PromiseLike<{ data: unknown[] | null; error: unknown }>,
@@ -76,13 +83,9 @@ export function connect({ url, key }: AccountConfig): AccountApi {
     async options() {
       const response = await fetch(`${url}/auth/v1/settings`, { headers: { apikey: key } })
       if (!response.ok) throw new Error(`The account service answered ${response.status}.`)
-      const { external, mailer_autoconfirm } = (await response.json()) as {
-        external: Record<string, boolean>
-        mailer_autoconfirm: boolean
-      }
+      const { external } = (await response.json()) as { external: Record<string, boolean> }
       return {
         password: external.email ?? false,
-        confirmsEmail: !mailer_autoconfirm,
         providers: PROVIDERS.map(({ id }) => id).filter((id) => external[id]),
       }
     },
@@ -111,6 +114,25 @@ export function connect({ url, key }: AccountConfig): AccountApi {
       if (check.error) throw refusal(check.error)
       const { error } = await client.auth.updateUser({ password: next, current_password: current })
       if (error) throw refusal(error)
+    },
+
+    async requestPasswordReset(email) {
+      const { error } = await client.auth.resetPasswordForEmail(email)
+      if (error) throw refusal(error)
+    },
+
+    async resetPassword(token, next) {
+      const { data: current } = await client.auth.getSession()
+      // Someone else may have signed in since. The password to change is never theirs.
+      if (accepted?.token !== token || accepted.learnerId !== current.session?.user.id) {
+        const { data, error } = await client.auth.verifyOtp({ type: 'recovery', token_hash: token })
+        if (error) throw refusal(error)
+        accepted = { token, learnerId: data.user?.id }
+      }
+      const { data, error } = await client.auth.updateUser({ password: next })
+      if (error) throw refusal(error)
+      accepted = undefined
+      return toLearner(data.user)
     },
 
     async signIn(provider) {
