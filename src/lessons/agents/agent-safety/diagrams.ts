@@ -1,3 +1,4 @@
+import { CASES } from './cases'
 import type { Lane, Message } from '../../../components/diagrams/SequenceDiagram'
 import type { SysSpec, SysStep, Variant } from '../../../components/diagrams/SystemDiagram'
 
@@ -209,6 +210,7 @@ export const PATTERNS: readonly Variant[] = [
   {
     id: 'menu',
     name: 'Fixed menu',
+    example: CASES.menu,
     spec: {
       height: 268,
       nodes: [
@@ -276,6 +278,7 @@ export const PATTERNS: readonly Variant[] = [
   {
     id: 'plan',
     name: 'Plan first',
+    example: CASES.plan,
     spec: {
       height: 332,
       nodes: [
@@ -341,6 +344,7 @@ export const PATTERNS: readonly Variant[] = [
   {
     id: 'dual',
     name: 'Two models',
+    example: CASES.dual,
     spec: {
       height: 372,
       nodes: [

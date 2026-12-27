@@ -1,3 +1,4 @@
+import { CASES } from './cases'
 import type { SysSpec, SysStep, Variant } from '../../../components/diagrams/SystemDiagram'
 
 export const FIT: SysSpec = {
@@ -92,6 +93,7 @@ export const LOOKUP: readonly Variant[] = [
   {
     id: 'upfront',
     name: 'Load everything',
+    example: CASES.upfront,
     spec: {
       height: 250,
       nodes: [
@@ -123,6 +125,7 @@ export const LOOKUP: readonly Variant[] = [
   {
     id: 'jit',
     name: 'Look it up',
+    example: CASES.jit,
     spec: {
       height: 290,
       nodes: [
@@ -168,6 +171,7 @@ export const LOOKUP: readonly Variant[] = [
   {
     id: 'skill',
     name: 'Skills',
+    example: CASES.skill,
     spec: {
       height: 310,
       nodes: [

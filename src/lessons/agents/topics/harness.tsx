@@ -1,3 +1,4 @@
+import { CASES } from './cases/harness'
 import type { Topic } from '.'
 import { Picture } from './Picture'
 
@@ -12,6 +13,7 @@ export const HARNESS: Record<string, Topic> = {
         </p>
         <Picture
           title="How strong should the wall be?"
+          example={CASES.walls}
           rows={[
             [['Process rules\nyour own code', 'code', 'filesystem-isolation']],
             [['Container\nyour servers', 'code', 'container']],
@@ -35,6 +37,7 @@ export const HARNESS: Record<string, Topic> = {
         </p>
         <Picture
           title="After a crash"
+          example={CASES.crash}
           rows={[
             [['Load the last state', 'code', 'files']],
             [['Was a tool running?', 'code', 'tool-request']],
@@ -61,6 +64,7 @@ export const HARNESS: Record<string, Topic> = {
         </p>
         <Picture
           title="Three useful moments"
+          example={CASES.moments}
           rows={[
             [['Before a tool\nblock or change it', 'code', 'permission']],
             [['After a tool\nformat, lint, log', 'code', 'tool-result']],
@@ -88,6 +92,7 @@ export const HARNESS: Record<string, Topic> = {
         </p>
         <Picture
           title="From fast to thorough"
+          example={CASES.thorough}
           back="with what was wrong"
           rows={[
             [['Types and linter\nseconds', 'code', 'hook']],
@@ -113,6 +118,7 @@ export const HARNESS: Record<string, Topic> = {
         </p>
         <Picture
           title="Which limit catches what"
+          example={CASES.limits}
           rows={[
             [
               ['Loops', 'model', 'stuck'],
@@ -160,6 +166,7 @@ export const HARNESS: Record<string, Topic> = {
         </p>
         <Picture
           title="What it leaves behind"
+          example={CASES.setup}
           rows={[
             [['First session', 'model']],
             [
@@ -223,6 +230,7 @@ export const HARNESS: Record<string, Topic> = {
         </p>
         <Picture
           title="One session"
+          example={CASES.session}
           rows={[
             [['Read notes and git log', 'model', 'progress-log']],
             [['Start the app, test it', 'code', 'check']],
@@ -244,6 +252,7 @@ export const HARNESS: Record<string, Topic> = {
         </p>
         <Picture
           title="Write, judge, improve"
+          example={CASES.reviewer}
           back="until it passes or the rounds run out"
           rows={[
             [['Maker', 'model', 'agent-loop']],
@@ -269,6 +278,7 @@ export const HARNESS: Record<string, Topic> = {
         </p>
         <Picture
           title="From wish to specification"
+          example={CASES.spec}
           rows={[
             [['“A retro game maker”', 'person', 'person']],
             [['Planner', 'model']],
@@ -292,6 +302,7 @@ export const HARNESS: Record<string, Topic> = {
         </p>
         <Picture
           title="Switch without surprises"
+          example={CASES.switchModel}
           rows={[
             [['Run your evals', 'code', 'evaluation']],
             [['Compare quality,\ncost and time', 'data', 'pass-rate']],
@@ -312,6 +323,7 @@ export const HARNESS: Record<string, Topic> = {
         </p>
         <Picture
           title="One change at a time"
+          example={CASES.onePart}
           rows={[
             [
               ['With the part', 'code', 'evaluation'],
@@ -338,6 +350,7 @@ export const HARNESS: Record<string, Topic> = {
         </p>
         <Picture
           title="Evaluation in short"
+          example={CASES.inShort}
           back="for every task and trial"
           rows={[
             [['Task', 'data', 'eval-task']],
@@ -374,6 +387,7 @@ export const HARNESS: Record<string, Topic> = {
         </p>
         <Picture
           title="Walls between a command and your machine"
+          example={CASES.vm}
           rows={[
             [['Command from the agent', 'model', 'agent-loop']],
             [['Kernel of the\nvirtual machine', 'code', 'container']],

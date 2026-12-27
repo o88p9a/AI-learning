@@ -1,3 +1,4 @@
+import { CASES } from './cases/context'
 import type { Topic } from '.'
 import { Picture } from './Picture'
 
@@ -16,6 +17,7 @@ export const CONTEXT: Record<string, Topic> = {
         </p>
         <Picture
           title="What competes for space"
+          example={CASES.space}
           rows={[
             [['Instructions', 'code', 'system-prompt']],
             [['Tool definitions', 'code', 'tool-definition']],
@@ -41,6 +43,7 @@ export const CONTEXT: Record<string, Topic> = {
         </p>
         <Picture
           title="The same question, twice"
+          example={CASES.rot}
           rows={[
             [
               ['30,000 tokens\nof handbook', 'data', 'documents'],
@@ -65,6 +68,7 @@ export const CONTEXT: Record<string, Topic> = {
         </p>
         <Picture
           title="From cheap to costly"
+          example={CASES.cheap}
           rows={[
             [['Keep results short', 'code', 'tool-result']],
             [['Clear old results', 'code', 'clearing']],
@@ -103,6 +107,7 @@ after   tool_result: "[cleared, read src/cart.ts again]"`}</pre>
         </p>
         <Picture
           title="What makes it into the new window"
+          example={CASES.newWindow}
           rows={[
             [['160,000 tokens', 'data', 'conversation']],
             [['Model summarises', 'model', 'model']],
@@ -145,6 +150,7 @@ after   tool_result: "[cleared, read src/cart.ts again]"`}</pre>
         </p>
         <Picture
           title="Look it up when needed"
+          example={CASES.lookUp}
           rows={[
             [['List of files', 'data', 'files']],
             [['Model picks one', 'model', 'model']],
@@ -177,6 +183,7 @@ description: Fill in the monthly expense form.
 3. ...`}</pre>
         <Picture
           title="Opened a layer at a time"
+          example={CASES.layers}
           rows={[
             [['Name and description\nalways', 'data']],
             [['Instructions\nwhen the task matches', 'data', 'instructions']],
@@ -196,6 +203,7 @@ description: Fill in the monthly expense form.
         </p>
         <Picture
           title="Three things worth keeping"
+          example={CASES.keep}
           rows={[
             [['Memory', 'data']],
             [
@@ -226,6 +234,7 @@ description: Fill in the monthly expense form.
         </p>
         <Picture
           title="Before a note is stored"
+          example={CASES.beforeNote}
           rows={[
             [['“Tests need port 5433”', 'model', 'model']],
             [['Checked by the agent,\nor only read somewhere?', 'code', 'untrusted']],
@@ -261,6 +270,7 @@ description: Fill in the monthly expense form.
         </p>
         <Picture
           title="How it is put together"
+          example={CASES.assembled}
           rows={[
             [
               ['Role and\nrules', 'code', 'instructions'],
@@ -289,6 +299,7 @@ description: Fill in the monthly expense form.
         </p>
         <Picture
           title="Where a rule belongs"
+          example={CASES.ruleHome}
           rows={[
             [['Must it hold every time?', 'code', 'hook']],
             [

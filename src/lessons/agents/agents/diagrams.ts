@@ -1,3 +1,4 @@
+import { CASES } from './cases'
 import type { SysSpec, SysStep, Variant } from '../../../components/diagrams/SystemDiagram'
 
 export const LOOP: SysSpec = {
@@ -104,6 +105,7 @@ export const KINDS: readonly Variant[] = [
   {
     id: 'chatbot',
     name: 'Chatbot',
+    example: CASES.chatbot,
     spec: {
       height: 214,
       nodes: [
@@ -126,6 +128,7 @@ export const KINDS: readonly Variant[] = [
   {
     id: 'workflow',
     name: 'Workflow',
+    example: CASES.workflow,
     spec: {
       height: 422,
       frames: [{ label: 'Your code fixes the order', x: 60, y: 66, w: 240, h: 290 }],
@@ -171,6 +174,7 @@ export const KINDS: readonly Variant[] = [
   {
     id: 'agent',
     name: 'Agent',
+    example: CASES.agentKind,
     spec: LOOP,
     steps: [
       {
@@ -261,6 +265,7 @@ export const PATTERNS: readonly Variant[] = [
   {
     id: 'chain',
     name: 'Chain',
+    example: CASES.chain,
     spec: {
       height: 330,
       nodes: [
@@ -325,6 +330,7 @@ export const PATTERNS: readonly Variant[] = [
   {
     id: 'route',
     name: 'Route',
+    example: CASES.route,
     spec: {
       height: 250,
       nodes: [
@@ -395,6 +401,7 @@ export const PATTERNS: readonly Variant[] = [
   {
     id: 'parallel',
     name: 'Parallel',
+    example: CASES.parallel,
     spec: {
       height: 256,
       nodes: [
@@ -483,6 +490,7 @@ export const PATTERNS: readonly Variant[] = [
   {
     id: 'orchestrate',
     name: 'Orchestrate',
+    example: CASES.orchestrate,
     spec: {
       height: 266,
       nodes: [
@@ -573,6 +581,7 @@ export const PATTERNS: readonly Variant[] = [
   {
     id: 'evaluate',
     name: 'Evaluate',
+    example: CASES.evaluate,
     spec: {
       height: 282,
       nodes: [

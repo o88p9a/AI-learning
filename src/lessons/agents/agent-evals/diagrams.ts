@@ -1,3 +1,4 @@
+import { CASES } from './cases'
 import type { SysSpec, SysStep, Variant } from '../../../components/diagrams/SystemDiagram'
 
 export const PARTS: SysSpec = {
@@ -132,6 +133,7 @@ export const GRADERS: readonly Variant[] = [
   {
     id: 'code',
     name: 'Code',
+    example: CASES.gradeCode,
     spec: {
       height: 150,
       nodes: [
@@ -167,6 +169,7 @@ export const GRADERS: readonly Variant[] = [
   {
     id: 'model',
     name: 'A model',
+    example: CASES.gradeModel,
     spec: {
       height: 296,
       nodes: [
@@ -233,6 +236,7 @@ export const GRADERS: readonly Variant[] = [
   {
     id: 'person',
     name: 'A person',
+    example: CASES.gradePerson,
     spec: {
       height: 280,
       nodes: [

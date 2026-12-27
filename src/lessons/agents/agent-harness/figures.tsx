@@ -1,3 +1,5 @@
+import { CASES } from './cases'
+import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { useState } from 'react'
 import { Bars, Check, Slider } from '../ui'
 
@@ -14,8 +16,7 @@ export function StepsFigure() {
   const better = checked ** steps
 
   return (
-    <div className="figure">
-      <h3>Will the whole run be right?</h3>
+    <DiagramFigure title="Will the whole run be right?" example={CASES.steps}>
       <Slider
         label={`Each step is right ${rate}% of the time`}
         min={80}
@@ -36,14 +37,13 @@ export function StepsFigure() {
         Assumes that every step must be right, that steps are independent, and that the check
         catches 9 of 10 mistakes. Real agents also notice some errors on their own.
       </p>
-    </div>
+    </DiagramFigure>
   )
 }
 
 export function PriceFigure() {
   return (
-    <div className="figure">
-      <h3>The same prompt, with and without a full harness</h3>
+    <DiagramFigure title="The same prompt, with and without a full harness" example={CASES.price}>
       <div className="big-numbers">
         <div>
           Agent alone
@@ -57,6 +57,6 @@ export function PriceFigure() {
         </div>
       </div>
       <p className="note">One experiment by Anthropic with Opus 4.5: “build a retro game maker”.</p>
-    </div>
+    </DiagramFigure>
   )
 }

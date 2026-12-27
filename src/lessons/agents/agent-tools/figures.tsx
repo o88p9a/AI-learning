@@ -1,3 +1,5 @@
+import { CASES } from './cases'
+import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { useEffect, useState } from 'react'
 import { runTool, type Tool } from '../examples/tools'
 import { Bars, Check, Choice, Slider } from '../ui'
@@ -50,8 +52,7 @@ export function ToolDesigner() {
   const risks = FIXES.filter(({ id }) => !has(id))
 
   return (
-    <div className="figure">
-      <h3>Repair this tool</h3>
+    <DiagramFigure title="Repair this tool" example={CASES.designer}>
       <div className="agent-checks">
         {FIXES.map(({ id, label }) => (
           <Check
@@ -79,7 +80,7 @@ export function ToolDesigner() {
           </p>
         )}
       </div>
-    </div>
+    </DiagramFigure>
   )
 }
 
@@ -145,8 +146,7 @@ export function ErrorPlayground() {
   }, [call])
 
   return (
-    <div className="figure">
-      <h3>Send a request</h3>
+    <DiagramFigure title="Send a request" example={CASES.errors}>
       <Choice legend="The model sends" options={CALLS} value={id} onChange={setId} />
       <pre className="payload">
         {call?.name}({JSON.stringify(call?.input, null, 2)})
@@ -160,7 +160,7 @@ export function ErrorPlayground() {
         </div>
       )}
       <p className="note">This runs the TypeScript below. Each error says what to change.</p>
-    </div>
+    </DiagramFigure>
   )
 }
 
@@ -201,8 +201,7 @@ export function ParallelFigure() {
   })
 
   return (
-    <div className="figure">
-      <h3>Three lookups on a clock</h3>
+    <DiagramFigure title="Three lookups on a clock" example={CASES.parallel}>
       <Choice
         legend="The model asks for"
         options={[
@@ -234,7 +233,7 @@ export function ParallelFigure() {
         <strong>{clock} seconds</strong>, with {thinking.length} model calls. The times are
         examples: 2 seconds per model call, and 1, 3 and 2 seconds for the lookups.
       </p>
-    </div>
+    </DiagramFigure>
   )
 }
 
@@ -248,8 +247,7 @@ export function ToolBudget() {
   const format = (n: number) => `${(n / 1000).toFixed(1)}K tokens`
 
   return (
-    <div className="figure">
-      <h3>What the tool list costs before the first question</h3>
+    <DiagramFigure title="What the tool list costs before the first question" example={CASES.budget}>
       <Slider
         label={`${count} tools connected`}
         min={5}
@@ -273,6 +271,6 @@ export function ToolBudget() {
         An estimate from one measurement: 58 tools took about 55,000 tokens, so roughly 950 each.
         Yours will differ.
       </p>
-    </div>
+    </DiagramFigure>
   )
 }

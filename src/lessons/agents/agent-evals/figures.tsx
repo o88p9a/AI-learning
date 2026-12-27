@@ -1,3 +1,5 @@
+import { CASES as REAL } from './cases'
+import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { useState } from 'react'
 import { DrillButton } from '../../../components/drill/DrillDown'
 import { passAtK, passHatK } from '../examples/evals'
@@ -64,8 +66,7 @@ export function OutcomeFigure() {
     { name: 'Looks in the database', says: run.passes },
   ]
   return (
-    <div className="figure">
-      <h3>“Refund order 1042”</h3>
+    <DiagramFigure title="“Refund order 1042”" example={REAL.outcome}>
       <Choice legend="Trial" options={CASES} value={id} onChange={setId} />
       <ul className="transcript">
         <li className="actor-code">
@@ -94,7 +95,7 @@ export function OutcomeFigure() {
         </tbody>
       </table>
       <p role="status">{run.lesson}</p>
-    </div>
+    </DiagramFigure>
   )
 }
 
@@ -104,8 +105,7 @@ export function RepeatFigure() {
   const p = rate / 100
   const percent = (n: number) => `${(n * 100).toFixed(n > 0.995 && n < 1 ? 1 : 0)}%`
   return (
-    <div className="figure">
-      <h3>The same agent, two very different numbers</h3>
+    <DiagramFigure title="The same agent, two very different numbers" example={REAL.repeat}>
       <Slider
         label={`One try works ${rate}% of the time`}
         min={50}
@@ -139,7 +139,7 @@ export function RepeatFigure() {
         The first number fits a coding assistant, where you keep the best attempt. The second fits a
         support agent, where every customer gets only one.
       </p>
-    </div>
+    </DiagramFigure>
   )
 }
 
@@ -201,8 +201,7 @@ export function TraceFigure() {
   const span = SPANS.find((s) => s.id === id) ?? SPANS[0]
   const topic = topicFor(span.topic)
   return (
-    <div className="figure">
-      <h3>It refunded an order that was too old. Where did it go wrong?</h3>
+    <DiagramFigure title="It refunded an order that was too old. Where did it go wrong?" example={REAL.trace}>
       <ul className="lanes">
         {SPANS.map((s) => (
           <li key={s.id} className={`actor-${s.actor}`}>
@@ -234,6 +233,6 @@ export function TraceFigure() {
           <DrillButton topic={topic}>{topic.title}</DrillButton>
         </div>
       )}
-    </div>
+    </DiagramFigure>
   )
 }

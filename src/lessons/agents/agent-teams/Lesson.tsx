@@ -1,3 +1,4 @@
+import { CASES } from './cases'
 import { CodeExample } from '../../../components/CodeExample'
 import { LessonPage, Section } from '../../../components/lesson/LessonPage'
 import { Video } from '../../../components/Video'
@@ -85,7 +86,7 @@ export default function AgentTeams() {
         id="writer"
         tldr="Reading in parallel is safe. Writing in parallel produces pieces that do not fit, because every action hides decisions."
         example="Two people painting one portrait, each in their own room, will not paint the same face."
-        figures={<Diagram title="Two agents, one game" spec={CONFLICT} steps={CONFLICT_STEPS} />}
+        figures={<Diagram title="Two agents, one game" example={CASES.conflict} spec={CONFLICT} steps={CONFLICT_STEPS} />}
       >
         <p>
           Splitting does work when the border is real, for example two services with an agreed API,

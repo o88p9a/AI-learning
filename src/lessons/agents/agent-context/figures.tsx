@@ -1,3 +1,5 @@
+import { CASES } from './cases'
+import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { useState } from 'react'
 import { DrillButton } from '../../../components/drill/DrillDown'
 import { topicFor } from '../topics'
@@ -14,8 +16,7 @@ const PARTS = [
 
 export function WindowFigure() {
   return (
-    <div className="figure">
-      <h3>Inside a 200,000 token window</h3>
+    <DiagramFigure title="Inside a 200,000 token window" example={CASES.window}>
       <div className="window">
         {PARTS.map(({ topic, name, tokens, actor }) => (
           <DrillButton
@@ -31,7 +32,7 @@ export function WindowFigure() {
       <p className="note">
         Example values for a coding agent about 40 turns into a task. Select a part to open it.
       </p>
-    </div>
+    </DiagramFigure>
   )
 }
 
@@ -57,8 +58,7 @@ export function CostFigure() {
   const format = (n: number) => `${Math.round(n / 1000).toLocaleString('en')}K`
 
   return (
-    <div className="figure">
-      <h3>Input you pay for in one run</h3>
+    <DiagramFigure title="Input you pay for in one run" example={CASES.cost}>
       <Slider label={`${turns} turns`} min={1} max={80} value={turns} onChange={setTurns} />
       <Bars
         bars={[
@@ -75,7 +75,7 @@ export function CostFigure() {
         Assumes 10,000 tokens at the start and 2,000 more per turn. Reading from the cache costs 10%
         of the normal price here and writing to it 125%, a common price model. Check your provider.
       </p>
-    </div>
+    </DiagramFigure>
   )
 }
 
@@ -120,8 +120,7 @@ export function CacheFigure() {
   const change = CHANGES.find((c) => c.id === id) ?? CHANGES[0]
 
   return (
-    <div className="figure">
-      <h3>What does this change cost?</h3>
+    <DiagramFigure title="What does this change cost?" example={CASES.cache}>
       <Choice legend="You" options={CHANGES} value={id} onChange={setId} />
       <div className="window">
         {BLOCKS.map((name, i) => (
@@ -132,7 +131,7 @@ export function CacheFigure() {
         ))}
       </div>
       <p role="status">{change.text}</p>
-    </div>
+    </DiagramFigure>
   )
 }
 
@@ -202,8 +201,7 @@ export function WindowSimulator() {
   const events = sizes.filter(({ event }) => event).length
 
   return (
-    <div className="figure">
-      <h3>40 turns in a 200,000 token window</h3>
+    <DiagramFigure title="40 turns in a 200,000 token window" example={CASES.simulator}>
       <Choice legend="When it fills up" options={STRATEGIES} value={id} onChange={setId} />
       <div
         className="chart"
@@ -234,6 +232,6 @@ export function WindowSimulator() {
         Each bar is one turn, and the dashed line is the limit. The model assumes 9,000 tokens per
         tool result and 1,000 for everything else in a turn.
       </p>
-    </div>
+    </DiagramFigure>
   )
 }

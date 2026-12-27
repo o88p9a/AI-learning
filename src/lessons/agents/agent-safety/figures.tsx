@@ -1,3 +1,5 @@
+import { CASES } from './cases'
+import { DiagramFigure } from '../../../components/diagrams/DiagramFrame'
 import { useState } from 'react'
 import { DrillButton } from '../../../components/drill/DrillDown'
 import { SessionGuard } from '../examples/guard'
@@ -41,8 +43,7 @@ export function TrifectaFigure() {
   const topic = topicFor('trifecta')
 
   return (
-    <div className="figure">
-      <h3>What can your agent do?</h3>
+    <DiagramFigure title="What can your agent do?" example={CASES.trifecta}>
       <div className="agent-checks">
         {ABILITIES.map(({ id, label, hint }) => (
           <Check
@@ -66,7 +67,7 @@ export function TrifectaFigure() {
           <DrillButton topic={topic}>{topic.title}</DrillButton>
         </div>
       )}
-    </div>
+    </DiagramFigure>
   )
 }
 
@@ -159,8 +160,7 @@ export function AttackLab() {
   const maybe = effects.includes('sometimes')
 
   return (
-    <div className="figure">
-      <h3>Defend the agent</h3>
+    <DiagramFigure title="Defend the agent" example={CASES.attackLab}>
       <Choice legend="The attack" options={ATTACKS} value={attack} onChange={setAttack} />
       <ul className="layers">
         {LAYERS.map(({ id, topic, label, effect, why }) => {
@@ -199,7 +199,7 @@ export function AttackLab() {
               : 'None of your defences applies here. Try another one.'}
         </p>
       </div>
-    </div>
+    </DiagramFigure>
   )
 }
 
@@ -258,8 +258,7 @@ const DECISIONS: Record<Decision, string> = {
 export function PermissionGate() {
   const [guess, setGuess] = useState<Record<string, Decision>>({})
   return (
-    <div className="figure">
-      <h3>You are the permission check</h3>
+    <DiagramFigure title="You are the permission check" example={CASES.permission}>
       <pre className="payload">
         {RULES.map(
           ({ tool, pattern, decision }) =>
@@ -300,14 +299,13 @@ export function PermissionGate() {
           )
         })}
       </ol>
-    </div>
+    </DiagramFigure>
   )
 }
 
 export function FatigueFigure() {
   return (
-    <div className="figure">
-      <h3>What Anthropic measured in Claude Code</h3>
+    <DiagramFigure title="What Anthropic measured in Claude Code" example={CASES.fatigue}>
       <div className="big-numbers">
         <div>
           People approved
@@ -320,6 +318,6 @@ export function FatigueFigure() {
           of the prompts in internal use, so the remaining ones are worth reading.
         </div>
       </div>
-    </div>
+    </DiagramFigure>
   )
 }

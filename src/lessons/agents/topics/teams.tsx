@@ -1,3 +1,4 @@
+import { CASES } from './cases/teams'
 import type { Topic } from '.'
 import { Picture } from './Picture'
 
@@ -32,6 +33,7 @@ Action       edit_file(...)`}</pre>
         </p>
         <Picture
           title="How a good plan is made"
+          example={CASES.goodPlan}
           rows={[
             [['Read only', 'model', 'lookup']],
             [['List the steps', 'model', 'todo-list']],
@@ -56,6 +58,7 @@ Action       edit_file(...)`}</pre>
         </p>
         <Picture
           title="What a mistake costs"
+          example={CASES.mistake}
           rows={[
             [['In the plan:\none sentence', 'person', 'plan']],
             [['In the code:\na review', 'person', 'evaluator']],
@@ -93,6 +96,7 @@ Action       edit_file(...)`}</pre>
         </p>
         <Picture
           title="Much in, little out"
+          example={CASES.worker}
           rows={[
             [['Brief, 200 tokens', 'data', 'orchestrator']],
             [['Own agent loop', 'model', 'agent-loop']],
@@ -117,6 +121,7 @@ Action       edit_file(...)`}</pre>
         </p>
         <Picture
           title="The lead’s job"
+          example={CASES.leadJob}
           back="something is still missing"
           rows={[
             [['Split the question', 'model', 'plan']],
@@ -143,6 +148,7 @@ Action       edit_file(...)`}</pre>
         </p>
         <Picture
           title="It is only a tool call"
+          example={CASES.toolCall}
           rows={[
             [['transfer_to_refunds()', 'model', 'tool-request']],
             [['Your code swaps prompt\nand tools', 'code', 'code']],
@@ -166,6 +172,7 @@ Action       edit_file(...)`}</pre>
         </p>
         <Picture
           title="One task between two agents"
+          example={CASES.partner}
           rows={[
             [['Read the agent card', 'code', 'agent-card']],
             [['Send a task', 'code', 'tool-request']],
@@ -191,6 +198,7 @@ Action       edit_file(...)`}</pre>
         </p>
         <Picture
           title="Reasonable alone, wrong together"
+          example={CASES.alone}
           rows={[
             [
               ['“Draw the world”', 'model', 'subagent'],
@@ -219,6 +227,7 @@ Action       edit_file(...)`}</pre>
         </p>
         <Picture
           title="Many readers, one writer"
+          example={CASES.oneWriter}
           rows={[
             [
               ['Search', 'model', 'subagent'],

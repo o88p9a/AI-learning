@@ -1,3 +1,4 @@
+import { CASES } from './cases'
 import { CodeExample } from '../../../components/CodeExample'
 import { LessonPage, Section } from '../../../components/lesson/LessonPage'
 import { Video } from '../../../components/Video'
@@ -27,7 +28,7 @@ export default function AgentTools() {
         tldr="A tool call is a message, not an action. The model fills in a form, and your code decides whether to act on it."
         example="It is like a waiter with an order slip. The guest writes what they want, and the kitchen does the cooking."
         figures={
-          <Sequence title="One tool call from start to finish" lanes={CALL_LANES} messages={CALL} />
+          <Sequence title="One tool call from start to finish" example={CASES.call} lanes={CALL_LANES} messages={CALL} />
         }
       >
         <p>
@@ -67,7 +68,7 @@ export default function AgentTools() {
         figures={
           <>
             <Diagram
-              title="What your code does with a request"
+              title="What your code does with a request" example={CASES.pipeline}
               spec={PIPELINE}
               steps={PIPELINE_STEPS}
             />

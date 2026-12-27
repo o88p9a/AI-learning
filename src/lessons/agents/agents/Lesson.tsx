@@ -1,3 +1,4 @@
+import { CASES } from './cases'
 import { CodeExample } from '../../../components/CodeExample'
 import { LessonPage, Section } from '../../../components/lesson/LessonPage'
 import { Video } from '../../../components/Video'
@@ -18,7 +19,7 @@ export default function Agents() {
             A chatbot tells you how to fix something. An agent goes and fixes it, checks the result
             and tries again. The difference is a loop, and you can read all of it on this page.
           </p>
-          <Diagram title="The agent loop" spec={LOOP} steps={LOOP_STEPS} />
+          <Diagram title="The agent loop" example={CASES.loop} spec={LOOP} steps={LOOP_STEPS} />
         </>
       }
       tldr="An agent is a language model that uses tools in a loop. It picks a step, your code runs it, and the model looks at the result before it picks the next one."
@@ -109,7 +110,7 @@ export default function Agents() {
         id="stop"
         tldr="A model can loop forever or stop too early. Your code decides when a run is over."
         example="A tool keeps answering “try again”. Without a limit, the agent obeys until the budget is gone."
-        figures={<Diagram title="Five ways a run ends" spec={STOPS} steps={STOPS_STEPS} />}
+        figures={<Diagram title="Five ways a run ends" example={CASES.stops} spec={STOPS} steps={STOPS_STEPS} />}
       >
         <p>
           Only the first exit belongs to the model. The other four are plain code, and they work on

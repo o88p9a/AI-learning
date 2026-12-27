@@ -1,3 +1,4 @@
+import { CASES } from './cases'
 import { CodeExample } from '../../../components/CodeExample'
 import { LessonPage, Section } from '../../../components/lesson/LessonPage'
 import { Video } from '../../../components/Video'
@@ -77,7 +78,7 @@ export default function AgentContext() {
         figures={
           <>
             <WindowSimulator />
-            <Diagram title="A cleanup that starts gently" spec={FIT} steps={FIT_STEPS} />
+            <Diagram title="A cleanup that starts gently" example={CASES.fit} spec={FIT} steps={FIT_STEPS} />
             <CodeExample title="Clear first, then summarise" samples={EXAMPLES.context} />
           </>
         }
@@ -123,7 +124,7 @@ export default function AgentContext() {
         id="memory"
         tldr="Long-term memory is text stored outside the window and put back in later. The model does not learn from it. It reads it."
         example="An agent writes “tests need port 5433” to a file. Tomorrow’s session starts by reading that file."
-        figures={<Diagram title="From one day to the next" spec={MEMORY} steps={MEMORY_STEPS} />}
+        figures={<Diagram title="From one day to the next" example={CASES.memory} spec={MEMORY} steps={MEMORY_STEPS} />}
       >
         <p>
           The simplest form is a text file in the project, such as AGENTS.md. Large systems store
